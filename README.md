@@ -4,13 +4,17 @@
 
 BriefHound is a human-in-the-loop talent market agent built on LangGraph and LangChain. You give it
 a hiring request such as *"Data Analyst, Bangalore"*. It asks one to three clarifying questions if
-the request is vague, pulls live postings from job boards through tool calls, and returns a
-client-ready brief in JSON and Markdown. The brief covers demand, pay, skills and hiring outlook,
-and every insight carries a confidence tag and the number of postings behind it.
+the request is vague, can pause again so you approve or edit its search plan, pulls live postings
+from job boards through tool calls, and returns a client-ready brief in JSON and Markdown. The
+brief covers demand, pay, skills and hiring outlook. Every insight carries a confidence tag and the
+number of postings behind it, and opens the list of those postings.
 
-- **Web app:** a landing page with a live "scout" widget that streams progress and pauses for your
-  answers. Finished briefs open on **Your briefs** (`/briefs`), with charts, downloads and a
-  history of your searches. Open http://localhost:8000 after starting the app.
+- **Web app** (open http://localhost:8000 after starting the app):
+  - `/` is the product site: what it does, how it works, the two samples.
+  - `/app` is the workspace. You type a request, answer the agent's questions and approve or edit
+    the search plan, and you can watch the run move through the LangGraph graph as it happens.
+  - `/briefs` (**Your briefs**) shows finished briefs with charts, downloads and your search
+    history. Clicking an insight lists the postings behind it.
 - **CLI:** `python cli.py "Data Analyst, Bangalore"`.
 - **API:** a FastAPI backend with Server-Sent Events. OpenAPI docs are at `/api/docs`.
 
@@ -18,11 +22,13 @@ Sample output for the two required requests is in [`samples/`](samples/):
 
 | Sample | What happened | Result |
 |---|---|---|
-| [`clear-data-analyst-bangalore`](samples/clear-data-analyst-bangalore/brief.md) | Clear request, no questions | 74 relevant postings, median INR 15.25 lakh/yr, *Competitive* |
-| [`ambiguous-engineer-texas`](samples/ambiguous-engineer-texas/brief.md) | Asked 2 questions (which engineer, which city), answered "Software engineer, based in Austin" | 91 relevant postings of ~1,030, median USD 153k/yr, *Hard to fill* |
+| [`clear-data-analyst-bangalore`](samples/clear-data-analyst-bangalore/brief.md) | Clear request, no questions | 78 relevant postings, median INR 15.25 lakh/yr (6 disclosed), *Competitive* |
+| [`ambiguous-engineer-texas`](samples/ambiguous-engineer-texas/brief.md) | Asked 2 questions (which engineer, which city), answered "Software engineer, based in Austin" | 90 relevant postings of ~1,030, median USD 142.5k/yr (14 disclosed), *Hard to fill* |
 
 Each sample folder has `brief.json`, `brief.md` and `interaction.json` (the questions, the answer
-and the progress log).
+and the progress log). `brief.json` includes the evidence table with the posting ids behind every
+figure. The numbers quoted on the landing page are tagged with the sample field they come from, and
+a test fails if they drift.
 
 ---
 
@@ -49,6 +55,7 @@ Open **http://localhost:8000**.
 | Check every configured model | `docker compose exec app python -m briefhound.diagnostics` |
 | CLI run | `docker compose exec app python cli.py "Data Analyst, Bangalore"` |
 | CLI run with a scripted answer | `docker compose exec app python cli.py "Engineer, Texas" --answer "Software engineer, Austin"` |
+| CLI run that pauses for plan approval | `docker compose exec app python cli.py "Data Analyst, Pune" --review-plan` |
 | Live-reload while developing | `docker compose watch` |
 | Stop (cache, checkpoints and memory persist) | `docker compose down` |
 | Wipe all saved data | `docker compose down -v` |
@@ -75,7 +82,9 @@ flowchart TD
     intake -- unclear and rounds left --> clarify[clarify<br/><b>interrupt&#40;&#41;</b> 1-3 questions]
     clarify --> intake
     intake -- clear, or out of rounds --> plan[plan<br/><i>title variants, filters</i>]
-    plan --> fetch[fetch<br/><i>model calls search_jobs tool</i>]
+    plan -- review asked, first plan only --> review[review_plan<br/><b>interrupt&#40;&#41;</b> approve or edit]
+    review --> fetch
+    plan -- otherwise --> fetch[fetch<br/><i>model calls search_jobs tool</i>]
     fetch -- "< 10 relevant and retries left" --> plan
     fetch -- enough, or 2 retries used --> metrics[compute_metrics<br/><i>pure Python</i>]
     metrics -- Send per batch of 50 --> batch[analyze_batch ×N<br/><i>skill extraction, in parallel</i>]
@@ -86,14 +95,17 @@ flowchart TD
     remember --> E([END])
 ```
 
-The live diagram is generated from the compiled graph at `GET /api/graph`.
+The live diagram is generated from the compiled graph at `GET /api/graph`. The workspace at `/app`
+draws the same graph as SVG and lights up each node as the server reports it finished. A test
+checks that the drawing names exactly the compiled graph's nodes and edges.
 
 | Requirement | Where |
 |---|---|
 | `StateGraph` with typed state | [`briefhound/state.py`](briefhound/state.py) (`AgentState` TypedDict, reducers), [`briefhound/graph.py`](briefhound/graph.py) |
-| `interrupt()` + `Command(resume=...)` | `clarify` node in [`nodes.py`](briefhound/nodes.py); resumed by [`runner.py`](briefhound/runner.py) |
+| `interrupt()` + `Command(resume=...)` | `clarify` and `review_plan` nodes in [`nodes.py`](briefhound/nodes.py); resumed by [`runner.py`](briefhound/runner.py) |
 | Checkpointer | `SqliteSaver` on a Docker volume ([`runtime.py`](briefhound/runtime.py)); a paused run survives a restart |
 | Conditional edge: clarify or skip | `route_after_intake` |
+| Conditional edge: plan approval or straight to search | `route_after_plan` (opt-in per run, first plan only) |
 | Conditional edge: enough postings or fetch again | `route_after_fetch`, max 2 retries, each retry broader |
 | Jobs API as a `@tool` bound to the model | `search_jobs` in [`jobs/tools.py`](briefhound/jobs/tools.py), bound with `bind_tools` in the `fetch` node |
 | Pydantic structured output | every model call goes through `with_structured_output` ([`llm.py`](briefhound/llm.py)); final output is `MarketBrief` ([`schemas.py`](briefhound/schemas.py)) |
@@ -113,6 +125,20 @@ The live diagram is generated from the compiled graph at `GET /api/graph`.
 - Vague answers ("not sure", "any", blank) are recorded rather than re-asked. After two rounds the
   agent goes ahead with sensible defaults and lists every assumption in the run notes, so it can't
   loop forever.
+- **Plan approval (optional).** A run started with `review_plan: true` pauses once more, after the
+  first `plan`, with `{"kind": "plan_review", "plan": {...}}`. Nothing has been fetched yet.
+  - Resume with `true` or `"approve"` to run the plan as proposed.
+  - Or resume with the fields to change, for example
+    `{"title_variants": [...], "location": "", "max_days_old": 14}`. Edits go through the same
+    `SearchPlan` validators as model output (dedupe, clamping). An edit that fails validation is
+    ignored, and the run notes say so.
+  - Broadened retries do not ask again, so a run pauses for its plan at most once.
+  - The outcome ("approved as proposed", or the list of changes) is recorded in the run notes and
+    the Markdown brief.
+  - The workspace has a switch for this, on by default. The CLI uses `--review-plan`, and
+    `--plan-answer` to script the reply.
+- Every interrupt payload has a `kind` (`clarify` or `plan_review`), so a client knows which form
+  to show.
 
 ### Where the numbers come from
 
@@ -138,6 +164,15 @@ The model writes the words and Python computes the numbers.
    - Confidence is computed from those keys, not chosen by the model.
    - Any insight that quotes a number not in the evidence is dropped.
    - If every model is down, a deterministic template writes the brief instead.
+6. **Traceability:** while computing the metrics, `index_postings` records which postings each
+   figure counted, using the same rules: the 7-day window, disclosed pay and the top-5 employers.
+   It also records which postings name each skill.
+   - Every row of the evidence table carries those posting ids. The ids are never sent to the
+     model.
+   - The brief stores the table as `evidence_table`. Each insight lists `posting_ids`, and the
+     posting list (`evidence`) includes posted dates and annualised disclosed pay.
+   - In the UI, an insight opens the postings behind it, with one tab per figure it cites. The
+     pay rows show each posting's salary.
 
 ### Confidence and outlook
 
@@ -180,8 +215,8 @@ may override it, but only with a reason drawn from the evidence:
 
 | Method | Path | Purpose |
 |---|---|---|
-| `POST` | `/api/runs` | Start a run: `{"request": "...", "user_id": "..."}`. Streams SSE events: `started`, `progress`, `interrupt`, `complete`, `error` |
-| `POST` | `/api/runs/{id}/resume` | Answer the questions: `{"answer": "..." \| [...] \| {...}}`. Streams the rest of the run |
+| `POST` | `/api/runs` | Start a run: `{"request": "...", "user_id": "...", "review_plan": false}`. Streams SSE events: `started`, `step` (a graph node finished), `progress`, `interrupt`, `complete`, `error` |
+| `POST` | `/api/runs/{id}/resume` | Answer the pause: `{"answer": "..." \| [...] \| {...}}` for questions, `true` or the edited plan fields for a plan review. Streams the rest of the run |
 | `GET` | `/api/runs?user_id=...` | This user's recent runs, newest first (the history on `/briefs`) |
 | `GET` | `/api/runs/{id}` | Snapshot: `awaiting_input`, `running`, `complete` or `incomplete` |
 | `GET` | `/api/runs/{id}/brief.json`, `/brief.md` | Download the brief |
@@ -234,11 +269,13 @@ briefhound/
   web.py          FastAPI app, SSE, security headers
   cli.py          command line interface
   jobs/           providers (Adzuna, Jooble), HTTP retries, cache, salary parsing, FX, the @tool
-frontend/         static site: index.html (landing + scout), briefs.html (brief + history),
-                  ES modules core.js / brief.js / app.js / briefs.js / motion.js, CSS, SVGs, photos,
-                  vendor/gsap (self-hosted animation library); no build step
+frontend/         static site, no build step:
+                    index.html  product site        (landing.js)
+                    app.html    workspace + graph   (app.js, graph.js)
+                    briefs.html briefs + history    (briefs.js, brief.js)
+                  shared core.js / motion.js, CSS, SVGs, photos, vendor/gsap (self-hosted)
 samples/          the two required sample runs
-tests/            121 tests; fake models and providers, no keys or network needed
+tests/            134 tests; fake models and providers, no keys or network needed
 ```
 
 ## Tests
@@ -257,8 +294,13 @@ The suite runs offline with fake models and providers. It covers:
 - messy salary formats and currencies;
 - provider fallback, all providers down, and all models down;
 - hallucinated numbers being dropped;
+- plan approval: pause once, apply edits through the validators, never re-ask on broadened retries;
+- every insight linking to exactly the postings its figures count;
 - long-term memory;
-- the SSE API, and two processes sharing one SQLite store.
+- the SSE API, and two processes sharing one SQLite store;
+- the frontend:
+  - the workspace's graph drawing matches the compiled graph;
+  - every number on the landing page matches the samples.
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs ruff, the tests and a Docker build
 with a health check.

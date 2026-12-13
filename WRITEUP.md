@@ -8,7 +8,8 @@ command-line interface (CLI). The graph runs in this order:
 1. `recall` loads saved preferences.
 2. `intake` parses the request into a Pydantic `HiringRequest` and judges whether it is clear.
 3. If the request is unclear, `clarify` pauses for answers and the graph returns to `intake`.
-4. `plan` picks title variants and filters.
+4. `plan` picks title variants and filters. If the user asked to review it, `review_plan` pauses
+   once so they can approve or edit the plan before any API call.
 5. `fetch` lets the model call a `search_jobs` `@tool`. If fewer than 10 relevant postings come
    back, the graph returns to `plan` with a broader search (at most 2 retries).
 6. `compute_metrics` calculates the statistics in plain Python.
@@ -28,6 +29,8 @@ The main rule is that **the model writes words and Python owns numbers**:
 - Python derives each confidence tag from the cited evidence: High ≥ 25 postings, Medium ≥ 10,
   otherwise Low. It uses the smallest count among the cited rows.
 - Python rejects any insight that quotes a number not found in the evidence.
+- Each evidence row also carries the ids of the postings it counts, recorded with the same rules
+  as the statistics. Every insight therefore opens the exact postings behind its figures.
 
 The models are a fallback chain: Gemini Flash-Lite, then Groq gpt-oss-120b, then Gemini Flash.
 The job data comes from Adzuna, with Jooble as the fallback. Every response is cached and each run
@@ -44,9 +47,23 @@ progress over Server-Sent Events (SSE). It shows the questions with suggested an
 the run with `Command(resume=answers)` on the same `thread_id`.
 
 Clarification is capped at two rounds. Vague answers ("not sure") are accepted and turned into
-explicit assumptions in the run notes, so the agent never loops. A second plan-approval pause was
-left out deliberately. It would add friction for little gain, because the plan is visible in the
-progress log and in the run notes.
+explicit assumptions in the run notes, so the agent never loops.
+
+A second, optional pause lets the user approve or edit the search plan (titles, location, date
+range) before any job-board call. It is opt-in per run because it adds a step:
+
+- The web workspace switches it on by default; the API and CLI default to off.
+- It fires only on the first plan, never on broadened retries.
+- Edits pass through the same validators as model output.
+
+Each interrupt carries a `kind`, so a client knows which form to show.
+
+The web app is split the way a product would be:
+
+- `/` is a marketing page whose sample figures are checked against `samples/` by a test.
+- `/app` is the workspace. An SVG of the graph lights up node by node from the server's `step`
+  events, and a test checks the drawing against the compiled graph.
+- `/briefs` holds finished briefs and history.
 
 ## Failure modes and how they are handled
 
@@ -64,7 +81,7 @@ progress log and in the run notes.
 | Hallucinated figures | Removed by the number check |
 | Client disconnect | The run finishes on the server; the page recovers it from the checkpoint |
 
-There are 121 offline tests using fake models and providers. They cover each of these paths,
+There are 134 offline tests using fake models and providers. They cover each of these paths,
 including a 250-posting batched run and a resume after a restart.
 
 ## Known limits
