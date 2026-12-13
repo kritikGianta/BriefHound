@@ -2,6 +2,9 @@
 
 **A talent market scout agent built with LangGraph and LangChain.**
 
+**Live demo: https://briefhound-867x.onrender.com**. It runs on a free server that sleeps when
+idle, so the first visit can take a minute to load. Search history resets when the server restarts.
+
 You type a hiring request such as *"Data Analyst, Bangalore"*. BriefHound returns a short market
 brief that a customer success manager could hand to a client:
 
