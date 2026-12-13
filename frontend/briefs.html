@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your briefs · BriefHound</title>
   <meta name="description" content="BriefHound turns a one-line hiring request into an evidence-backed talent market brief: demand, pay, skills and hiring outlook, traced to real job postings.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f6f6f7">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,33 +15,27 @@
   <script defer src="/assets/vendor/gsap/ScrollTrigger.min.js"></script>
   <script type="module" src="/assets/briefs.js"></script>
 </head>
-<body>
+<body class="app-body">
   <a class="skip-link" href="#brief-main">Skip to the brief</a>
 
-  <div class="page">
-    <!-- Floating navigation -->
-    <header class="nav-wrap">
-      <nav class="nav" aria-label="Primary">
-        <a class="wordmark" href="/" aria-label="BriefHound home">
-          <img src="/assets/favicon.svg" alt="" width="26" height="26">
-          <span>BriefHound</span>
-        </a>
-        <ul class="nav__links">
-          <li><a href="/#how">How it works</a></li>
-          <li><a href="/#samples">Samples</a></li>
-          <li><a href="/#features">Features</a></li>
-          <li><a href="/#stack">Data &amp; models</a></li>
-          <li><a href="/#faq">FAQ</a></li>
-          <li><a href="/briefs" aria-current="page">Your briefs</a></li>
-        </ul>
-        <div class="nav__right">
-          <a class="nav__plain" href="/api/docs">API docs</a>
-          <a class="btn btn--dark" href="/#scout">New search</a>
-        </div>
+  <header class="appbar">
+    <div class="appbar__inner">
+      <a class="wordmark wordmark--app" href="/" aria-label="BriefHound home">
+        <img src="/assets/favicon.svg" alt="" width="24" height="24">
+        <span>BriefHound</span>
+      </a>
+      <nav class="appbar__tabs" aria-label="Workspace">
+        <a href="/app">New search</a>
+        <a href="/briefs" aria-current="page">Your briefs</a>
       </nav>
-    </header>
+      <div class="appbar__right">
+        <a class="nav__plain" href="/api/docs">API docs</a>
+        <a class="btn btn--white" href="/">Back to site</a>
+      </div>
+    </div>
+  </header>
 
-    <main id="top" class="workspace-page">
+    <main class="appmain workspace-page">
       <div class="wrap workspace">
         <aside class="history" aria-label="Briefs">
           <h2 class="history__title">Your searches</h2>
@@ -60,7 +54,7 @@
             <img src="/assets/favicon.svg" alt="" width="48" height="48">
             <h1 id="empty-title">No brief yet</h1>
             <p id="empty-text">Run a search and the brief will appear here. You can also open one of the samples.</p>
-            <a class="btn btn--dark btn--lg" href="/#scout">Start a search</a>
+            <a class="btn btn--dark btn--lg" href="/app">Start a search</a>
           </div>
           <p class="workspace__loading" id="brief-loading" hidden>Loading the brief…</p>
 
@@ -147,45 +141,17 @@
         </div>
       </div>
     </main>
-  </div>
 
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="wordmark wordmark--light" href="/"><img src="/assets/favicon-light.svg" alt="" width="26" height="26"><span>BriefHound</span></a>
-          <p>Evidence-backed talent market briefs, sniffed out from real job postings.</p>
-          <a class="status-pill" id="footer-status" href="/api/health"><i class="dot"></i><span>Checking status…</span></a>
-        </div>
-        <nav aria-label="Product">
-          <h4>Product</h4>
-          <a href="/#scout">Get a brief</a>
-          <a href="/briefs">Your briefs</a>
-          <a href="/#samples">Sample briefs</a>
-          <a href="/#how">How it works</a>
-          <a href="/#people">Who it's for</a>
-          <a href="/#faq">FAQ</a>
-        </nav>
-        <nav aria-label="Developers">
-          <h4>Developers</h4>
-          <a href="/api/docs">API docs</a>
-          <a href="/api/openapi.json">OpenAPI schema</a>
-          <a href="/api/graph">Agent graph</a>
-          <a href="/api/health">Health</a>
-        </nav>
-        <nav aria-label="Data sources">
-          <h4>Data</h4>
-          <a href="https://www.adzuna.com" rel="noopener noreferrer">Adzuna</a>
-          <a href="https://jooble.org" rel="noopener noreferrer">Jooble</a>
-          <a href="https://frankfurter.dev" rel="noopener noreferrer">Frankfurter</a>
-        </nav>
-      </div>
-      <div class="footer__bottom">
-        <p>Briefs are directional market research, not salary advice.</p>
-        <p class="footer__credits">Photos via StockSnap, CC0: <a href="https://stocksnap.io/photo/man-meeting-laptop-LSEX2DCZE4" rel="noopener noreferrer">recruiter</a> by LinkedIn Sales Navigator; <a href="https://stocksnap.io/photo/flowchart-whiteboard-CDC8HFPYWR" rel="noopener noreferrer">whiteboard</a> and <a href="https://stocksnap.io/photo/team-meeting-JBW2PXDOL6" rel="noopener noreferrer">team</a> by Startup Stock Photos; <a href="https://stocksnap.io/photo/city-skyline-HVKT6YLKOJ" rel="noopener noreferrer">skyline</a> by Matt Bango.</p>
-        <p>© 2026 BriefHound</p>
-      </div>
-      <p class="footer__giant" aria-hidden="true">BriefHound</p>
+  <footer class="appfoot">
+    <div class="wrap appfoot__inner">
+      <a class="status-pill status-pill--light" id="footer-status" href="/api/health"><i class="dot"></i><span>Checking status…</span></a>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/api/docs">API docs</a>
+        <a href="/api/graph">Graph (Mermaid)</a>
+      </nav>
+      <p>Briefs are directional market research, not salary advice.</p>
     </div>
   </footer>
 

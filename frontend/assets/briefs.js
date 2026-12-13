@@ -46,7 +46,7 @@ function historyItem({ kind, id, title, meta, status, href }) {
 
 function runHref(run) {
   if (run.status === "complete") return `/briefs#run=${encodeURIComponent(run.thread_id)}`;
-  if (run.status === "awaiting_input" || run.status === "running") return `/#resume=${encodeURIComponent(run.thread_id)}`;
+  if (run.status === "awaiting_input" || run.status === "running") return `/app#resume=${encodeURIComponent(run.thread_id)}`;
   return null;
 }
 
@@ -108,7 +108,7 @@ async function open(selection) {
     } else {
       const snap = await getJSON(`/api/runs/${encodeURIComponent(selection.id)}?user_id=${USER}`);
       if (snap.status !== "complete") {
-        showEmpty("This search has no brief yet", "It is still running or waiting for your answer. Continue it from the scout.");
+        showEmpty("This search has no brief yet", "It is still running or waiting for your answer. Continue it from the workspace.");
         return;
       }
       renderBrief(snap.brief, snap.markdown, { threadId: selection.id });
@@ -142,7 +142,7 @@ async function init() {
   runs = history_.status === "fulfilled" ? history_.value : [];
   samples = samples_.status === "fulfilled" ? samples_.value : [];
   if (history_.status === "rejected") toast("Couldn't load your searches");
-  // A search started on the landing page but not yet written to the checkpointer shows as in progress.
+  // A search started in the workspace but not yet written to the checkpointer shows as in progress.
   const pending = sessionStorage.getItem(RUN_KEY);
   if (pending && !runs.some((r) => r.thread_id === pending)) runs.unshift({ thread_id: pending, status: "running", request: "Current search" });
   renderHistory();

@@ -1,27 +1,13 @@
-// BriefHound landing page: the live scout (form -> running -> clarify -> done), the sample
-// preview and the accordion. Finished briefs open on /briefs. Plain ES module, no build step.
+// BriefHound workspace (/app): start a search, answer the agent's questions, approve or edit the
+// search plan, and watch the run on the live graph. Finished briefs open on /briefs.
+// Plain ES module, no build step.
 
-import {
-  $,
-  $$,
-  apiError,
-  barList,
-  briefTitle,
-  el,
-  fmt,
-  getJSON,
-  ID_PATTERN,
-  loadHealth,
-  moneyShort,
-  OUTLOOK_CLASS,
-  parseQuestion,
-  pct,
-  RUN_KEY,
-  tip,
-  toast,
-  USER,
-} from "./core.js";
-import { initLandingMotion, panelIn } from "./motion.js";
+import { $, $$, apiError, briefTitle, el, fmt, getJSON, ID_PATTERN, loadHealth, parseQuestion, RUN_KEY, toast, USER } from "./core.js";
+import { createGraphView } from "./graph.js";
+import { panelIn } from "./motion.js";
+
+const REVIEW_KEY = "briefhound:review-plan";
+const graph = createGraphView($("#agent-graph"), $("#graph-status"));
 
 // POST that answers with Server-Sent Events. EventSource only supports GET, so the stream is read
 // with fetch and parsed here.
@@ -58,23 +44,24 @@ async function streamEvents(url, body, onEvent) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Scout widget state machine: form -> running -> (clarify -> running)* -> done | error
+// Panels: form -> running -> (clarify | plan -> running)* -> done | error
 
 const panels = $$("[data-panel]");
 function showPanel(name) {
   for (const panel of panels) panel.hidden = panel.dataset.panel !== name;
+  panelIn(panels.find((p) => p.dataset.panel === name));
 }
+const activePanel = () => panels.find((p) => !p.hidden)?.dataset.panel;
 
 const STEP_OF_NODE = {
   recall: "intake",
   intake: "intake",
   clarify: "intake",
   plan: "plan",
+  review_plan: "plan",
   fetch: "fetch",
-  compute_metrics: "analyze",
-  analyze_batch: "analyze",
-  merge_skills: "analyze",
-  write_brief: "brief",
+  analyze: "analyze",
+  brief: "brief",
   remember: "brief",
 };
 const STEP_ORDER = ["intake", "plan", "fetch", "analyze", "brief"];
@@ -108,7 +95,30 @@ function finishSteps() {
   }
 }
 
-let current = null; // { threadId, request, settled }
+// ---- run log tab ----
+
+function clearLog() {
+  $("#run-log").replaceChildren();
+}
+
+function logLine(event) {
+  const list = $("#run-log");
+  $(".runlog__empty", list)?.remove();
+  list.append(
+    el(
+      "li",
+      { class: `runlog__item${event.level === "warning" ? " is-warn" : ""}` },
+      el("span", { class: "runlog__node", text: event.node }),
+      el("span", { class: "runlog__msg", text: event.message }),
+      event.model ? el("span", { class: "runlog__model", text: event.model.split(":").pop() }) : null,
+    ),
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Event handling
+
+let current = null; // { threadId, request, settled, review, pauseKind }
 
 function handleEvent(event) {
   switch (event.type) {
@@ -116,14 +126,24 @@ function handleEvent(event) {
       current.threadId = event.thread_id;
       sessionStorage.setItem(RUN_KEY, event.thread_id);
       break;
+    case "step":
+      graph?.step(event.node);
+      break;
     case "progress": {
+      graph?.progress(event);
+      logLine(event);
       const step = STEP_OF_NODE[event.node];
       if (step) setStep(step, event.message, event.level);
       break;
     }
     case "interrupt":
       current.settled = true;
-      showClarify(event);
+      current.threadId = event.thread_id || current.threadId;
+      current.pauseKind = event.kind || "clarify";
+      sessionStorage.setItem(RUN_KEY, current.threadId);
+      graph?.pause(current.pauseKind);
+      if (current.pauseKind === "plan_review") showPlanReview(event);
+      else showClarify(event);
       break;
     case "complete":
       current.settled = true;
@@ -134,6 +154,7 @@ function handleEvent(event) {
       break;
     case "error":
       current.settled = true;
+      graph?.failed();
       showError(event.message);
       break;
     default:
@@ -164,8 +185,14 @@ async function recover(threadId, attempts = 40) {
     } catch {
       snap = null;
     }
-    if (snap?.status === "complete") return handleEvent({ type: "complete", ...snap });
-    if (snap?.status === "awaiting_input") return handleEvent({ type: "interrupt", thread_id: threadId, ...snap.interrupt });
+    if (snap?.status === "complete") {
+      graph?.replay(snap.log, { review: current.review });
+      return handleEvent({ type: "complete", ...snap });
+    }
+    if (snap?.status === "awaiting_input") {
+      graph?.replay(snap.log, { review: current.review });
+      return handleEvent({ type: "interrupt", thread_id: threadId, ...snap.interrupt });
+    }
     if (snap?.status === "incomplete") break;
     await new Promise((r) => setTimeout(r, 3000));
   }
@@ -179,28 +206,30 @@ function setBusy(busy) {
 }
 
 function startRun(text) {
-  current = { threadId: null, request: text, settled: false };
+  const review = $("#review-plan").checked;
+  current = { threadId: null, request: text, settled: false, review };
   $("#running-request").textContent = text;
   resetSteps();
+  clearLog();
+  graph?.start({ review });
   showPanel("running");
   setBusy(true);
-  $("#scout").scrollIntoView({ block: "nearest" });
-  runStream("/api/runs", { request: text, user_id: USER });
+  runStream("/api/runs", { request: text, user_id: USER, review_plan: review });
 }
 
-function resumeRun(answer) {
+function resumeRun(answer, stepText) {
   current.settled = false;
+  graph?.resumed(current.pauseKind);
   showPanel("running");
-  setStep("intake", "Thanks, updating the request…");
+  if (stepText) setStep(current.pauseKind === "plan_review" ? "fetch" : "intake", stepText);
   runStream(`/api/runs/${current.threadId}/resume`, { answer, user_id: USER });
 }
 
-// ---- clarify ----
+// ---------------------------------------------------------------------------------------------
+// Clarify
 
 function showClarify(event) {
-  current.threadId = event.thread_id || current.threadId;
   current.questions = event.questions || [];
-  sessionStorage.setItem(RUN_KEY, current.threadId);
   $("#clarify-round").textContent =
     event.round > 1
       ? `Round ${event.round} of ${event.max_rounds}. After this I'll go with sensible defaults.`
@@ -240,11 +269,130 @@ function showClarify(event) {
 $("#clarify-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const answers = current.questions.map((_, i) => $(`#answer-${i}`).value.trim());
-  resumeRun(answers.some(Boolean) ? answers : "no preference");
+  resumeRun(answers.some(Boolean) ? answers : "no preference", "Thanks, updating the request…");
 });
-$("#skip-clarify").addEventListener("click", () => resumeRun("no preference"));
+$("#skip-clarify").addEventListener("click", () => resumeRun("no preference", "Going with sensible defaults…"));
 
-// ---- done / error ----
+// ---------------------------------------------------------------------------------------------
+// Plan review: approve as proposed, or edit titles, location and date range
+
+const MAX_TITLES = 5;
+let proposed = null; // the plan as the agent proposed it
+let titles = [];
+
+function renderTitles() {
+  $("#plan-titles").replaceChildren(
+    ...titles.map((title, i) =>
+      el(
+        "li",
+        { class: "title-pill" },
+        el("span", { text: title }),
+        el("button", {
+          type: "button",
+          class: "title-pill__x",
+          "aria-label": `Remove ${title}`,
+          text: "×",
+          onclick: () => {
+            titles.splice(i, 1);
+            renderTitles();
+            syncPlanButton();
+          },
+        }),
+      ),
+    ),
+  );
+  const full = titles.length >= MAX_TITLES;
+  $("#plan-title-input").disabled = full;
+  $("#plan-title-add").disabled = full;
+  $("#plan-title-input").placeholder = full ? "Five titles is the maximum" : "Add a title, then press Enter";
+}
+
+function planEdits() {
+  if (!proposed) return {};
+  const edits = {};
+  const sameTitles = titles.length === proposed.title_variants.length && titles.every((t, i) => t === proposed.title_variants[i]);
+  if (!sameTitles) edits.title_variants = [...titles];
+  const location = $("#plan-location").value.trim();
+  if (location !== (proposed.location || "")) edits.location = location;
+  const days = Number($("#plan-days").value);
+  if (days !== proposed.max_days_old) edits.max_days_old = days;
+  return edits;
+}
+
+function syncPlanButton() {
+  const edited = Object.keys(planEdits()).length > 0;
+  $("#plan-submit").textContent = edited ? "Search with my changes" : "Approve and search";
+  $("#plan-reset").hidden = !edited;
+  $("#plan-error").hidden = true;
+}
+
+function fillPlan(plan) {
+  titles = [...plan.title_variants];
+  renderTitles();
+  $("#plan-location").value = plan.location || "";
+  $("#plan-location").placeholder = `Leave empty to search all of ${plan.country || "the country"}`;
+  const days = $("#plan-days");
+  if (![...days.options].some((o) => Number(o.value) === plan.max_days_old)) {
+    days.append(el("option", { value: plan.max_days_old, text: `Last ${plan.max_days_old} days` }));
+  }
+  days.value = String(plan.max_days_old);
+  syncPlanButton();
+}
+
+function showPlanReview(event) {
+  proposed = event.plan || null;
+  if (!proposed) {
+    resumeRun("approve");
+    return;
+  }
+  $("#plan-why").textContent = proposed.rationale || "";
+  $("#plan-why").hidden = !proposed.rationale;
+  fillPlan(proposed);
+  setStep("plan", "Plan ready, waiting for your approval");
+  showPanel("plan");
+  $("#plan-submit").focus({ preventScroll: true });
+}
+
+function addTitle() {
+  const field = $("#plan-title-input");
+  const title = field.value.trim().replace(/\s+/g, " ");
+  if (!title) return;
+  if (titles.some((t) => t.toLowerCase() === title.toLowerCase())) {
+    toast("That title is already in the plan");
+  } else if (titles.length < MAX_TITLES) {
+    titles.push(title);
+    renderTitles();
+    syncPlanButton();
+  }
+  field.value = "";
+  field.focus();
+}
+
+$("#plan-title-add").addEventListener("click", addTitle);
+$("#plan-title-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    addTitle();
+  }
+});
+$("#plan-location").addEventListener("input", syncPlanButton);
+$("#plan-days").addEventListener("change", syncPlanButton);
+$("#plan-reset").addEventListener("click", () => proposed && fillPlan(proposed));
+
+$("#plan-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!titles.length) {
+    $("#plan-error").textContent = "Keep at least one job title to search.";
+    $("#plan-error").hidden = false;
+    return;
+  }
+  const edits = planEdits();
+  const edited = Object.keys(edits).length > 0;
+  resumeRun(edited ? edits : { approve: true }, edited ? "Searching with your changes…" : "Plan approved, searching…");
+});
+
+// ---------------------------------------------------------------------------------------------
+// Done / error
 
 function showDone(brief, threadId) {
   $("#done-title").textContent = `${briefTitle(brief.role, brief.location) || "Market"} brief is ready`;
@@ -259,16 +407,19 @@ function showError(message) {
 }
 
 $("#new-run").addEventListener("click", () => {
+  graph?.reset();
   showPanel("form");
   $("#request-input").focus();
 });
 $("#retry-run").addEventListener("click", () => {
+  graph?.reset();
   showPanel("form");
   if (current?.request) $("#request-input").value = current.request;
   $("#request-input").focus();
 });
 
-// ---- form ----
+// ---------------------------------------------------------------------------------------------
+// Form
 
 const input = $("#request-input");
 const inputError = $("#request-error");
@@ -291,25 +442,19 @@ input.addEventListener("keydown", (e) => {
     $("#request-form").requestSubmit();
   }
 });
-// Example requests (the "time slot" list) fill the request box.
-const activePanel = () => panels.find((p) => !p.hidden)?.dataset.panel;
+
 function pickExample(text, button) {
-  const state = activePanel();
-  if (state === "running" || state === "clarify") {
-    toast("Finish the current run first");
-    return;
-  }
-  if (state !== "form") showPanel("form");
+  if (activePanel() !== "form") return;
   input.value = text;
   inputError.hidden = true;
-  $$(".slot").forEach((s) => s.classList.toggle("is-picked", s === button));
+  $$("[data-example]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
   input.focus({ preventScroll: true });
 }
 document.addEventListener("click", (e) => {
   const button = e.target.closest("[data-example]");
   if (button) pickExample(button.dataset.example, button);
 });
-input.addEventListener("input", () => $$(".slot.is-picked").forEach((s) => s.classList.remove("is-picked")));
+input.addEventListener("input", () => $$("[data-example]").forEach((b) => b.setAttribute("aria-pressed", "false")));
 
 for (const button of $$(".toggle__btn")) {
   button.addEventListener("click", () => {
@@ -317,153 +462,39 @@ for (const button of $$(".toggle__btn")) {
       b.classList.toggle("is-on", b === button);
       b.setAttribute("aria-pressed", String(b === button));
     });
-    $$("#slots li").forEach((li) => (li.hidden = li.dataset.kind !== button.dataset.filter));
+    $$("#examples li").forEach((li) => (li.hidden = li.dataset.kind !== button.dataset.filter));
   });
 }
 
-// ---------------------------------------------------------------------------------------------
-// "How it works" accordion: advances on its own until the visitor picks an item.
+// The plan-review switch remembers its last setting in this browser.
+const review = $("#review-plan");
+if (localStorage.getItem(REVIEW_KEY) === "off") review.checked = false;
+review.addEventListener("change", () => localStorage.setItem(REVIEW_KEY, review.checked ? "on" : "off"));
 
-const acc = $("#acc");
-const accItems = $$(".acc__item");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let accTimer;
-function setAcc(index, byUser = false) {
-  accItems.forEach((item, i) => {
-    item.classList.toggle("is-active", i === index);
-    item.setAttribute("aria-expanded", String(i === index));
+// ---------------------------------------------------------------------------------------------
+// Graph / log tabs
+
+const tabs = [$("#tab-graph"), $("#tab-log")];
+function selectTab(tab) {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    $(`#${t.getAttribute("aria-controls")}`).hidden = !on;
+  }
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(next);
+    next.focus();
   });
-  $$("[data-visual]").forEach((panel) => (panel.hidden = panel.dataset.visual !== String(index)));
-  panelIn($(`[data-visual="${index}"]`));
-  const bar = $(".acc__progress span", accItems[index]);
-  bar.style.animation = "none";
-  void bar.offsetWidth; // restart the progress animation
-  bar.style.animation = "";
-  clearTimeout(accTimer);
-  if (byUser) {
-    acc.classList.remove("is-auto");
-    return;
-  }
-  accTimer = setTimeout(() => setAcc((index + 1) % accItems.length), 7000);
-}
-accItems.forEach((item, i) => item.addEventListener("click", () => setAcc(i, true)));
-if (!reduceMotion && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) {
-      observer.disconnect();
-      acc.classList.add("is-auto");
-      setAcc(0);
-    }
-  }, { threshold: 0.4 });
-  observer.observe(acc);
-}
-
-
-// ---------------------------------------------------------------------------------------------
-// Samples, preferences, health
-
-const sampleCache = new Map();
-let currentSample = null;
-
-async function fetchSample(name) {
-  if (!sampleCache.has(name)) sampleCache.set(name, await getJSON(`/api/samples/${encodeURIComponent(name)}`));
-  return sampleCache.get(name);
-}
-
-async function loadSamples() {
-  const list = $("#samples-list");
-  try {
-    const samples = await getJSON("/api/samples");
-    if (!samples.length) {
-      list.replaceChildren(el("p", { class: "muted center pad", text: "No samples saved yet." }));
-      return;
-    }
-    $("#sample-tabs").replaceChildren(
-      ...samples.map((s, i) =>
-        el("button", {
-          type: "button",
-          role: "tab",
-          class: "tab",
-          id: `tab-${s.name}`,
-          "aria-selected": String(i === 0),
-          "aria-controls": "samples-list",
-          text: briefTitle(s.role, s.location),
-          onclick: () => selectSample(s.name),
-        }),
-      ),
-    );
-    await selectSample(samples[0].name);
-  } catch {
-    list.replaceChildren(el("p", { class: "muted center pad", text: "Samples are unavailable right now." }));
-  }
-}
-
-async function selectSample(name) {
-  currentSample = name;
-  $$("#sample-tabs .tab").forEach((t) => t.setAttribute("aria-selected", String(t.id === `tab-${name}`)));
-  try {
-    renderPreview(await fetchSample(name));
-    panelIn($("#samples-list"));
-  } catch (err) {
-    toast(err.message);
-  }
-}
-
-// A compact, real preview of a saved sample inside the showcase window.
-function renderPreview({ brief, interaction }) {
-  const m = brief.metrics || {};
-  const salary = m.salary || {};
-  const rounds = interaction?.clarifications || [];
-  const asked = rounds.reduce((n, r) => n + (r.questions || []).length, 0);
-  $("#sample-caption").textContent = asked
-    ? `Started as “${interaction.request}”. The agent asked ${asked} question${asked > 1 ? "s" : ""}, got “${rounds[rounds.length - 1].answer}”, then searched.`
-    : `“${interaction?.request || brief.role}” was clear, so the agent went straight to the search.`;
-  const side = el(
-    "div",
-    { class: "pv__side", "aria-hidden": "true" },
-    ["Brief", "Pay", "Skills", "Employers", "Evidence"].map((label, i) => el("span", { class: i === 0 ? "is-on" : "" }, label)),
-  );
-  const stats = [
-    ["Relevant postings", fmt(m.relevant_postings)],
-    ["Median pay", salary.median ? moneyShort(salary.median, salary.currency) : "–"],
-    ["Employers", fmt(m.distinct_employers)],
-    ["Market size", m.total_available ? `~${fmt(m.total_available)}` : "–"],
-  ];
-  const main = el(
-    "div",
-    { class: "pv__main" },
-    el(
-      "div",
-      { class: "pv__title" },
-      el("h3", { text: briefTitle(brief.role, brief.location) }),
-      el("span", { class: OUTLOOK_CLASS[brief.hiring_outlook] || "" }, el("span", { class: "outlook__badge", text: brief.hiring_outlook })),
-    ),
-    el("p", { class: "pv__sub", text: brief.outlook_reason }),
-    el("div", { class: "pv__stats" }, stats.map(([k, v]) => el("div", {}, el("small", { text: k }), el("b", { text: v })))),
-    el(
-      "div",
-      { class: "pv__bars" },
-      barList((brief.top_skills || []).slice(0, 5), {
-        label: (s) => s.skill,
-        value: (s) => s.share,
-        valueText: (s) => pct(s.share),
-        ariaLabel: "Top skills",
-        tooltip: (s) => tip(s.skill, `${fmt(s.postings)} of ${fmt(brief.postings_with_skills)} postings that name skills`),
-      }),
-    ),
-  );
-  const log = el(
-    "div",
-    { class: "pv__log" },
-    el("h4", {}, el("i", { class: "dot dot--green" }), "Run log"),
-    el("ol", {}, (interaction?.progress || []).slice(0, 8).map((line) => el("li", { text: line }))),
-  );
-  $("#samples-list").replaceChildren(side, main, log);
-}
-
-$("#open-sample").addEventListener("click", () => {
-  if (currentSample) location.href = `/briefs#sample=${encodeURIComponent(currentSample)}`;
 });
+
+// ---------------------------------------------------------------------------------------------
+// Preferences, health, session recovery
 
 async function loadPreferences() {
   try {
@@ -507,22 +538,25 @@ async function checkHealth() {
   const name = (p) => p.charAt(0).toUpperCase() + p.slice(1);
   dot.className = "status-dot is-ok";
   $("#meta-health").textContent = "Online";
-  $("#meta-providers").textContent = `Live postings from ${health.providers.map(name).join(" and ")}`;
-  $("#meta-models").textContent = health.models.length > 1 ? `${health.models.length}-model fallback chain` : "1 model configured";
+  $("#meta-sources").textContent = `Live postings from ${health.providers.map(name).join(" and ")} · ${health.models.length}-model fallback chain`;
 }
 
-// Pick up a run that was in flight when the page was reloaded.
+// Pick up a run that was in flight when the page was reloaded, or one linked from /briefs.
 async function resumeFromSession() {
   const threadId = sessionStorage.getItem(RUN_KEY);
   if (!threadId) return;
   try {
     const snap = await getJSON(`/api/runs/${threadId}?user_id=${USER}`);
-    current = { threadId, request: snap.request_text, settled: false };
+    const reviewed = (snap.log || []).some((e) => e.node === "review_plan") || snap.interrupt?.kind === "plan_review";
+    current = { threadId, request: snap.request_text, settled: false, review: reviewed };
     $("#running-request").textContent = snap.request_text || "";
+    for (const event of snap.log || []) logLine(event);
     if (snap.status === "awaiting_input") {
+      graph?.replay(snap.log, { review: reviewed });
       handleEvent({ type: "interrupt", thread_id: threadId, ...snap.interrupt });
     } else if (snap.status === "running") {
       resetSteps();
+      graph?.replay(snap.log, { review: reviewed });
       showPanel("running");
       await recover(threadId);
     } else {
@@ -533,20 +567,19 @@ async function resumeFromSession() {
   }
 }
 
-// Old deep links to a sample (/#sample=name) now live on the briefs page.
-const sampleLink = /^#sample=([A-Za-z0-9_-]{1,64})$/.exec(location.hash);
-if (sampleLink) location.replace(`/briefs#sample=${sampleLink[1]}`);
-
-// The briefs page links unfinished runs here (/#resume=id) so the question can be answered.
+// /briefs links unfinished runs here (/app#resume=id) so the question can be answered.
 const resumeLink = /^#resume=(.+)$/.exec(location.hash);
-if (resumeLink && ID_PATTERN.test(resumeLink[1])) {
-  sessionStorage.setItem(RUN_KEY, resumeLink[1]);
-  history.replaceState(null, "", "/#scout");
-  $("#scout").scrollIntoView({ block: "start" });
+if (resumeLink && ID_PATTERN.test(decodeURIComponent(resumeLink[1]))) {
+  sessionStorage.setItem(RUN_KEY, decodeURIComponent(resumeLink[1]));
+  history.replaceState(null, "", "/app");
+}
+// A request can be prefilled with /app#q=Data%20Analyst%2C%20Pune.
+const prefill = /^#q=(.+)$/.exec(location.hash);
+if (prefill) {
+  input.value = decodeURIComponent(prefill[1]).slice(0, 300);
+  history.replaceState(null, "", "/app");
 }
 
-initLandingMotion();
 checkHealth();
-loadSamples();
 loadPreferences();
 resumeFromSession();

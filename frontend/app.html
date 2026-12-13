@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New search · BriefHound</title>
+  <meta name="description" content="Start a talent market brief: describe the role and city, answer any questions, approve the search plan and watch the agent work.">
+  <meta name="theme-color" content="#f6f6f7">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/vendor/gsap/gsap.min.js"></script>
+  <script defer src="/assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#run">Skip to the search</a>
+
+  <header class="appbar">
+    <div class="appbar__inner">
+      <a class="wordmark wordmark--app" href="/" aria-label="BriefHound home">
+        <img src="/assets/favicon.svg" alt="" width="24" height="24">
+        <span>BriefHound</span>
+      </a>
+      <nav class="appbar__tabs" aria-label="Workspace">
+        <a href="/app" aria-current="page">New search</a>
+        <a href="/briefs">Your briefs</a>
+      </nav>
+      <div class="appbar__right">
+        <span class="status-chip"><span class="status-dot" id="health-dot"></span><span id="meta-health">Checking service…</span></span>
+        <a class="nav__plain" href="/api/docs">API docs</a>
+        <a class="btn btn--white" href="/">Back to site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="appmain">
+    <div class="wrap app-grid">
+      <!-- Left: the conversation with the agent -->
+      <section class="app-card app-run" id="run" aria-labelledby="run-title" aria-live="polite">
+        <div class="app-run__head">
+          <div>
+            <h1 id="run-title">New market brief</h1>
+            <p class="muted">Describe who you're hiring and where. The agent asks what it needs, then searches live postings.</p>
+          </div>
+          <p class="app-run__meta" id="meta-sources"></p>
+        </div>
+
+        <form class="panel" id="request-form" data-panel="form" novalidate>
+          <label class="label" for="request-input">Who are you hiring, and where?</label>
+          <textarea id="request-input" name="request" rows="3" maxlength="300" required
+            placeholder="e.g. Senior Data Analyst, Bangalore, hybrid"></textarea>
+          <p class="field-error" id="request-error" role="alert" hidden></p>
+
+          <div class="examples">
+            <div class="examples__head">
+              <span class="label">Or try one</span>
+              <div class="toggle" role="group" aria-label="Filter examples">
+                <button type="button" class="toggle__btn is-on" data-filter="clear" aria-pressed="true">Clear</button>
+                <button type="button" class="toggle__btn" data-filter="vague" aria-pressed="false">Vague</button>
+              </div>
+            </div>
+            <ul class="examples__list" id="examples">
+              <li data-kind="clear"><button type="button" class="chip" data-example="Data Analyst, Bangalore">Data Analyst, Bangalore</button></li>
+              <li data-kind="clear"><button type="button" class="chip" data-example="Registered Nurse, London">Registered Nurse, London</button></li>
+              <li data-kind="clear"><button type="button" class="chip" data-example="Data Engineer, Berlin, salaries in EUR">Data Engineer, Berlin</button></li>
+              <li data-kind="clear"><button type="button" class="chip" data-example="Product Manager, Toronto">Product Manager, Toronto</button></li>
+              <li data-kind="clear"><button type="button" class="chip" data-example="Accountant, Sydney">Accountant, Sydney</button></li>
+              <li data-kind="vague" hidden><button type="button" class="chip" data-example="Engineer, Texas">Engineer, Texas</button></li>
+              <li data-kind="vague" hidden><button type="button" class="chip" data-example="Designer">Designer</button></li>
+              <li data-kind="vague" hidden><button type="button" class="chip" data-example="Sales roles in India">Sales roles in India</button></li>
+              <li data-kind="vague" hidden><button type="button" class="chip" data-example="Analyst, Europe">Analyst, Europe</button></li>
+            </ul>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="review-plan" checked>
+            <span class="switch__track" aria-hidden="true"></span>
+            <span><strong>Let me review the search plan</strong><small>The agent pauses before any job-board call so you can approve or edit the titles, location and date range.</small></span>
+          </label>
+
+          <button class="btn btn--dark btn--block btn--lg" type="submit" id="submit-btn">Scout the market</button>
+          <div class="prefs" id="prefs" hidden>
+            <span class="prefs__text" id="prefs-text"></span>
+            <button type="button" class="link-btn" id="forget-prefs">Forget</button>
+          </div>
+        </form>
+
+        <div class="panel" data-panel="running" hidden>
+          <div class="panel__head">
+            <h2>Scouting</h2>
+            <span class="muted small" id="running-request"></span>
+          </div>
+          <ol class="steps" id="steps">
+            <li data-step="intake"><span class="step__icon"></span><div><p class="step__title">Understand the request</p><p class="step__detail"></p></div></li>
+            <li data-step="plan"><span class="step__icon"></span><div><p class="step__title">Plan the search</p><p class="step__detail"></p></div></li>
+            <li data-step="fetch"><span class="step__icon"></span><div><p class="step__title">Fetch live postings</p><p class="step__detail"></p></div></li>
+            <li data-step="analyze"><span class="step__icon"></span><div><p class="step__title">Analyse demand, pay and skills</p><p class="step__detail"></p></div></li>
+            <li data-step="brief"><span class="step__icon"></span><div><p class="step__title">Write the brief</p><p class="step__detail"></p></div></li>
+          </ol>
+        </div>
+
+        <form class="panel" id="clarify-form" data-panel="clarify" hidden novalidate>
+          <div class="panel__head">
+            <h2>A quick question</h2>
+            <span class="pause-tag">Paused for you</span>
+          </div>
+          <p class="muted small" id="clarify-round"></p>
+          <div id="clarify-questions" class="questions"></div>
+          <button class="btn btn--dark btn--block btn--lg" type="submit">Continue the search</button>
+          <button class="link-btn link-btn--center" type="button" id="skip-clarify">Skip, use sensible defaults</button>
+        </form>
+
+        <form class="panel" id="plan-form" data-panel="plan" hidden novalidate>
+          <div class="panel__head">
+            <h2>Review the search plan</h2>
+            <span class="pause-tag">Paused for you</span>
+          </div>
+          <p class="muted small">Nothing has been searched yet. Run the plan as proposed, or change it first.</p>
+          <p class="plan-why" id="plan-why"></p>
+
+          <div class="field">
+            <span class="label" id="titles-label">Job titles to search <small class="muted">(up to 5)</small></span>
+            <ul class="title-list" id="plan-titles" aria-labelledby="titles-label"></ul>
+            <div class="title-add">
+              <input type="text" id="plan-title-input" maxlength="80" placeholder="Add a title, then press Enter" aria-label="Add a job title" autocomplete="off">
+              <button type="button" class="btn btn--white" id="plan-title-add">Add</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="plan-location">Location</label>
+              <input type="text" id="plan-location" maxlength="80" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="label" for="plan-days">Posted within</label>
+              <select id="plan-days">
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="60">Last 60 days</option>
+                <option value="90">Last 90 days</option>
+              </select>
+            </div>
+          </div>
+          <p class="field-error" id="plan-error" role="alert" hidden></p>
+          <button class="btn btn--dark btn--block btn--lg" type="submit" id="plan-submit">Approve and search</button>
+          <button class="link-btn link-btn--center" type="button" id="plan-reset" hidden>Undo my changes</button>
+        </form>
+
+        <div class="panel" data-panel="done" hidden>
+          <div class="done">
+            <span class="done__icon" aria-hidden="true"></span>
+            <div>
+              <p class="done__title" id="done-title">Your brief is ready</p>
+              <p class="done__meta" id="done-meta"></p>
+            </div>
+          </div>
+          <a class="btn btn--dark btn--block btn--lg" id="view-brief" href="/briefs">Open the brief</a>
+          <button class="btn btn--white btn--block btn--lg" type="button" id="new-run">Start another search</button>
+        </div>
+
+        <div class="panel" data-panel="error" hidden>
+          <div class="panel__head"><h2>Something went wrong</h2></div>
+          <div class="callout callout--error"><p id="error-text"></p></div>
+          <button class="btn btn--dark btn--block btn--lg" type="button" id="retry-run">Try again</button>
+        </div>
+      </section>
+
+      <!-- Right: what the agent is doing -->
+      <aside class="app-card app-side" aria-labelledby="side-title">
+        <div class="app-side__head">
+          <h2 id="side-title">Under the hood</h2>
+          <div class="seg-tabs" role="tablist" aria-label="Agent view">
+            <button type="button" role="tab" class="seg-tab" id="tab-graph" aria-controls="view-graph" aria-selected="true">Graph</button>
+            <button type="button" role="tab" class="seg-tab" id="tab-log" aria-controls="view-log" aria-selected="false" tabindex="-1">Run log</button>
+          </div>
+        </div>
+
+        <div id="view-graph" role="tabpanel" aria-labelledby="tab-graph">
+          <p class="muted small" id="graph-status">The LangGraph state machine behind every brief. Start a search to watch it run.</p>
+          <!-- Hand-drawn copy of briefhound/graph.py. tests/test_web.py checks the data-node names
+               match the compiled StateGraph, so the drawing cannot drift from the code. -->
+          <svg class="agraph" id="agent-graph" viewBox="0 0 340 566" role="img" aria-labelledby="graph-title graph-desc">
+            <title id="graph-title">Agent graph</title>
+            <desc id="graph-desc">START, recall, intake, then clarify (a pause for questions) or plan. Plan goes to review_plan (an optional pause) or fetch. Fetch loops back to plan when too few postings are found, otherwise goes to compute_metrics, which sends batches to analyze_batch in parallel, then merge_skills, write_brief, remember and END.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L8 4 L0 8 z" class="ge-head"/>
+              </marker>
+            </defs>
+
+            <g class="ge-group" fill="none">
+              <path class="ge" data-edge="__start__>recall" d="M120 24 V36" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="recall>intake" d="M120 66 V88" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="intake>clarify" d="M182 97 H206" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="clarify>intake" d="M208 111 H184" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="intake>plan" d="M120 118 V150" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="plan>review_plan" d="M182 165 C196 165 196 191 206 191" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="review_plan>fetch" d="M208 199 C194 199 196 217 184 217" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="plan>fetch" d="M120 180 V202" marker-end="url(#arrow)"/>
+              <path class="ge ge--loop" data-edge="fetch>plan" d="M58 217 C30 217 30 165 56 165" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="fetch>compute_metrics" d="M120 232 V262" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="compute_metrics>analyze_batch" data-batch="0" d="M120 292 C120 306 59 306 59 322" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="compute_metrics>analyze_batch" data-batch="1" d="M120 292 C120 306 170 306 170 322" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="compute_metrics>analyze_batch" data-batch="2" d="M120 292 C120 306 281 306 281 322" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="analyze_batch>merge_skills" data-batch="0" d="M59 352 C59 368 120 366 120 382" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="analyze_batch>merge_skills" data-batch="1" d="M170 352 C170 368 120 366 120 382" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="analyze_batch>merge_skills" data-batch="2" d="M281 352 C281 368 120 366 120 382" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="compute_metrics>merge_skills" d="M120 292 V382" hidden/>
+              <path class="ge" data-edge="merge_skills>write_brief" d="M120 412 V434" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="write_brief>remember" d="M120 464 V486" marker-end="url(#arrow)"/>
+              <path class="ge" data-edge="remember>__end__" d="M120 516 V532" marker-end="url(#arrow)"/>
+            </g>
+
+            <text class="ge-label" x="8" y="194">too few</text>
+            <text class="ge-label" x="196" y="304">Send</text>
+
+            <g class="gn gn--end" data-node="__start__"><rect x="96" y="6" width="48" height="18" rx="9"/><text x="120" y="18.5">START</text></g>
+            <g class="gn" data-node="recall"><rect x="58" y="36" width="124" height="30" rx="9"/><text x="120" y="55">recall</text></g>
+            <g class="gn" data-node="intake"><rect x="58" y="88" width="124" height="30" rx="9"/><text x="120" y="107">intake</text><text class="gn-count" x="174" y="84"></text></g>
+            <g class="gn gn--pause" data-node="clarify"><rect x="208" y="88" width="124" height="30" rx="9"/><text x="270" y="107">clarify</text><text class="gn-note" x="270" y="132">pause: questions</text></g>
+            <g class="gn" data-node="plan"><rect x="58" y="150" width="124" height="30" rx="9"/><text x="120" y="169">plan</text><text class="gn-count" x="174" y="146"></text></g>
+            <g class="gn gn--pause" data-node="review_plan"><rect x="208" y="176" width="124" height="30" rx="9"/><text x="270" y="195">review_plan</text><text class="gn-note" x="270" y="220">pause: approve plan</text></g>
+            <g class="gn" data-node="fetch"><rect x="58" y="202" width="124" height="30" rx="9"/><text x="120" y="221">fetch</text><text class="gn-count" x="174" y="198"></text></g>
+            <g class="gn" data-node="compute_metrics"><rect x="58" y="262" width="124" height="30" rx="9"/><text x="120" y="281">compute_metrics</text></g>
+            <g class="gn gn--batch" data-node="analyze_batch">
+              <g class="gn-batch" data-batch="0"><rect x="10" y="322" width="98" height="30" rx="9"/><text x="59" y="341">analyze_batch</text></g>
+              <g class="gn-batch" data-batch="1"><rect x="121" y="322" width="98" height="30" rx="9"/><text x="170" y="341">analyze_batch</text></g>
+              <g class="gn-batch" data-batch="2"><rect x="232" y="322" width="98" height="30" rx="9"/><text x="281" y="341">analyze_batch</text></g>
+            </g>
+            <g class="gn" data-node="merge_skills"><rect x="58" y="382" width="124" height="30" rx="9"/><text x="120" y="401">merge_skills</text></g>
+            <g class="gn" data-node="write_brief"><rect x="58" y="434" width="124" height="30" rx="9"/><text x="120" y="453">write_brief</text></g>
+            <g class="gn" data-node="remember"><rect x="58" y="486" width="124" height="30" rx="9"/><text x="120" y="505">remember</text></g>
+            <g class="gn gn--end" data-node="__end__"><rect x="100" y="532" width="40" height="18" rx="9"/><text x="120" y="544.5">END</text></g>
+          </svg>
+          <ul class="graph-legend">
+            <li><i class="lg lg--done"></i>Done</li>
+            <li><i class="lg lg--active"></i>Running</li>
+            <li><i class="lg lg--pause"></i>Waiting for you</li>
+            <li><i class="lg lg--dash"></i>Human-in-the-loop pause</li>
+          </ul>
+        </div>
+
+        <div id="view-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+          <ol class="runlog" id="run-log">
+            <li class="runlog__empty">Progress messages from each step appear here.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="appfoot">
+    <div class="wrap appfoot__inner">
+      <a class="status-pill status-pill--light" id="footer-status" href="/api/health"><i class="dot"></i><span>Checking status…</span></a>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/api/docs">API docs</a>
+        <a href="/api/graph">Graph (Mermaid)</a>
+      </nav>
+      <p>Briefs are directional market research, not salary advice.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -118,9 +118,11 @@ export function renderBrief(brief, markdown, { threadId, sample } = {}) {
     ),
   );
 
-  // Insights
+  // Insights, each able to open the postings behind it
+  const postingsById = new Map((brief.evidence || []).map((p) => [p.id, p]));
+  const rows = new Map((brief.evidence_table || []).map((r) => [r.key, r]));
   $("#insights").replaceChildren(
-    ...(brief.insights || []).map((ins) =>
+    ...(brief.insights || []).map((ins, i) =>
       el(
         "li",
         { class: "insight" },
@@ -132,6 +134,7 @@ export function renderBrief(brief, markdown, { threadId, sample } = {}) {
           el("span", { text: `${fmt(ins.supporting_postings)} postings` }),
         ),
         el("p", { text: ins.finding }),
+        insightPostings(ins, i, rows, postingsById, salary.currency),
       ),
     ),
   );
@@ -145,12 +148,138 @@ export function renderBrief(brief, markdown, { threadId, sample } = {}) {
   renderSkills(brief.top_skills || [], brief.postings_with_skills, m.relevant_postings);
   renderEmployers(m.top_employers || [], m.postings_with_employer || m.relevant_postings);
   renderNotes(notes, brief.recommendations);
-  renderEvidence(brief.evidence || []);
+  renderEvidence(brief.evidence || [], salary.currency);
   $("#markdown").textContent = markdown || "";
 
   const section = $("#brief");
   section.hidden = false;
   return section;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Insight -> postings. Each cited evidence row carries the ids of the postings it counts; an
+// insight citing two figures shows one tab per figure (rows with the same postings are merged).
+
+const ROW_LABEL = {
+  "demand.relevant_postings": "All relevant postings",
+  "demand.market_size": "All relevant postings",
+  "demand.posted_last_7_days": "Posted in the last 7 days",
+  "demand.posted_last_30_days": "Posted in the last 30 days",
+  "competition.top_employers": "Top 5 employers",
+  "competition.top5_share": "Top 5 employers",
+  "competition.distinct_employers": "Name an employer",
+  "pay.disclosure": "Disclose pay",
+  "pay.median": "Disclose pay",
+  "pay.middle_50": "Disclose pay",
+  "pay.range": "Disclose pay",
+  "skills.coverage": "Name a skill",
+};
+const PAGE = 12;
+
+function rowLabel(row) {
+  if (ROW_LABEL[row.key]) return ROW_LABEL[row.key];
+  if (row.key.startsWith("skill.")) return `Ask for ${row.value.split(" is requested")[0]}`;
+  return row.key;
+}
+
+function postingGroups(insight, rows) {
+  const groups = [];
+  for (const key of insight.evidence_keys || []) {
+    const row = rows.get(key);
+    if (!row || !(row.posting_ids || []).length) continue;
+    const signature = row.posting_ids.join("|");
+    const same = groups.find((g) => g.signature === signature);
+    if (same) continue;
+    groups.push({ signature, label: rowLabel(row), value: row.value, ids: row.posting_ids, pay: key.startsWith("pay.") });
+  }
+  // Briefs saved before the evidence table existed still have the union on the insight.
+  if (!groups.length && (insight.posting_ids || []).length) groups.push({ label: "Postings", value: "", ids: insight.posting_ids, pay: false });
+  return groups;
+}
+
+const shortDate = (iso) => {
+  const d = iso ? new Date(iso) : null;
+  return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+};
+
+function postingList(group, postingsById, currency, limit) {
+  let items = group.ids.map((id) => postingsById.get(id)).filter(Boolean);
+  if (group.pay) items = [...items].sort((a, b) => (b.annual_pay || 0) - (a.annual_pay || 0));
+  const list = el(
+    "ul",
+    { class: "plist" },
+    items.slice(0, limit).map((p) => {
+      const url = safeUrl(p.url);
+      const facts = [p.company || "Unnamed employer", p.location, shortDate(p.posted) && `posted ${shortDate(p.posted)}`].filter(Boolean).join(" · ");
+      return el(
+        "li",
+        { class: "plist__item" },
+        el(
+          "div",
+          { class: "plist__main" },
+          url ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer nofollow", text: p.title }) : el("span", { text: p.title }),
+          el("span", { class: "plist__facts", text: facts }),
+        ),
+        p.annual_pay ? el("span", { class: "plist__pay", text: `${moneyShort(p.annual_pay, currency)}/yr` }) : null,
+      );
+    }),
+  );
+  const more = items.length > limit ? el("button", { type: "button", class: "link-btn", text: `Show all ${fmt(items.length)}` }) : null;
+  return { list, more, count: items.length };
+}
+
+function insightPostings(insight, index, rows, postingsById, currency) {
+  const groups = postingGroups(insight, rows);
+  if (!groups.length) return null;
+  const panelId = `insight-postings-${index}`;
+  const panel = el("div", { class: "insight__postings", id: panelId, hidden: true });
+  let active = 0;
+
+  function draw(limit = PAGE) {
+    const group = groups[active];
+    const { list, more, count } = postingList(group, postingsById, currency, limit);
+    if (more) more.addEventListener("click", () => draw(Infinity));
+    const tabs =
+      groups.length > 1
+        ? el(
+            "div",
+            { class: "plist__tabs", role: "group", "aria-label": "Figures cited by this insight" },
+            groups.map((g, i) =>
+              el("button", {
+                type: "button",
+                class: "chip",
+                "aria-pressed": String(i === active),
+                text: `${g.label} · ${fmt(g.ids.length)}`,
+                onclick: () => {
+                  active = i;
+                  draw();
+                },
+              }),
+            ),
+          )
+        : null;
+    const caption = group.value ? el("p", { class: "plist__caption", text: `${group.value[0].toUpperCase()}${group.value.slice(1)}.` }) : null;
+    const note = count < group.ids.length ? el("p", { class: "plist__caption", text: `${fmt(group.ids.length - count)} postings are not in the saved list.` }) : null;
+    panel.replaceChildren(...[tabs, caption, list, more, note].filter(Boolean));
+  }
+
+  const total = new Set(groups.flatMap((g) => g.ids)).size;
+  const label = `Show the ${fmt(total)} posting${total === 1 ? "" : "s"} behind this`;
+  const button = el("button", {
+    type: "button",
+    class: "insight__toggle",
+    "aria-expanded": "false",
+    "aria-controls": panelId,
+    text: label,
+    onclick: () => {
+      const open = panel.hidden;
+      if (open) draw();
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "Hide postings" : label;
+    },
+  });
+  return el("div", {}, button, panel);
 }
 
 function renderPay(s) {
@@ -359,8 +488,8 @@ function safeUrl(url) {
   }
 }
 
-function renderEvidence(postings) {
-  $("#evidence-count").textContent = `${fmt(postings.length)} example postings the brief is based on`;
+function renderEvidence(postings, currency) {
+  $("#evidence-count").textContent = `The ${fmt(postings.length)} postings the brief is based on`;
   if (!postings.length) {
     $("#evidence").replaceChildren(el("p", { class: "empty", text: "No postings to show." }));
     return;
@@ -369,7 +498,11 @@ function renderEvidence(postings) {
     el(
       "table",
       {},
-      el("thead", {}, el("tr", {}, el("th", { text: "Role" }), el("th", { text: "Employer" }), el("th", { text: "Location" }), el("th", { text: "Source" }))),
+      el(
+        "thead",
+        {},
+        el("tr", {}, el("th", { text: "Role" }), el("th", { text: "Employer" }), el("th", { text: "Location" }), el("th", { text: "Posted" }), el("th", { class: "num", text: "Pay / yr" }), el("th", { text: "Source" })),
+      ),
       el(
         "tbody",
         {},
@@ -381,6 +514,8 @@ function renderEvidence(postings) {
             el("td", {}, url ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer nofollow", text: p.title }) : p.title),
             el("td", { text: p.company || "–" }),
             el("td", { text: p.location || "–" }),
+            el("td", { text: shortDate(p.posted) || "–" }),
+            el("td", { class: "num", text: p.annual_pay ? moneyShort(p.annual_pay, currency) : "–" }),
             el("td", { text: displayName(p.source) }),
           );
         }),
