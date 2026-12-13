@@ -1,0 +1,30 @@
+{
+  "request": "Engineer, Texas",
+  "started_at": "2026-12-13T07:53:12.576596+00:00",
+  "clarifications": [
+    {
+      "questions": [
+        "What specific type of engineer are you hiring for? [Software Engineer, Civil Engineer, Mechanical Engineer]",
+        "Which city or metro area in Texas is the position located in? [Austin, Dallas, Houston]"
+      ],
+      "answer": "Software engineer, based in Austin"
+    }
+  ],
+  "progress": [
+    "No saved preferences for this user yet",
+    "Request needs clarification: asking 2 question(s)",
+    "User answered: Software engineer, based in Austin",
+    "Request understood: Software Engineer, Austin",
+    "Search plan ready: Software Engineer, Software Developer, SWE, Applications Engineer, Software Programmer in Austin, last 30 days",
+    "Search 1: 5 tool call(s) via adzuna; 117 postings fetched (5 API call(s), 0 from cache); 91 relevant unique so far",
+    "Computed metrics for 91 relevant postings: 56 employers, median USD 153,000/yr from 15 disclosed salaries",
+    "Extracting skills in 2 parallel batch(es) of up to 50",
+    "Batch 2: skills extracted for 41 postings",
+    "Batch 1: skills extracted for 50 postings",
+    "Skills mentioned in 28 of 91 postings; top: C++ (7), Communication (5), Linux (5), Python (5), C/C++ (4)",
+    "Brief ready: outlook Hard to fill, 4 insights",
+    "Saved preferences for future runs"
+  ],
+  "thread_id": "f54c57109da84c8bbee7e343d3f08a8d",
+  "finished_at": "2026-12-13T07:53:31.536803+00:00"
+}
