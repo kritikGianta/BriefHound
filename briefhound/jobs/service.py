@@ -14,7 +14,7 @@ log = logging.getLogger(__name__)
 
 
 class CallBudget:
-    """Caps live API calls for one agent run; cache hits are free."""
+    """Caps live API calls for one agent run; cache hits do not count."""
 
     def __init__(self, limit: int):
         self.limit = max(0, limit)

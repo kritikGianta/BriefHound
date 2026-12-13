@@ -8,7 +8,10 @@ services:
         INSTALL_DEV: "true"
     image: briefhound:latest
     container_name: briefhound
-    env_file: .env
+    # Optional so the site starts without keys; the app then shows how to add them.
+    env_file:
+      - path: .env
+        required: false
     environment:
       DATA_DIR: /app/data
     ports:

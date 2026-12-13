@@ -1,7 +1,7 @@
 """Builds the production graph: real providers, SQLite cache, checkpointer and long-term store."""
 
 import sqlite3
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph.state import CompiledStateGraph
@@ -13,7 +13,7 @@ from briefhound.jobs.cache import ResponseCache
 from briefhound.jobs.fx import FxRates
 from briefhound.jobs.providers import AdzunaProvider, JobProvider, JoobleProvider
 from briefhound.jobs.service import JobSearchService
-from briefhound.llm import build_router
+from briefhound.llm import LLMUnavailableError, build_router
 from briefhound.nodes import AgentDeps
 from briefhound.state import checkpoint_serde
 
@@ -49,12 +49,27 @@ def build_deps(settings: Settings) -> AgentDeps:
     )
 
 
+class NoModelRouter:
+    """Stands in for the model router when no key is configured. Runs are refused before they
+    reach the graph, so this only keeps the app (pages, samples, history) able to start."""
+
+    model_names: list[str] = []
+
+    def structured(self, *_args, **_kwargs):
+        raise LLMUnavailableError(["no model API key configured"])
+
+    def with_tools(self, *_args, **_kwargs):
+        raise LLMUnavailableError(["no model API key configured"])
+
+
 @dataclass
 class AgentRuntime:
     settings: Settings
     deps: AgentDeps
     graph: CompiledStateGraph
     store: SqliteStore
+    # Missing keys. When set, the web app serves pages, samples and history but refuses runs.
+    problems: list[str] = field(default_factory=list)
 
 
 def _connect(path, *, autocommit: bool = False) -> sqlite3.Connection:
@@ -78,9 +93,19 @@ def _connect(path, *, autocommit: bool = False) -> sqlite3.Connection:
 def create_runtime(settings: Settings | None = None) -> AgentRuntime:
     settings = settings or get_settings()
     settings.ensure_data_dir()
-    deps = build_deps(settings)
+    problems = settings.missing_keys()
+    if problems:
+        cache = ResponseCache(settings.cache_db_path, ttl_seconds=settings.cache_ttl_hours * 3600)
+        deps = AgentDeps(
+            settings=settings,
+            router=NoModelRouter(),
+            search=JobSearchService(build_providers(settings), cache),
+            fx=FxRates(cache, live=settings.live_fx_rates),
+        )
+    else:
+        deps = build_deps(settings)
     checkpointer = SqliteSaver(_connect(settings.checkpoint_db_path), serde=checkpoint_serde())
     store = SqliteStore(_connect(settings.store_db_path, autocommit=True))
     store.setup()
     graph = build_graph(deps, checkpointer=checkpointer, store=store)
-    return AgentRuntime(settings=settings, deps=deps, graph=graph, store=store)
+    return AgentRuntime(settings=settings, deps=deps, graph=graph, store=store, problems=problems)

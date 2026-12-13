@@ -25,7 +25,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from briefhound import __version__
-from briefhound.config import Settings, get_settings
+from briefhound.config import SETUP_STEPS, Settings, get_settings
 from briefhound.logging_setup import configure_logging
 from briefhound.nodes import PREFERENCES_KEY, _prefs_namespace
 from briefhound.runner import AgentRunner
@@ -64,7 +64,7 @@ class ResumeRun(BaseModel):
 
 
 class RateLimiter:
-    """Sliding-window limit on run starts per client, protecting the free API quotas."""
+    """Sliding-window limit on run starts per client, protecting the API quotas."""
 
     def __init__(self, per_minute: int):
         self.per_minute = per_minute
@@ -131,6 +131,16 @@ def create_app(runtime_factory: Callable[[Settings], AgentRuntime] = create_runt
         app.state.runtime = runtime
         app.state.runner = AgentRunner(runtime.graph, settings.analysis_concurrency)
         app.state.limiter = RateLimiter(settings.rate_limit_runs_per_minute)
+        if runtime.problems:
+            bar = "=" * 78
+            log.warning(
+                "\n%s\nBriefHound started WITHOUT API keys: the pages and samples work, but "
+                "searches are disabled.\n%s\n%s\n%s",
+                bar,
+                "\n".join(f"  - {p}" for p in runtime.problems),
+                SETUP_STEPS,
+                bar,
+            )
         log.info(
             "BriefHound %s ready: models=%s providers=%s",
             __version__,
@@ -170,14 +180,29 @@ def create_app(runtime_factory: Callable[[Settings], AgentRuntime] = create_runt
     def runner(request: Request) -> AgentRunner:
         return request.app.state.runner
 
+    def require_keys(request: Request) -> None:
+        problems = request.app.state.runtime.problems
+        if problems:
+            raise HTTPException(
+                status_code=503,
+                detail="BriefHound is running but has no API keys, so it cannot search. "
+                + " ".join(problems)
+                + " "
+                + SETUP_STEPS,
+            )
+
     @app.get("/api/health")
     def health(request: Request) -> dict[str, Any]:
-        deps = request.app.state.runtime.deps
+        runtime = request.app.state.runtime
         return {
             "status": "ok",
             "version": __version__,
-            "models": deps.router.model_names,
-            "providers": deps.search.provider_names,
+            "configured": not runtime.problems,
+            "setup": {"missing": runtime.problems, "steps": SETUP_STEPS}
+            if runtime.problems
+            else None,
+            "models": runtime.deps.router.model_names,
+            "providers": runtime.deps.search.provider_names,
         }
 
     @app.get("/api/config")
@@ -196,6 +221,7 @@ def create_app(runtime_factory: Callable[[Settings], AgentRuntime] = create_runt
 
     @app.post("/api/runs")
     def start_run(body: StartRun, request: Request) -> StreamingResponse:
+        require_keys(request)
         client = request.client.host if request.client else "unknown"
         if not request.app.state.limiter.allow(client):
             raise HTTPException(status_code=429, detail="Too many runs; please wait a minute.")
@@ -205,6 +231,7 @@ def create_app(runtime_factory: Callable[[Settings], AgentRuntime] = create_runt
     @app.post("/api/runs/{thread_id}/resume")
     def resume_run(thread_id: str, body: ResumeRun, request: Request) -> StreamingResponse:
         _check_id(thread_id)
+        require_keys(request)
         try:
             events = runner(request).resume(thread_id, body.answer, body.user_id)
         except ValueError as exc:

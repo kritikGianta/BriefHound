@@ -199,9 +199,11 @@ async function recover(threadId, attempts = 40) {
   showError("Lost track of this run. Please start it again.");
 }
 
+let setupNeeded = false; // true when the server has no API keys: searching is disabled
+
 function setBusy(busy) {
   const button = $("#submit-btn");
-  button.disabled = busy;
+  button.disabled = busy || setupNeeded;
   button.replaceChildren(...(busy ? [el("span", { class: "spinner", "aria-hidden": "true" }), "Starting…"] : ["Scout the market"]));
 }
 
@@ -455,6 +457,10 @@ const inputError = $("#request-error");
 
 $("#request-form").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (setupNeeded) {
+    $("#setup-callout").scrollIntoView({ block: "center", behavior: "smooth" });
+    return;
+  }
   const text = input.value.trim();
   if (text.length < 3) {
     inputError.textContent = "Describe the role in a few words, for example “Data Analyst, Bangalore”.";
@@ -562,6 +568,16 @@ async function checkHealth() {
   if (!health) {
     dot.className = "status-dot is-down";
     $("#meta-health").textContent = "Service unreachable";
+    return;
+  }
+  if (health.configured === false) {
+    setupNeeded = true;
+    dot.className = "status-dot is-warn";
+    $("#meta-health").textContent = "Setup needed";
+    $("#meta-sources").textContent = "API keys missing: searching is disabled";
+    $("#setup-missing").replaceChildren(...(health.setup?.missing || []).map((text) => el("li", { text })));
+    $("#setup-callout").hidden = false;
+    $("#submit-btn").disabled = true;
     return;
   }
   const name = (p) => p.charAt(0).toUpperCase() + p.slice(1);

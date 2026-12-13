@@ -1,4 +1,4 @@
-"""SQLite-backed response cache. Free job APIs have tiny quotas, so identical requests are served
+"""SQLite-backed response cache. Job APIs have small quotas, so identical requests are served
 from disk until they expire."""
 
 import hashlib

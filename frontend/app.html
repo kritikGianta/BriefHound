@@ -49,6 +49,16 @@
         </div>
 
         <form class="panel" id="request-form" data-panel="form" novalidate>
+          <div class="callout callout--warn setup" id="setup-callout" role="alert" hidden>
+            <p class="setup__title">Add API keys to start searching</p>
+            <p>This copy of BriefHound has no API keys (no <code>.env</code> file, or its keys are empty), so it cannot search yet. The samples on <a href="/briefs">Your briefs</a> still work.</p>
+            <ul class="setup__missing" id="setup-missing"></ul>
+            <ol class="setup__steps">
+              <li>Copy <code>.env.example</code> to <code>.env</code>, next to <code>docker-compose.yml</code>.</li>
+              <li>Add a model key (<code>GOOGLE_API_KEY</code> or <code>GROQ_API_KEY</code>) and a job data key (<code>ADZUNA_APP_ID</code> with <code>ADZUNA_APP_KEY</code>, or <code>JOOBLE_API_KEY</code>).</li>
+              <li>Restart: <code>docker compose up -d</code>, then reload this page.</li>
+            </ol>
+          </div>
           <label class="label" for="request-input">Who are you hiring, and where?</label>
           <textarea id="request-input" name="request" rows="3" maxlength="300" required
             placeholder="e.g. Senior Data Analyst, Bangalore, hybrid"></textarea>

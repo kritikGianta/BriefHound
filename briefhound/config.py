@@ -8,6 +8,18 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 SUPPORTED_LLM_PROVIDERS = {"google", "groq"}
 SUPPORTED_JOB_PROVIDERS = {"adzuna", "jooble"}
 
+SETUP_STEPS = (
+    "Create a .env file next to docker-compose.yml (copy .env.example), add at least one model key "
+    "(GOOGLE_API_KEY or GROQ_API_KEY) and one job data key (ADZUNA_APP_ID with ADZUNA_APP_KEY, or "
+    "JOOBLE_API_KEY), then restart with: docker compose up -d"
+)
+
+
+def _has(value: object) -> bool:
+    if isinstance(value, SecretStr):
+        value = value.get_secret_value()
+    return bool(value and str(value).strip())
+
 
 def _split_csv(value: object) -> object:
     if isinstance(value, str):
@@ -82,6 +94,23 @@ class Settings(BaseSettings):
         if high is not None and medium >= high:
             raise ValueError("confidence_medium_min must be lower than confidence_high_min")
         return medium
+
+    def missing_keys(self) -> list[str]:
+        """What stops the agent from running: no key for any model in LLM_MODELS, or none for
+        any provider in JOBS_PROVIDERS. Empty when the app is fully configured."""
+        problems = []
+        model_keys = {"google": self.google_api_key, "groq": self.groq_api_key}
+        if not any(_has(model_keys.get(spec.partition(":")[0])) for spec in self.llm_models):
+            problems.append("No language model key (GOOGLE_API_KEY or GROQ_API_KEY).")
+        job_keys = {
+            "adzuna": _has(self.adzuna_app_id) and _has(self.adzuna_app_key),
+            "jooble": _has(self.jooble_api_key),
+        }
+        if not any(job_keys.get(name) for name in self.jobs_providers):
+            problems.append(
+                "No job data key (ADZUNA_APP_ID with ADZUNA_APP_KEY, or JOOBLE_API_KEY)."
+            )
+        return problems
 
     @property
     def cache_db_path(self) -> Path:

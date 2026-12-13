@@ -148,7 +148,10 @@ export async function loadHealth() {
   const pill = $("#footer-status");
   try {
     const health = await getJSON("/api/health");
-    if (pill) {
+    if (pill && health.configured === false) {
+      pill.className = "status-pill is-warn";
+      $("span", pill).textContent = "Setup needed: API keys missing";
+    } else if (pill) {
       pill.className = "status-pill is-ok";
       $("span", pill).textContent = "All systems operational";
     }

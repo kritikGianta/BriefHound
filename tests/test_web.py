@@ -314,3 +314,55 @@ def test_landing_numbers_come_from_the_saved_samples(client):
         else:
             needle, haystack = text.casefold(), str(value).casefold()
             assert needle and needle in haystack, (fact, text, value)
+
+
+def test_without_api_keys_the_site_runs_and_searches_explain_the_setup(tmp_path, monkeypatch):
+    from briefhound.config import Settings
+    from briefhound.runtime import create_runtime
+
+    settings = Settings(
+        _env_file=None,
+        data_dir=tmp_path,
+        live_fx_rates=False,
+        google_api_key=None,
+        groq_api_key=None,
+        adzuna_app_id=None,
+        adzuna_app_key=None,
+        jooble_api_key=None,
+    )
+    monkeypatch.setattr("briefhound.web.get_settings", lambda: settings)
+    with TestClient(create_app(lambda _s: create_runtime(settings))) as client:
+        health = client.get("/api/health").json()
+        assert health["status"] == "ok" and health["configured"] is False
+        assert len(health["setup"]["missing"]) == 2
+        assert ".env" in health["setup"]["steps"]
+
+        for page in ("/", "/app", "/briefs", "/api/samples", "/api/runs?user_id=judge"):
+            assert client.get(page).status_code == 200, page
+
+        started = client.post("/api/runs", json={"request": "Data Analyst, Pune"})
+        assert started.status_code == 503
+        detail = started.json()["detail"]
+        assert "cannot search" in detail and "copy .env.example" in detail
+        assert "docker compose up -d" in detail
+        resumed = client.post("/api/runs/abc/resume", json={"answer": "Austin"})
+        assert resumed.status_code == 503
+
+
+def test_cli_without_api_keys_prints_the_setup_steps(tmp_path, monkeypatch, capsys):
+    from briefhound import cli
+    from briefhound.config import Settings
+
+    settings = Settings(
+        _env_file=None,
+        data_dir=tmp_path,
+        google_api_key=None,
+        groq_api_key=None,
+        adzuna_app_id=None,
+        adzuna_app_key=None,
+        jooble_api_key=None,
+    )
+    monkeypatch.setattr(cli, "get_settings", lambda: settings)
+    assert cli.main(["Data Analyst, Pune"]) == 2
+    err = capsys.readouterr().err
+    assert "API keys are missing" in err and "copy .env.example" in err

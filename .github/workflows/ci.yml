@@ -47,10 +47,15 @@ jobs:
         run: docker build -t briefhound:ci .
       - name: Smoke test
         run: |
-          # The app refuses to start without keys, so give it placeholders; health needs no calls.
-          docker run -d --name bh -p 8000:8000 -e GROQ_API_KEY=ci-placeholder -e JOOBLE_API_KEY=ci-placeholder briefhound:ci
+          # Like a fresh clone with no .env: the site must start and say that keys are missing.
+          docker run -d --name bh -p 8000:8000 briefhound:ci
           for i in $(seq 1 30); do
-            if curl -fsS http://localhost:8000/api/health; then exit 0; fi
+            if health=$(curl -fsS http://localhost:8000/api/health); then
+              echo "$health"
+              echo "$health" | grep -q '"configured":false' || exit 1
+              curl -fsS -o /dev/null http://localhost:8000/app || exit 1
+              exit 0
+            fi
             sleep 2
           done
           docker logs bh

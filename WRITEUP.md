@@ -13,9 +13,23 @@ again or analyse, and stop broadening when a retry would repeat an earlier searc
 checkpointed to SQLite. A LangGraph `SqliteStore` remembers preferences such as currency across
 runs.
 
+**State** groups what the user meant (`request`, `clarifications`, `assumptions`), what was searched
+(`search_plan`, `search_attempts`, `postings`), the numbers (`metrics`, `skills`, `posting_index`,
+which records the postings behind each figure) and the output (`brief`, `run_log`). Lists that grow
+over rounds or parallel batches use append reducers, so a retry or a batch adds to them instead of
+overwriting.
+
+**Why this shape:**
+
+- Decisions sit on edges, not inside prompts, so each one is visible, testable and capped by
+  counters in state (two clarify rounds, two retries), not by the model.
+- Model steps (intake, plan, fetch, skills, wording) are separate nodes from pure-Python steps
+  (metrics). A wrong model answer can't change a number.
+- Each node is a checkpointed step, so a pause resumes exactly where it stopped. Skill extraction
+  is split into `Send` batches, so 250 postings fit the context window and run in parallel.
+
 The main rule is that **the model writes words and Python owns numbers**:
 
-- Counts, medians, quartiles and shares are computed in Python.
 - The model sees an evidence table and writes insights that cite its keys. Python sets each
   confidence tag from the cited rows (High ≥ 25 postings, Medium ≥ 10) and drops any insight that
   quotes a number not in the table.
@@ -39,7 +53,7 @@ same validators as model output, and the pause never repeats on broadened retrie
 
 ## What it gets wrong, and why
 
-I ran the agent live on requests outside the samples. These are the weaknesses I found:
+Live runs on requests outside the samples showed these weaknesses:
 
 - **Relevance is word-based.** "Staff Nurse" reduces to "nurse", so veterinary and dental nurses
   counted as registered nurses and skewed pay and employer figures. I added plan-level exclusions
@@ -61,7 +75,7 @@ Two problems remain:
   posting in 27 named any skill.
 - Postings measure demand, not candidate supply, so the outlook is a demand-side heuristic.
 
-The 146 offline tests cover each failure above, plus API outages, malformed model output and a
+The 149 offline tests cover each failure above, plus API outages, malformed model output and a
 250-posting batched run.
 
 ## What's next

@@ -1,6 +1,6 @@
 """Exchange rates for putting pay in one currency.
 
-Live rates come from the free, keyless Frankfurter API (ECB data) and are cached for a day.
+Live rates come from the keyless Frankfurter API (ECB data) and are cached for a day.
 If that fails, a static table of approximate rates is used and the brief says so.
 """
 

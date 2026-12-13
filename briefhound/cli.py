@@ -11,7 +11,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from briefhound.config import get_settings
+from briefhound.config import SETUP_STEPS, get_settings
 from briefhound.logging_setup import configure_logging
 from briefhound.runner import AgentRunner
 from briefhound.runtime import create_runtime
@@ -92,6 +92,13 @@ def main(argv: list[str] | None = None) -> int:
 
     settings = get_settings()
     configure_logging("ERROR" if args.quiet else "WARNING")
+    problems = settings.missing_keys()
+    if problems:
+        print("BriefHound cannot search yet: API keys are missing.", file=sys.stderr)
+        for problem in problems:
+            print(f"  - {problem}", file=sys.stderr)
+        print(SETUP_STEPS, file=sys.stderr)
+        return 2
     request = args.request or input("Hiring request: ").strip()
     if not request:
         parser.error("a hiring request is required")
