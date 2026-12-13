@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefHound · Know the talent market before the first call</title>
+  <meta name="description" content="BriefHound turns a one-line hiring request into an evidence-backed talent market brief: demand, pay, skills and hiring outlook, traced to real job postings.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/vendor/gsap/gsap.min.js"></script>
+  <script defer src="/assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scout">Skip to the scout</a>
+
+  <div class="page">
+    <!-- Floating navigation -->
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Primary">
+        <a class="wordmark" href="#top" aria-label="BriefHound home">
+          <img src="/assets/favicon.svg" alt="" width="26" height="26">
+          <span>BriefHound</span>
+        </a>
+        <ul class="nav__links">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#samples">Samples</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#stack">Data &amp; models</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="/briefs">Your briefs</a></li>
+        </ul>
+        <div class="nav__right">
+          <a class="nav__plain" href="/api/docs">API docs</a>
+          <a class="btn btn--dark" href="#scout">Get a brief</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap hero__inner">
+          <a class="announce" href="#how">
+            <span>Human-in-the-loop talent market agent</span>
+          </a>
+
+          <h1 class="hero__title">
+            <span class="line">Know the
+              <span class="inline-chip inline-chip--chart" aria-hidden="true">
+                <svg viewBox="0 0 120 70" width="120" height="70">
+                  <rect width="120" height="70" rx="14" fill="#242424"/>
+                  <rect x="16" y="38" width="10" height="20" rx="2" fill="#84b9f3"/>
+                  <rect x="32" y="28" width="10" height="30" rx="2" fill="#84b9f3"/>
+                  <rect x="48" y="33" width="10" height="25" rx="2" fill="#257de0"/>
+                  <rect x="64" y="20" width="10" height="38" rx="2" fill="#257de0"/>
+                  <rect x="80" y="14" width="10" height="44" rx="2" fill="#4c9bf0"/>
+                  <rect x="96" y="24" width="10" height="34" rx="2" fill="#4c9bf0"/>
+                </svg>
+              </span>
+              market
+              <span class="inline-chip inline-chip--widget" aria-hidden="true">
+                <span class="widget__top">Data Analyst <em>74</em></span>
+                <span class="widget__slot"><i class="dot dot--amber"></i>Competitive</span>
+              </span>
+            </span>
+            <span class="line">before
+              <span class="inline-chip inline-chip--hound" aria-hidden="true">
+                <img src="/assets/favicon.svg" alt="" width="40" height="40">
+                <b>BRIEF</b>
+              </span>
+              the first call</span>
+          </h1>
+
+          <p class="hero__lead">Evidence-backed market briefs for a role and city, from live job postings.</p>
+
+          <div class="hero__ctas">
+            <a class="btn btn--xl btn--dark" href="#scout">
+              <img src="/assets/icons/spark.svg" alt="" width="22" height="22">
+              Get a market brief
+            </a>
+            <a class="btn btn--xl btn--white" href="#samples">
+              <img src="/assets/icons/doc.svg" alt="" width="22" height="22">
+              See a sample brief
+            </a>
+          </div>
+          <p class="hero__fine">
+            <strong>No sign-up.</strong> Free data and free models. For developers:
+            <a class="code-chip" href="/api/docs">Read /api/docs</a>
+          </p>
+        </div>
+
+        <!-- Product window: the live scout, laid out like a three-column booking page -->
+        <div class="wrap">
+          <div class="showcase">
+            <div class="window" id="scout" aria-live="polite">
+              <div class="window__bar">
+                <div class="window__tab">
+                  <img src="/assets/favicon.svg" alt="" width="14" height="14">
+                  <span>Talent Market Scout | BriefHound</span>
+                </div>
+                <div class="window__controls" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="app">
+                <!-- Left: agent profile -->
+                <aside class="app__profile">
+                  <div class="avatar"><img src="/assets/favicon.svg" alt="" width="34" height="34"></div>
+                  <p class="app__owner">BriefHound</p>
+                  <h2 class="app__title">Talent Market Scout</h2>
+                  <p class="app__desc">Tell me who you're hiring and where. I'll ask what I need, scout live postings and hand back a brief.</p>
+                  <ul class="meta">
+                    <li><img src="/assets/icons/clock.svg" alt="" width="16" height="16"><span id="scout-meta">11 s and 19 s for the saved samples</span></li>
+                    <li><img src="/assets/icons/search.svg" alt="" width="16" height="16"><span id="meta-providers">Adzuna, Jooble</span></li>
+                    <li><img src="/assets/icons/cpu.svg" alt="" width="16" height="16"><span id="meta-models">Model fallback chain</span></li>
+                    <li><span class="status-dot" id="health-dot" title="Checking service"></span><span id="meta-health">Checking service…</span></li>
+                  </ul>
+                  <div class="prefs" id="prefs" hidden>
+                    <span class="prefs__text" id="prefs-text"></span>
+                    <button type="button" class="link-btn" id="forget-prefs">Forget</button>
+                  </div>
+                </aside>
+
+                <!-- Middle: the conversation -->
+                <div class="app__main">
+                  <form class="panel" id="request-form" data-panel="form" novalidate>
+                    <div class="panel__head">
+                      <h3>New request</h3>
+                    </div>
+                    <label class="label" for="request-input">Who are you hiring, and where?</label>
+                    <textarea id="request-input" name="request" rows="4" maxlength="300" required
+                      placeholder="e.g. Senior Data Analyst, Bangalore, hybrid"></textarea>
+                    <p class="field-error" id="request-error" role="alert" hidden></p>
+                    <button class="btn btn--dark btn--block btn--lg" type="submit" id="submit-btn">Scout the market</button>
+                    <p class="fineprint">Vague requests get 1-3 quick questions before the search starts.</p>
+                  </form>
+
+                  <div class="panel" data-panel="running" hidden>
+                    <div class="panel__head">
+                      <h3>Scouting</h3>
+                      <span class="muted small" id="running-request"></span>
+                    </div>
+                    <ol class="steps" id="steps">
+                      <li data-step="intake"><span class="step__icon"></span><div><p class="step__title">Understand the request</p><p class="step__detail"></p></div></li>
+                      <li data-step="plan"><span class="step__icon"></span><div><p class="step__title">Plan the search</p><p class="step__detail"></p></div></li>
+                      <li data-step="fetch"><span class="step__icon"></span><div><p class="step__title">Fetch live postings</p><p class="step__detail"></p></div></li>
+                      <li data-step="analyze"><span class="step__icon"></span><div><p class="step__title">Analyse demand, pay and skills</p><p class="step__detail"></p></div></li>
+                      <li data-step="brief"><span class="step__icon"></span><div><p class="step__title">Write the brief</p><p class="step__detail"></p></div></li>
+                    </ol>
+                  </div>
+
+                  <form class="panel" id="clarify-form" data-panel="clarify" hidden novalidate>
+                    <div class="panel__head">
+                      <h3>A quick question</h3>
+                    </div>
+                    <p class="muted small" id="clarify-round"></p>
+                    <div id="clarify-questions" class="questions"></div>
+                    <button class="btn btn--dark btn--block btn--lg" type="submit">Continue the search</button>
+                    <button class="link-btn link-btn--center" type="button" id="skip-clarify">Skip, use sensible defaults</button>
+                  </form>
+
+                  <div class="panel" data-panel="done" hidden>
+                    <div class="panel__head">
+                      <h3>Brief ready</h3>
+                    </div>
+                    <div class="done">
+                      <span class="done__icon" aria-hidden="true"></span>
+                      <div>
+                        <p class="done__title" id="done-title">Your brief is ready</p>
+                        <p class="done__meta" id="done-meta"></p>
+                      </div>
+                    </div>
+                    <a class="btn btn--dark btn--block btn--lg" id="view-brief" href="/briefs">View the brief</a>
+                    <button class="btn btn--white btn--block btn--lg" type="button" id="new-run">Scout another role</button>
+                  </div>
+
+                  <div class="panel" data-panel="error" hidden>
+                    <div class="panel__head"><h3>Something went wrong</h3></div>
+                    <div class="callout callout--error"><p id="error-text"></p></div>
+                    <button class="btn btn--dark btn--block btn--lg" type="button" id="retry-run">Try again</button>
+                  </div>
+                </div>
+
+                <!-- Right: example requests, styled as time slots -->
+                <aside class="app__slots">
+                  <div class="slots__head">
+                    <h3>Try one</h3>
+                    <div class="toggle" role="group" aria-label="Filter examples">
+                      <button type="button" class="toggle__btn is-on" data-filter="clear" aria-pressed="true">Clear</button>
+                      <button type="button" class="toggle__btn" data-filter="vague" aria-pressed="false">Vague</button>
+                    </div>
+                  </div>
+                  <ul class="slots" id="slots">
+                    <li data-kind="clear"><button type="button" class="slot" data-example="Data Analyst, Bangalore"><i class="dot dot--green"></i>Data Analyst, Bangalore</button></li>
+                    <li data-kind="clear"><button type="button" class="slot" data-example="Registered Nurse, London"><i class="dot dot--green"></i>Registered Nurse, London</button></li>
+                    <li data-kind="clear"><button type="button" class="slot" data-example="Data Engineer, Berlin, salaries in EUR"><i class="dot dot--green"></i>Data Engineer, Berlin</button></li>
+                    <li data-kind="clear"><button type="button" class="slot" data-example="Product Manager, Toronto"><i class="dot dot--green"></i>Product Manager, Toronto</button></li>
+                    <li data-kind="clear"><button type="button" class="slot" data-example="Accountant, Sydney"><i class="dot dot--green"></i>Accountant, Sydney</button></li>
+                    <li data-kind="vague" hidden><button type="button" class="slot" data-example="Engineer, Texas"><i class="dot dot--amber"></i>Engineer, Texas</button></li>
+                    <li data-kind="vague" hidden><button type="button" class="slot" data-example="Designer"><i class="dot dot--amber"></i>Designer</button></li>
+                    <li data-kind="vague" hidden><button type="button" class="slot" data-example="Sales roles in India"><i class="dot dot--amber"></i>Sales roles in India</button></li>
+                    <li data-kind="vague" hidden><button type="button" class="slot" data-example="Analyst, Europe"><i class="dot dot--amber"></i>Analyst, Europe</button></li>
+                  </ul>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wordmark strip -->
+      <section class="logos" aria-labelledby="logos-title">
+        <div class="wrap">
+          <p class="logos__title" id="logos-title">Built on open-source tools and free APIs</p>
+          <ul class="logos__grid">
+            <li>LangGraph</li><li>LangChain</li><li>Pydantic</li><li>FastAPI</li><li>Docker</li><li>SQLite</li>
+            <li>Gemini</li><li>Groq</li><li>Adzuna</li><li>Jooble</li><li>Frankfurter</li><li>pytest</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Accordion feature section -->
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="wrap split">
+          <div class="split__copy">
+            <h2 id="how-title">From a one-line request to a sourced brief.</h2>
+            <div class="acc" id="acc">
+              <button type="button" class="acc__item is-active" data-acc="0" aria-expanded="true">
+                <span class="acc__progress" aria-hidden="true"><span></span></span>
+                <span class="acc__title">It asks before it guesses</span>
+                <span class="acc__body">"Engineer, Texas"? It pauses, asks which engineer and which city, then gets to work.</span>
+              </button>
+              <button type="button" class="acc__item" data-acc="1" aria-expanded="false">
+                <span class="acc__progress" aria-hidden="true"><span></span></span>
+                <span class="acc__title">It reads the live market</span>
+                <span class="acc__body">Real postings from Adzuna and Jooble, deduplicated, filtered for relevance and broadened automatically when thin.</span>
+              </button>
+              <button type="button" class="acc__item" data-acc="2" aria-expanded="false">
+                <span class="acc__progress" aria-hidden="true"><span></span></span>
+                <span class="acc__title">It hands you a brief</span>
+                <span class="acc__body">Demand, pay, skills and outlook, with a confidence tag and posting count on every insight.</span>
+              </button>
+            </div>
+            <p class="split__note"><strong>The Austin sample</strong> asked 2 questions, analysed 91 relevant postings and had its brief ready in 19 seconds.</p>
+          </div>
+
+          <div class="visual" aria-hidden="true">
+            <div class="visual__bg"></div>
+            <div class="visual__panel" data-visual="0">
+              <div class="vp__head"><span>Clarifying questions</span><span class="muted">1 round · 2 questions</span></div>
+              <div class="vp__body chat">
+                <div class="bubble">What specific type of engineer are you hiring for?</div>
+                <div class="bubble">Which city or metro area in Texas is the position located in?</div>
+                <div class="bubble bubble--me">Software engineer, based in Austin</div>
+                <div class="chat__resume"><i class="dot dot--green"></i>Resumed with <code>Command(resume=…)</code></div>
+              </div>
+            </div>
+            <div class="visual__panel" data-visual="1" hidden>
+              <div class="vp__head"><span>Search log</span><span class="muted">5 tool calls</span></div>
+              <ul class="vp__list">
+                <li><span class="tool">search_jobs</span><span>Software Engineer · Austin</span></li>
+                <li><span class="tool">search_jobs</span><span>Software Developer · Austin</span></li>
+                <li><span class="tool">search_jobs</span><span>SWE · Austin</span></li>
+                <li><span class="tool">search_jobs</span><span>Applications Engineer · Austin</span></li>
+                <li><span class="tool">search_jobs</span><span>Software Programmer · Austin</span></li>
+                <li class="vp__sum"><span>117 fetched · 15 duplicates · 11 off-topic · 91 relevant</span></li>
+              </ul>
+            </div>
+            <div class="visual__panel" data-visual="2" hidden>
+              <div class="vp__head"><span>Software Engineer · Austin</span><span class="badge badge--bad">Hard to fill</span></div>
+              <div class="vp__body">
+                <div class="vp__stats">
+                  <div><small>Relevant postings</small><b>91</b></div>
+                  <div><small>Median pay</small><b>USD 153K</b></div>
+                  <div><small>Employers</small><b>56</b></div>
+                </div>
+                <div class="vp__bars">
+                  <div><span>C++</span><i class="w-100"></i><b>25%</b></div>
+                  <div><span>Communication</span><i class="w-72"></i><b>18%</b></div>
+                  <div><span>Linux</span><i class="w-72"></i><b>18%</b></div>
+                  <div><span>Python</span><i class="w-72"></i><b>18%</b></div>
+                </div>
+                <p class="vp__note">Share of the 28 postings that list skills</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Samples showcase -->
+      <section class="section" id="samples" aria-labelledby="samples-title">
+        <div class="wrap">
+          <div class="intro">
+            <div>
+              <span class="label-pill">Samples</span>
+              <h2 id="samples-title">Real briefs, from real postings.</h2>
+            </div>
+            <div>
+              <p class="intro__lead">Two saved runs: one clear request, and one that needed clarifying first. Open either to see the charts, the run notes and the postings behind every number.</p>
+              <div class="intro__ctas">
+                <button type="button" class="btn btn--dark" id="open-sample">Open full brief <img src="/assets/icons/chevron-white.svg" alt="" width="12" height="12"></button>
+                <a class="btn btn--white" href="#scout">Run your own <img src="/assets/icons/chevron.svg" alt="" width="12" height="12"></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Sample briefs" id="sample-tabs"></div>
+          <p class="tabs__caption" id="sample-caption"></p>
+
+          <div class="stage">
+            <div class="window window--preview">
+              <div class="window__bar">
+                <div class="window__tab"><img src="/assets/favicon.svg" alt="" width="14" height="14"><span>Sample brief | BriefHound</span></div>
+                <div class="window__controls" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="preview" id="samples-list">
+                <p class="muted center pad">Loading samples…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audience photo cards -->
+      <section class="section" id="people" aria-labelledby="people-title">
+        <div class="wrap">
+          <div class="intro">
+            <div>
+              <span class="label-pill">Who it's for</span>
+              <h2 id="people-title">Built for the people who hire.</h2>
+            </div>
+            <p class="intro__lead">Every brief answers the questions that come up before a search starts: what the role pays, what employers ask for, and how hard it will be to fill.</p>
+          </div>
+
+          <div class="people">
+            <article class="person-card">
+              <figure class="person-card__photo">
+                <img src="/assets/photos/recruiters.webp" alt="A recruiter talking with a candidate across a laptop in a bright office" width="960" height="640" decoding="async">
+                <figcaption class="photo-chip"><span class="photo-chip__label">Bangalore median pay · 6 postings · Low</span><strong>INR 15.25 lakh/yr</strong></figcaption>
+              </figure>
+              <div class="person-card__body">
+                <h3>Recruiters</h3>
+                <p>Walk into the intake call knowing the pay band, the skills employers actually list, and how competitive the role is.</p>
+              </div>
+            </article>
+
+            <article class="person-card">
+              <figure class="person-card__photo">
+                <img src="/assets/photos/hiring-managers.webp" alt="A hiring manager sketching a flowchart on a whiteboard" width="960" height="640" decoding="async">
+                <figcaption class="photo-chip"><span class="photo-chip__label">Top skill · Austin sample</span><strong>C++ in 7 of 28 skill lists</strong></figcaption>
+              </figure>
+              <div class="person-card__body">
+                <h3>Hiring managers</h3>
+                <p>Check that the role you sketched matches what the market is asking for, before the job description goes out.</p>
+              </div>
+            </article>
+
+            <article class="person-card">
+              <figure class="person-card__photo">
+                <img src="/assets/photos/workforce-planning.webp" alt="A team reviewing notes and laptops around a wooden table" width="960" height="640" decoding="async">
+                <figcaption class="photo-chip"><span class="photo-chip__label">One request · Austin sample</span><strong>91 postings · 56 employers</strong></figcaption>
+              </figure>
+              <div class="person-card__body">
+                <h3>Workforce planning teams</h3>
+                <p>Compare cities and roles one request at a time, and keep the postings behind every number for the review.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento grid -->
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="intro intro--single">
+            <span class="label-pill">Features</span>
+            <h2 id="features-title">Built so every number can be checked.</h2>
+          </div>
+          <div class="bento">
+            <article class="tile-card tile-card--wide">
+              <div class="tile-card__art">
+                <table class="art-table">
+                  <thead><tr><th>Evidence</th><th>Value</th><th>Postings</th></tr></thead>
+                  <tbody>
+                    <tr><td>pay.median</td><td>USD 153,000</td><td>15</td></tr>
+                    <tr><td>demand.relevant_postings</td><td>91</td><td>91</td></tr>
+                    <tr class="is-struck"><td>Insight quoting any other number</td><td>no match</td><td>dropped</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>Traceable numbers</h3>
+              <p>Python computes every statistic. An insight that quotes a number not in the evidence never reaches the brief.</p>
+            </article>
+            <article class="tile-card">
+              <div class="tile-card__art art-center">
+                <div class="mini-q">
+                  <p>Which city or metro area in Texas?</p>
+                  <div class="mini-q__opts"><span class="is-on">Austin</span><span>Dallas</span><span>Houston</span></div>
+                </div>
+              </div>
+              <h3>Human in the loop</h3>
+              <p>Pauses only when the request is ambiguous, for at most two rounds of questions.</p>
+            </article>
+            <article class="tile-card">
+              <div class="tile-card__art art-center">
+                <ul class="chain">
+                  <li><b>1</b>gemini-3.5-flash-lite <small>first</small></li>
+                  <li><b>2</b>gpt-oss-120b <small>if 1 fails</small></li>
+                  <li><b>3</b>gemini-3.5-flash <small>last resort</small></li>
+                </ul>
+              </div>
+              <h3>Graceful under failure</h3>
+              <p>Fallback models and job sources. With every model down, a template brief still uses the real numbers.</p>
+            </article>
+            <article class="tile-card tile-card--wide">
+              <div class="tile-card__art art-center">
+                <div class="fan">
+                  <span class="fan__src">250 postings · test case</span>
+                  <div class="fan__row"><span>Batch 1 · 50</span><span>Batch 2 · 50</span><span>Batch 3 · 50</span><span>Batch 4 · 50</span><span>Batch 5 · 50</span></div>
+                  <span class="fan__dst">merge_skills · each skill counted once per posting</span>
+                </div>
+              </div>
+              <h3>Scales past 200 postings</h3>
+              <p>Postings are analysed in parallel batches with LangGraph's Send API. A 250-posting test checks the merged counts are exact.</p>
+            </article>
+            <article class="tile-card tile-card--wide">
+              <div class="tile-card__art art-center">
+                <div class="quota">
+                  <div><small>API calls per run</small><b>10 <span>max</span></b></div>
+                  <div><small>Response cache</small><b>72 <span>hours</span></b></div>
+                  <div><small>Attempts per call</small><b>3 <span>with backoff</span></b></div>
+                </div>
+              </div>
+              <h3>Quota aware</h3>
+              <p>Every API response is cached and each run has a call budget, so free tiers last.</p>
+            </article>
+            <article class="tile-card">
+              <div class="tile-card__art art-center">
+                <div class="memory"><i class="dot dot--green"></i>Remembers: currency · work mode · country · last 5 searches</div>
+              </div>
+              <h3>Remembers you</h3>
+              <p>A LangGraph Store keeps preferences across runs. Forget them with one click.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data and model hub -->
+      <section class="section" id="stack" aria-labelledby="stack-title">
+        <div class="wrap">
+          <div class="intro intro--single">
+            <span class="label-pill">Data &amp; models</span>
+            <h2 id="stack-title">Runs on free data and free models.</h2>
+          </div>
+          <div class="hub-card">
+            <div class="hub" aria-hidden="true">
+              <svg class="hub__lines" viewBox="0 0 1000 300" preserveAspectRatio="none">
+                <g fill="none" stroke="#d4d4d8" stroke-width="1.5">
+                  <path d="M200 50 C 380 50, 380 150, 500 150" vector-effect="non-scaling-stroke"/>
+                  <path d="M200 150 L 500 150" vector-effect="non-scaling-stroke"/>
+                  <path d="M200 250 C 380 250, 380 150, 500 150" vector-effect="non-scaling-stroke"/>
+                  <path d="M800 50 C 620 50, 620 150, 500 150" vector-effect="non-scaling-stroke"/>
+                  <path d="M800 150 L 500 150" vector-effect="non-scaling-stroke"/>
+                  <path d="M800 250 C 620 250, 620 150, 500 150" vector-effect="non-scaling-stroke"/>
+                </g>
+              </svg>
+              <div class="hub__col">
+                <span class="hub__node">A</span><span class="hub__node">J</span><span class="hub__node">€</span>
+              </div>
+              <div class="hub__center"><img src="/assets/favicon.svg" alt="" width="64" height="64"></div>
+              <div class="hub__col">
+                <span class="hub__node">G</span><span class="hub__node">Q</span><span class="hub__node">LG</span>
+              </div>
+            </div>
+            <ul class="integrations">
+              <li><span class="int__icon">A</span><div><h3>Adzuna</h3><p>Primary job source, with country search and salary fields.</p></div></li>
+              <li><span class="int__icon">J</span><div><h3>Jooble</h3><p>Fallback job source when Adzuna errors or comes back empty.</p></div></li>
+              <li><span class="int__icon">€</span><div><h3>Frankfurter</h3><p>Exchange rates to put every salary in one currency.</p></div></li>
+              <li><span class="int__icon">G</span><div><h3>Gemini Flash-Lite</h3><p>First model in the chain: intake, planning, skills, wording.</p></div></li>
+              <li><span class="int__icon">Q</span><div><h3>Groq gpt-oss-120b</h3><p>Second model, from a different vendor, for outages.</p></div></li>
+              <li><span class="int__icon">G</span><div><h3>Gemini Flash</h3><p>Last resort when the first two are unavailable.</p></div></li>
+              <li><span class="int__icon">LG</span><div><h3>LangGraph</h3><p>State machine, interrupts, Send batches and the Store.</p></div></li>
+              <li><span class="int__icon">SQ</span><div><h3>SQLite</h3><p>Checkpoints, response cache and memory on one volume.</p></div></li>
+              <li><span class="int__icon">FA</span><div><h3>FastAPI</h3><p>Streams progress to this page with Server-Sent Events.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="intro intro--single">
+            <span class="label-pill">FAQ</span>
+            <h2 id="faq-title">Common questions.</h2>
+          </div>
+          <div class="faq">
+            <details class="faq__item" open>
+              <summary>How is confidence decided?</summary>
+              <p>From how many postings back an insight. High needs 25 or more, Medium 10 to 24, Low fewer than 10. A pay insight is limited by the postings that disclose pay, not by all postings.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Why are some salaries left out?</summary>
+              <p>Job boards often publish their own estimates. Those are excluded so the pay range reflects what employers actually disclosed. Hourly and monthly figures are annualised, and other currencies converted.</p>
+            </details>
+            <details class="faq__item">
+              <summary>What happens if my request is vague?</summary>
+              <p>The agent asks one to three questions, with suggested answers. If you skip or answer "not sure", it goes ahead with sensible defaults and lists every assumption in the run notes.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Which countries work?</summary>
+              <p>Adzuna covers 19 countries, including India, the US, the UK, Germany, Canada and Australia. Jooble handles other countries and steps in when Adzuna fails or returns nothing.</p>
+            </details>
+            <details class="faq__item">
+              <summary>What does the brief not tell me?</summary>
+              <p>Postings measure employer demand, not how many candidates exist. Job boards also return short snippets, so rarer skills are undercounted. The brief says so in its caveats.</p>
+            </details>
+            <details class="faq__item">
+              <summary>What is stored about me?</summary>
+              <p>An anonymous id in your browser, and the preferences tied to it: currency, work mode, country and your last few searches. Remove them any time with "Forget".</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section cta">
+        <div class="wrap">
+          <div class="cta__card center">
+            <div class="cta__bg" aria-hidden="true"></div>
+            <h2>Know the market before the first call.</h2>
+            <p class="cta__lead">One request. Real postings. A brief you can send.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--xl btn--white" href="#scout">Get a market brief</a>
+              <a class="btn btn--xl btn--glass" href="/api/docs">Read the API docs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="wordmark wordmark--light" href="#top"><img src="/assets/favicon-light.svg" alt="" width="26" height="26"><span>BriefHound</span></a>
+          <p>Evidence-backed talent market briefs, sniffed out from real job postings.</p>
+          <a class="status-pill" id="footer-status" href="/api/health"><i class="dot"></i><span>Checking status…</span></a>
+        </div>
+        <nav aria-label="Product">
+          <h4>Product</h4>
+          <a href="#scout">Get a brief</a>
+          <a href="/briefs">Your briefs</a>
+          <a href="#samples">Sample briefs</a>
+          <a href="#how">How it works</a>
+          <a href="#people">Who it's for</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <nav aria-label="Developers">
+          <h4>Developers</h4>
+          <a href="/api/docs">API docs</a>
+          <a href="/api/openapi.json">OpenAPI schema</a>
+          <a href="/api/graph">Agent graph</a>
+          <a href="/api/health">Health</a>
+        </nav>
+        <nav aria-label="Data sources">
+          <h4>Data</h4>
+          <a href="https://www.adzuna.com" rel="noopener noreferrer">Adzuna</a>
+          <a href="https://jooble.org" rel="noopener noreferrer">Jooble</a>
+          <a href="https://frankfurter.dev" rel="noopener noreferrer">Frankfurter</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>Briefs are directional market research, not salary advice.</p>
+        <p class="footer__credits">Photos via StockSnap, CC0: <a href="https://stocksnap.io/photo/man-meeting-laptop-LSEX2DCZE4" rel="noopener noreferrer">recruiter</a> by LinkedIn Sales Navigator; <a href="https://stocksnap.io/photo/flowchart-whiteboard-CDC8HFPYWR" rel="noopener noreferrer">whiteboard</a> and <a href="https://stocksnap.io/photo/team-meeting-JBW2PXDOL6" rel="noopener noreferrer">team</a> by Startup Stock Photos; <a href="https://stocksnap.io/photo/city-skyline-HVKT6YLKOJ" rel="noopener noreferrer">skyline</a> by Matt Bango.</p>
+        <p>© 2026 BriefHound</p>
+      </div>
+      <p class="footer__giant" aria-hidden="true">BriefHound</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

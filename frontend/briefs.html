@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your briefs · BriefHound</title>
+  <meta name="description" content="BriefHound turns a one-line hiring request into an evidence-backed talent market brief: demand, pay, skills and hiring outlook, traced to real job postings.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/vendor/gsap/gsap.min.js"></script>
+  <script defer src="/assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script type="module" src="/assets/briefs.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#brief-main">Skip to the brief</a>
+
+  <div class="page">
+    <!-- Floating navigation -->
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Primary">
+        <a class="wordmark" href="/" aria-label="BriefHound home">
+          <img src="/assets/favicon.svg" alt="" width="26" height="26">
+          <span>BriefHound</span>
+        </a>
+        <ul class="nav__links">
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#samples">Samples</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#stack">Data &amp; models</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/briefs" aria-current="page">Your briefs</a></li>
+        </ul>
+        <div class="nav__right">
+          <a class="nav__plain" href="/api/docs">API docs</a>
+          <a class="btn btn--dark" href="/#scout">New search</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="workspace-page">
+      <div class="wrap workspace">
+        <aside class="history" aria-label="Briefs">
+          <h2 class="history__title">Your searches</h2>
+          <ul class="history__list" id="history-list">
+            <li class="history__empty">Loading…</li>
+          </ul>
+
+          <h2 class="history__title">Samples</h2>
+          <ul class="history__list" id="sample-list"></ul>
+
+          <p class="history__note">Searches are tied to an anonymous id kept in this browser.</p>
+        </aside>
+
+        <div class="workspace__main" id="brief-main">
+          <div class="empty-state" id="empty-state" hidden>
+            <img src="/assets/favicon.svg" alt="" width="48" height="48">
+            <h1 id="empty-title">No brief yet</h1>
+            <p id="empty-text">Run a search and the brief will appear here. You can also open one of the samples.</p>
+            <a class="btn btn--dark btn--lg" href="/#scout">Start a search</a>
+          </div>
+          <p class="workspace__loading" id="brief-loading" hidden>Loading the brief…</p>
+
+          <section class="brief-view" id="brief" hidden aria-labelledby="brief-title">
+          <div class="brief-head">
+            <div>
+              <span class="label-pill" id="brief-eyebrow">Talent market brief</span>
+              <h2 id="brief-title"></h2>
+              <p class="muted" id="brief-subtitle"></p>
+            </div>
+            <div class="brief-actions">
+              <a class="btn btn--white" id="download-md" download>Markdown</a>
+              <a class="btn btn--white" id="download-json" download>JSON</a>
+              <button class="btn btn--dark" type="button" id="copy-md">Copy brief</button>
+            </div>
+          </div>
+
+          <div class="tray">
+            <div class="outlook card" id="outlook"></div>
+            <div class="tiles" id="tiles"></div>
+
+            <div class="grid-2">
+              <article class="card pad">
+                <h3 class="card__title">Summary</h3>
+                <p id="summary" class="summary"></p>
+                <h3 class="card__title mt">Recommendations</h3>
+                <dl class="recs" id="recs"></dl>
+              </article>
+              <article class="card pad">
+                <div class="card__row">
+                  <h3 class="card__title">Key insights</h3>
+                  <button type="button" class="link-btn" id="confidence-help" aria-expanded="false" aria-controls="confidence-legend">How confidence works</button>
+                </div>
+                <p class="legend-note" id="confidence-legend" hidden></p>
+                <ul class="insights" id="insights"></ul>
+              </article>
+            </div>
+
+            <div class="grid-2">
+              <article class="card pad">
+                <h3 class="card__title">Pay range</h3>
+                <p class="card__sub" id="pay-sub"></p>
+                <div id="pay-chart" class="chart"></div>
+              </article>
+              <article class="card pad">
+                <h3 class="card__title">How fresh the postings are</h3>
+                <p class="card__sub" id="fresh-sub"></p>
+                <div id="fresh-chart" class="chart"></div>
+              </article>
+            </div>
+
+            <div class="grid-2">
+              <article class="card pad">
+                <div class="card__row">
+                  <h3 class="card__title">Most requested skills</h3>
+                  <button type="button" class="link-btn" id="skills-table-toggle" aria-expanded="false">Show table</button>
+                </div>
+                <p class="card__sub" id="skills-sub"></p>
+                <div id="skills-chart" class="chart"></div>
+                <div id="skills-table" class="table-wrap" hidden></div>
+              </article>
+              <article class="card pad">
+                <h3 class="card__title">Top hiring employers</h3>
+                <p class="card__sub" id="employers-sub"></p>
+                <div id="employers-chart" class="chart"></div>
+              </article>
+            </div>
+
+            <details class="card pad disclosure">
+              <summary><h3 class="card__title">Run notes</h3><span class="muted">Questions asked, searches run, assumptions and caveats</span></summary>
+              <div id="notes" class="notes"></div>
+            </details>
+            <details class="card pad disclosure">
+              <summary><h3 class="card__title">Evidence</h3><span class="muted" id="evidence-count"></span></summary>
+              <div class="table-wrap" id="evidence"></div>
+            </details>
+            <details class="card pad disclosure">
+              <summary><h3 class="card__title">Markdown brief</h3><span class="muted">Paste into an email or doc</span></summary>
+              <pre class="markdown" id="markdown"></pre>
+            </details>
+          </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="wordmark wordmark--light" href="/"><img src="/assets/favicon-light.svg" alt="" width="26" height="26"><span>BriefHound</span></a>
+          <p>Evidence-backed talent market briefs, sniffed out from real job postings.</p>
+          <a class="status-pill" id="footer-status" href="/api/health"><i class="dot"></i><span>Checking status…</span></a>
+        </div>
+        <nav aria-label="Product">
+          <h4>Product</h4>
+          <a href="/#scout">Get a brief</a>
+          <a href="/briefs">Your briefs</a>
+          <a href="/#samples">Sample briefs</a>
+          <a href="/#how">How it works</a>
+          <a href="/#people">Who it's for</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <nav aria-label="Developers">
+          <h4>Developers</h4>
+          <a href="/api/docs">API docs</a>
+          <a href="/api/openapi.json">OpenAPI schema</a>
+          <a href="/api/graph">Agent graph</a>
+          <a href="/api/health">Health</a>
+        </nav>
+        <nav aria-label="Data sources">
+          <h4>Data</h4>
+          <a href="https://www.adzuna.com" rel="noopener noreferrer">Adzuna</a>
+          <a href="https://jooble.org" rel="noopener noreferrer">Jooble</a>
+          <a href="https://frankfurter.dev" rel="noopener noreferrer">Frankfurter</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>Briefs are directional market research, not salary advice.</p>
+        <p class="footer__credits">Photos via StockSnap, CC0: <a href="https://stocksnap.io/photo/man-meeting-laptop-LSEX2DCZE4" rel="noopener noreferrer">recruiter</a> by LinkedIn Sales Navigator; <a href="https://stocksnap.io/photo/flowchart-whiteboard-CDC8HFPYWR" rel="noopener noreferrer">whiteboard</a> and <a href="https://stocksnap.io/photo/team-meeting-JBW2PXDOL6" rel="noopener noreferrer">team</a> by Startup Stock Photos; <a href="https://stocksnap.io/photo/city-skyline-HVKT6YLKOJ" rel="noopener noreferrer">skyline</a> by Matt Bango.</p>
+        <p>© 2026 BriefHound</p>
+      </div>
+      <p class="footer__giant" aria-hidden="true">BriefHound</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
