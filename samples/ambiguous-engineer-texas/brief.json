@@ -1,16 +1,15 @@
 {
   "role": "Software Engineer",
-  "location": "Austin, TX",
-  "generated_at": "2026-12-13T14:41:15.607506Z",
-  "summary": "The market for Software Engineer in Austin, TX features active hiring with 90 relevant postings analysed out of 1,031 matching postings reported by the job board. With 47 of 90 dated postings posted in the last 7 days, demand is moving quickly across 55 distinct employers.",
+  "location": "Austin",
+  "generated_at": "2026-12-13T15:26:25.016758Z",
+  "summary": "The Software Engineer market in Austin shows robust activity with 1,030 matching postings reported by the job board and a strong recent posting volume. Pay is disclosed in a fraction of listings, and hiring is distributed across multiple distinct employers.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "Out of 90 relevant postings analysed, 47 of 90 dated postings (52%) were posted in the last 7 days.",
+      "finding": "Out of 84 dated postings, 46 were posted in the last 7 days.",
       "confidence": "High",
-      "supporting_postings": 90,
+      "supporting_postings": 84,
       "evidence_keys": [
-        "demand.relevant_postings",
         "demand.posted_last_7_days"
       ],
       "posting_ids": [
@@ -21,54 +20,30 @@
         "adzuna:5996233668",
         "adzuna:5996234281",
         "adzuna:5994772126",
-        "adzuna:5988225894",
-        "adzuna:5989975507",
         "adzuna:5993735106",
-        "adzuna:5989978241",
-        "adzuna:5991432036",
         "adzuna:5993502432",
-        "adzuna:5983861164",
-        "adzuna:5983862005",
         "adzuna:5993502929",
-        "adzuna:5983861431",
         "adzuna:5993502952",
         "adzuna:5993502129",
-        "adzuna:5988076392",
         "adzuna:5998555187",
         "adzuna:5993502239",
-        "adzuna:5989968957",
-        "adzuna:5991300544",
-        "adzuna:5990067081",
         "adzuna:5993502454",
         "adzuna:5993502328",
         "adzuna:5993502250",
         "adzuna:5993502921",
         "adzuna:5993502915",
-        "adzuna:5964988857",
-        "adzuna:5989972318",
         "adzuna:5998545109",
         "adzuna:5993502319",
-        "adzuna:5980531765",
         "adzuna:5999307225",
-        "adzuna:5966895741",
         "adzuna:5998097841",
         "adzuna:5992551053",
-        "adzuna:5968756436",
         "adzuna:5992379691",
         "adzuna:5992379177",
-        "adzuna:5990880841",
-        "adzuna:5981041302",
         "adzuna:6000390895",
         "adzuna:6000390937",
         "adzuna:5998727977",
-        "adzuna:5970617214",
-        "adzuna:5978996928",
-        "adzuna:5981041986",
-        "adzuna:5974703648",
-        "adzuna:5989598975",
         "adzuna:5998729150",
         "adzuna:5996877486",
-        "adzuna:5981891270",
         "adzuna:6001359358",
         "adzuna:6001012042",
         "adzuna:5999928568",
@@ -76,44 +51,23 @@
         "adzuna:5997432173",
         "adzuna:5998116810",
         "adzuna:5999230667",
-        "adzuna:5977328600",
-        "adzuna:5990582725",
-        "adzuna:5975255766",
-        "adzuna:5988282721",
-        "adzuna:5971350147",
         "adzuna:5996671461",
         "adzuna:5999028692",
         "adzuna:5998542992",
-        "adzuna:5990163997",
-        "adzuna:5989903391",
-        "adzuna:5964754706",
-        "adzuna:5970540052",
-        "adzuna:5981042717",
-        "adzuna:5967663889",
         "adzuna:5994794360",
         "adzuna:6002418464",
         "adzuna:5996995761",
-        "adzuna:5979235797",
-        "adzuna:5988271105",
-        "adzuna:5989978617",
-        "adzuna:5978277116",
-        "adzuna:5980240392",
-        "adzuna:5964398128",
         "adzuna:6001418680",
-        "adzuna:5999903864",
-        "adzuna:5997439446",
-        "adzuna:5966423817",
-        "adzuna:5986470371"
+        "adzuna:5999404495"
       ]
     },
     {
       "dimension": "competition",
-      "finding": "Across 55 distinct employers, top hiring employers by postings include Oracle (13) and Elastic (10).",
+      "finding": "There are 51 distinct employers across 84 postings that name an employer.",
       "confidence": "High",
-      "supporting_postings": 90,
+      "supporting_postings": 84,
       "evidence_keys": [
-        "competition.distinct_employers",
-        "competition.top_employers"
+        "competition.distinct_employers"
       ],
       "posting_ids": [
         "adzuna:5996272974",
@@ -179,15 +133,11 @@
         "adzuna:5998116810",
         "adzuna:5999230667",
         "adzuna:5977328600",
-        "adzuna:5990582725",
-        "adzuna:5975255766",
-        "adzuna:5988282721",
-        "adzuna:5971350147",
         "adzuna:5996671461",
         "adzuna:5999028692",
-        "adzuna:5998542992",
         "adzuna:5990163997",
         "adzuna:5989903391",
+        "adzuna:5998542992",
         "adzuna:5964754706",
         "adzuna:5970540052",
         "adzuna:5981042717",
@@ -202,20 +152,18 @@
         "adzuna:5980240392",
         "adzuna:5964398128",
         "adzuna:6001418680",
-        "adzuna:5999903864",
-        "adzuna:5997439446",
-        "adzuna:5966423817",
-        "adzuna:5986470371"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "dimension": "compensation",
-      "finding": "Only 14 of 90 postings disclose pay, with a median disclosed pay of USD 142,500 per year.",
+      "finding": "Median disclosed pay is USD 135,000 per year, with the middle 50% ranging from USD 119,250 to USD 156,500 per year.",
       "confidence": "Medium",
-      "supporting_postings": 14,
+      "supporting_postings": 15,
       "evidence_keys": [
-        "pay.disclosure",
-        "pay.median"
+        "pay.median",
+        "pay.middle_50"
       ],
       "posting_ids": [
         "adzuna:5996272974",
@@ -231,17 +179,17 @@
         "adzuna:5996995761",
         "adzuna:5979235797",
         "adzuna:5978277116",
-        "adzuna:5997439446"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "dimension": "skills",
-      "finding": "C++ is requested in 7 of 24 postings that name skills (29%), making it the most frequently requested skill.",
-      "confidence": "Medium",
-      "supporting_postings": 24,
+      "finding": "C++ is requested in 7 of 31 postings that name skills.",
+      "confidence": "High",
+      "supporting_postings": 31,
       "evidence_keys": [
-        "skill.cpp",
-        "skills.coverage"
+        "skill.cpp"
       ],
       "posting_ids": [
         "adzuna:5994422570",
@@ -250,36 +198,19 @@
         "adzuna:5989978241",
         "adzuna:5988076392",
         "adzuna:5970617214",
-        "adzuna:5994794360",
-        "adzuna:5996233668",
-        "adzuna:5996234281",
-        "adzuna:5988225894",
-        "adzuna:5993502432",
-        "adzuna:5983861164",
-        "adzuna:5993502929",
-        "adzuna:5998555187",
-        "adzuna:5991300544",
-        "adzuna:5989972318",
-        "adzuna:5998545109",
-        "adzuna:5993502319",
-        "adzuna:5992379691",
-        "adzuna:5981041986",
-        "adzuna:5998729150",
-        "adzuna:5977328600",
-        "adzuna:5971350147",
-        "adzuna:5998542992"
+        "adzuna:5994794360"
       ]
     }
   ],
   "recommendations": {
     "job_title": "Software Engineer",
-    "title_rationale": "Software Engineer is the most common and direct job title seen in the data.",
+    "title_rationale": "Software Engineer is the primary title requested and most common in the dataset.",
     "salary_band": {
-      "low": 117388.0,
-      "high": 160366.0,
+      "low": 119250.0,
+      "high": 156500.0,
       "currency": "USD",
       "period": "year",
-      "basis": "Middle 50% (25th-75th percentile) of 14 disclosed salaries, annualised"
+      "basis": "Middle 50% (25th-75th percentile) of 15 disclosed salaries, annualised"
     },
     "lead_skills": [
       "C++",
@@ -288,100 +219,101 @@
       "Python",
       "Java",
       "Problem Solving"
-    ]
+    ],
+    "lead_skills_note": null
   },
-  "hiring_outlook": "Hard to fill",
-  "outlook_reason": "High recent posting volume and fast-moving demand across many distinct employers point to a hard-to-fill profile.",
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "High demand volume, fresh postings, and multiple competing employers make this a competitive market.",
   "top_skills": [
     {
       "skill": "C++",
       "postings": 7,
-      "share": 0.292
+      "share": 0.226
     },
     {
       "skill": "Communication",
       "postings": 5,
-      "share": 0.208
+      "share": 0.161
     },
     {
       "skill": "Linux",
       "postings": 5,
-      "share": 0.208
+      "share": 0.161
     },
     {
       "skill": "Python",
       "postings": 5,
-      "share": 0.208
+      "share": 0.161
     },
     {
       "skill": "Java",
       "postings": 4,
-      "share": 0.167
+      "share": 0.129
     },
     {
       "skill": "Problem Solving",
       "postings": 4,
-      "share": 0.167
-    },
-    {
-      "skill": "C#",
-      "postings": 2,
-      "share": 0.083
+      "share": 0.129
     },
     {
       "skill": "dbt",
       "postings": 2,
-      "share": 0.083
+      "share": 0.065
     },
     {
       "skill": "Elasticsearch",
       "postings": 2,
-      "share": 0.083
+      "share": 0.065
     },
     {
       "skill": "Google Cloud",
       "postings": 2,
-      "share": 0.083
+      "share": 0.065
     },
     {
       "skill": "Lucene",
       "postings": 2,
-      "share": 0.083
+      "share": 0.065
     },
     {
-      "skill": ".NET",
-      "postings": 1,
-      "share": 0.042
+      "skill": "React",
+      "postings": 2,
+      "share": 0.065
     },
     {
-      "skill": "CI/CD",
-      "postings": 1,
-      "share": 0.042
+      "skill": "Ruby",
+      "postings": 2,
+      "share": 0.065
     },
     {
-      "skill": "DTLS-SRTP",
-      "postings": 1,
-      "share": 0.042
+      "skill": "Static Timing Analysis",
+      "postings": 2,
+      "share": 0.065
     },
     {
-      "skill": "Generative AI",
+      "skill": "API development",
       "postings": 1,
-      "share": 0.042
+      "share": 0.032
+    },
+    {
+      "skill": "API integration",
+      "postings": 1,
+      "share": 0.032
     }
   ],
-  "postings_with_skills": 24,
+  "postings_with_skills": 31,
   "metrics": {
-    "postings_fetched": 115,
-    "duplicates_removed": 15,
-    "relevant_postings": 90,
-    "filtered_irrelevant": 10,
-    "total_available": 1031,
+    "postings_fetched": 111,
+    "duplicates_removed": 16,
+    "relevant_postings": 84,
+    "filtered_irrelevant": 11,
+    "total_available": 1030,
     "sources": {
-      "adzuna": 90
+      "adzuna": 84
     },
     "recency": {
-      "within_7_days": 47,
-      "within_30_days": 43,
+      "within_7_days": 46,
+      "within_30_days": 38,
       "older": 0,
       "unknown": 0,
       "newest": "2026-12-13T06:08:12Z",
@@ -389,8 +321,8 @@
     },
     "top_employers": [
       {
-        "name": "Oracle",
-        "postings": 13
+        "name": "Oracle Corporation",
+        "postings": 12
       },
       {
         "name": "Elastic",
@@ -429,21 +361,21 @@
         "postings": 2
       }
     ],
-    "distinct_employers": 55,
-    "postings_with_employer": 90,
-    "top5_employer_share": 0.344,
+    "distinct_employers": 51,
+    "postings_with_employer": 84,
+    "top5_employer_share": 0.357,
     "salary": {
       "currency": "USD",
       "period": "year",
-      "postings_considered": 90,
-      "disclosed": 14,
-      "disclosed_share": 0.156,
-      "estimates_excluded": 76,
+      "postings_considered": 84,
+      "disclosed": 15,
+      "disclosed_share": 0.179,
+      "estimates_excluded": 69,
       "converted_periods": {},
       "currency_converted_from": {},
-      "p25": 117388.0,
-      "median": 142500.0,
-      "p75": 160366.0,
+      "p25": 119250.0,
+      "median": 135000.0,
+      "p75": 156500.0,
       "minimum": 100000.0,
       "maximum": 230000.0
     }
@@ -452,29 +384,30 @@
     "clarifications": [
       {
         "questions": [
-          "What specific type of engineer are you hiring for? [Software Engineer, Civil Engineer, Mechanical Engineer]",
-          "Which city in Texas is the position located in? [Austin, Dallas, Houston]"
+          "What specific type of engineer are you looking to hire? [Civil Engineer, Software Engineer, Mechanical Engineer]",
+          "Which city in Texas are you hiring in? [Austin, Dallas, Houston]"
         ],
         "answer": "Software engineer, based in Austin"
       }
     ],
     "assumptions": [
-      "Assumed standard seniority and work mode since not specified"
+      "Assumed US country code for Austin, Texas"
     ],
     "search_attempts": 1,
     "broadened": false,
-    "postings_fetched": 115,
-    "postings_analysed": 90,
+    "postings_fetched": 111,
+    "postings_analysed": 84,
     "providers_used": [
       "adzuna"
     ],
     "models_used": [
-      "google:gemini-3.5-flash-lite"
+      "google:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-120b"
     ],
     "plan_review": null,
     "caveats": [
-      "76 provider-estimated salaries were excluded.",
-      "Job APIs return only short description snippets: 24 of 90 postings name any specific skill, so skill shares are measured over those postings and rarer skills are undercounted."
+      "69 provider-estimated salaries were excluded.",
+      "Job APIs return only short description snippets: 31 of 84 postings name any specific skill, so skill shares are measured over those postings and rarer skills are undercounted."
     ]
   },
   "evidence": [
@@ -483,7 +416,7 @@
       "title": "Confluent - Staff Software Engineer - Infrastructure",
       "company": "IBM",
       "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5996272974?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
+      "url": "https://www.adzuna.com/land/ad/5996272974?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
       "source": "adzuna",
       "posted": "2026-12-09T12:05:45Z",
       "annual_pay": 230000.0
@@ -493,7 +426,7 @@
       "title": "Confluent Senior Software Engineer II, Secure Compute",
       "company": "IBM",
       "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5996272946?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
+      "url": "https://www.adzuna.com/land/ad/5996272946?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
       "source": "adzuna",
       "posted": "2026-12-09T12:05:44Z",
       "annual_pay": 188000.0
@@ -503,7 +436,7 @@
       "title": "Principal Software Engineer",
       "company": "Jobot",
       "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5994422570?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=63B44792F286656440A774E891C2791392ECF23C",
+      "url": "https://www.adzuna.com/land/ad/5994422570?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=63B44792F286656440A774E891C2791392ECF23C",
       "source": "adzuna",
       "posted": "2026-12-08T05:28:05Z",
       "annual_pay": 200000.0
@@ -513,7 +446,7 @@
       "title": "Architect Software Engineer",
       "company": "Housecall Pro",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5994772344?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=C11A5FAE4B6AAFF39AF06DC56F21F5CA57700F16",
+      "url": "https://www.adzuna.com/land/ad/5994772344?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=C11A5FAE4B6AAFF39AF06DC56F21F5CA57700F16",
       "source": "adzuna",
       "posted": "2026-12-08T11:16:01Z",
       "annual_pay": null
@@ -523,7 +456,7 @@
       "title": "Staff Software Engineer",
       "company": "dbt Labs",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5996233668?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=3DEFFA7812012CFBA687245655CD15B220ED94EE",
+      "url": "https://www.adzuna.com/land/ad/5996233668?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=3DEFFA7812012CFBA687245655CD15B220ED94EE",
       "source": "adzuna",
       "posted": "2026-12-09T11:10:59Z",
       "annual_pay": null
@@ -533,7 +466,7 @@
       "title": "Java Software Engineer",
       "company": "Charles Schwab",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5996234281?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=6B23EBF7B3E6CA10ED4D4CC0117ACDF812452A3F",
+      "url": "https://www.adzuna.com/land/ad/5996234281?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=6B23EBF7B3E6CA10ED4D4CC0117ACDF812452A3F",
       "source": "adzuna",
       "posted": "2026-12-09T11:11:24Z",
       "annual_pay": null
@@ -543,7 +476,7 @@
       "title": "Senior Staff Software Engineer",
       "company": "Housecall Pro",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5994772126?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=B14081EA222F3655A8E80195BA2BD0D1AD89608E",
+      "url": "https://www.adzuna.com/land/ad/5994772126?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=B14081EA222F3655A8E80195BA2BD0D1AD89608E",
       "source": "adzuna",
       "posted": "2026-12-08T11:15:53Z",
       "annual_pay": null
@@ -553,7 +486,7 @@
       "title": "Senior Software Engineer, Orchestration",
       "company": "dbt Labs",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5988225894?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=40AC158D593C42797A60AA3CA9BF05CACFA93097",
+      "url": "https://www.adzuna.com/land/ad/5988225894?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=40AC158D593C42797A60AA3CA9BF05CACFA93097",
       "source": "adzuna",
       "posted": "2026-12-03T11:05:44Z",
       "annual_pay": null
@@ -563,7 +496,7 @@
       "title": "Wireless Software Engineer",
       "company": "Congensys Corp.",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5989975507?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=91BA12CB8BF56908C76BBE14509DDDABC0A4688E",
+      "url": "https://www.adzuna.com/land/ad/5989975507?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=91BA12CB8BF56908C76BBE14509DDDABC0A4688E",
       "source": "adzuna",
       "posted": "2026-12-04T15:16:59Z",
       "annual_pay": null
@@ -573,7 +506,7 @@
       "title": "Wireless Software Engineer",
       "company": "SIGNin Solutions Inc.",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993735106?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=C32B515D653F5867B22031DD6F359542E21D593B",
+      "url": "https://www.adzuna.com/land/ad/5993735106?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=C32B515D653F5867B22031DD6F359542E21D593B",
       "source": "adzuna",
       "posted": "2026-12-07T17:30:41Z",
       "annual_pay": null
@@ -583,7 +516,7 @@
       "title": "Wireless Software Engineer",
       "company": "Rapsys Technologies",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5989978241?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=C4BF270DDF0C38184876F591398B439EE3CED0D8",
+      "url": "https://www.adzuna.com/land/ad/5989978241?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=C4BF270DDF0C38184876F591398B439EE3CED0D8",
       "source": "adzuna",
       "posted": "2026-12-04T15:18:07Z",
       "annual_pay": null
@@ -593,7 +526,7 @@
       "title": "Principal Platform Software Engineer",
       "company": "Oracle Corporation",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5991432036?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=591AB016A22C44652C728ECA590E70877C87090B",
+      "url": "https://www.adzuna.com/land/ad/5991432036?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=591AB016A22C44652C728ECA590E70877C87090B",
       "source": "adzuna",
       "posted": "2026-12-05T13:17:11Z",
       "annual_pay": null
@@ -603,7 +536,7 @@
       "title": "Principal Software Engineer - Search Infra",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502432?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=143F062D15A00E37DEAE033D9EA211AF161881F6",
+      "url": "https://www.adzuna.com/land/ad/5993502432?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=143F062D15A00E37DEAE033D9EA211AF161881F6",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:24Z",
       "annual_pay": null
@@ -613,7 +546,7 @@
       "title": "Senior Principal Software Engineer, Ruby",
       "company": "Procore",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5983861164?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=0E915A38469B2F13FCC57070AB52C9D2EE30B7DF",
+      "url": "https://www.adzuna.com/land/ad/5983861164?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=0E915A38469B2F13FCC57070AB52C9D2EE30B7DF",
       "source": "adzuna",
       "posted": "2026-11-30T22:48:25Z",
       "annual_pay": null
@@ -623,7 +556,7 @@
       "title": "Senior Software Engineer, AI Platform",
       "company": "Procore",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5983862005?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=C275CC30AA5BAD6F0F8A3EC4C749C433DE1E0F87",
+      "url": "https://www.adzuna.com/land/ad/5983862005?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=C275CC30AA5BAD6F0F8A3EC4C749C433DE1E0F87",
       "source": "adzuna",
       "posted": "2026-11-30T22:49:39Z",
       "annual_pay": null
@@ -633,7 +566,7 @@
       "title": "Principal Software Engineer - Vector Search",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502929?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=CFC48408EA3402BB00CE815EBE30832C75976575",
+      "url": "https://www.adzuna.com/land/ad/5993502929?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=CFC48408EA3402BB00CE815EBE30832C75976575",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:40Z",
       "annual_pay": null
@@ -643,7 +576,7 @@
       "title": "Principal Software Engineer - Infrastructure Platform",
       "company": "Procore",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5983861431?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=526FDBD496880D831B4C5DF210C01FD9B3377E0A",
+      "url": "https://www.adzuna.com/land/ad/5983861431?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=526FDBD496880D831B4C5DF210C01FD9B3377E0A",
       "source": "adzuna",
       "posted": "2026-11-30T22:48:48Z",
       "annual_pay": null
@@ -653,7 +586,7 @@
       "title": "Senior Software Engineer - Performance Tuning",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502952?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=93D269F7C53DA35572CB8DA0CDD24A277DA78FBB",
+      "url": "https://www.adzuna.com/land/ad/5993502952?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=93D269F7C53DA35572CB8DA0CDD24A277DA78FBB",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:41Z",
       "annual_pay": null
@@ -663,7 +596,7 @@
       "title": "Principal Software Engineer - Storage Engine",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502129?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=354CB57DB135CD2BED195115F74160853AF67241",
+      "url": "https://www.adzuna.com/land/ad/5993502129?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=354CB57DB135CD2BED195115F74160853AF67241",
       "source": "adzuna",
       "posted": "2026-12-07T11:08:42Z",
       "annual_pay": null
@@ -673,7 +606,7 @@
       "title": "C++ Software Engineer- Global Market Maker",
       "company": "Oxford Knight",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5988076392?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=A47EFB34E7079FFAE32AF0BA36331256885018D6",
+      "url": "https://www.adzuna.com/land/ad/5988076392?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=A47EFB34E7079FFAE32AF0BA36331256885018D6",
       "source": "adzuna",
       "posted": "2026-12-03T08:30:41Z",
       "annual_pay": null
@@ -683,7 +616,7 @@
       "title": "Senior Integration Software Engineer",
       "company": "Apex Systems",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5998555187?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=744AA0AD3B85667B5DBBE1204EB198EB71ECD8BF",
+      "url": "https://www.adzuna.com/land/ad/5998555187?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=744AA0AD3B85667B5DBBE1204EB198EB71ECD8BF",
       "source": "adzuna",
       "posted": "2026-12-10T17:42:35Z",
       "annual_pay": null
@@ -693,7 +626,7 @@
       "title": "Senior Software Engineer II, Cloud Security",
       "company": "Qualia",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502239?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=DE371EC2646B14B89A621D506D840C062346E524",
+      "url": "https://www.adzuna.com/land/ad/5993502239?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=DE371EC2646B14B89A621D506D840C062346E524",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:01Z",
       "annual_pay": null
@@ -703,7 +636,7 @@
       "title": "Senior Software Engineer, Core Infrastructure",
       "company": "Oracle Corporation",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5989968957?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=BCC51DB4623F7DD90C0A02749FF6A381B305C918",
+      "url": "https://www.adzuna.com/land/ad/5989968957?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=BCC51DB4623F7DD90C0A02749FF6A381B305C918",
       "source": "adzuna",
       "posted": "2026-12-04T15:14:23Z",
       "annual_pay": null
@@ -713,7 +646,7 @@
       "title": "Senior Software Engineer – Java & API Security",
       "company": "Charles Schwab",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5991300544?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=01EA821FD4F5CDBABC425E8D96E3AE8419576541",
+      "url": "https://www.adzuna.com/land/ad/5991300544?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=01EA821FD4F5CDBABC425E8D96E3AE8419576541",
       "source": "adzuna",
       "posted": "2026-12-05T11:12:35Z",
       "annual_pay": null
@@ -723,7 +656,7 @@
       "title": "Senior Application Software Engineer, NetSuite SuiteBilling",
       "company": "Oracle Corporation",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5990067081?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=7018C095B956293E2317F2609264D3D4F4850588",
+      "url": "https://www.adzuna.com/land/ad/5990067081?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=7018C095B956293E2317F2609264D3D4F4850588",
       "source": "adzuna",
       "posted": "2026-12-04T19:13:37Z",
       "annual_pay": null
@@ -733,7 +666,7 @@
       "title": "Senior Software Engineer - Query Engine, Database Internals",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502454?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=99D2D7FFF21737EECED8FF5FFB35EEFB606A74C4",
+      "url": "https://www.adzuna.com/land/ad/5993502454?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=99D2D7FFF21737EECED8FF5FFB35EEFB606A74C4",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:24Z",
       "annual_pay": null
@@ -743,7 +676,7 @@
       "title": "Senior Software Engineer - IAM - Control Plane - Platform",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502328?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=4AC12E959452FCBA8D6283890BF36877E89153B7",
+      "url": "https://www.adzuna.com/land/ad/5993502328?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=4AC12E959452FCBA8D6283890BF36877E89153B7",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:03Z",
       "annual_pay": null
@@ -753,7 +686,7 @@
       "title": "Senior Software Engineer - Serverless - Platform Control Plane",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502250?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=B075FECBF172DF683EFE8580E2ABE7C930079B34",
+      "url": "https://www.adzuna.com/land/ad/5993502250?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=B075FECBF172DF683EFE8580E2ABE7C930079B34",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:01Z",
       "annual_pay": null
@@ -763,7 +696,7 @@
       "title": "Principal Software Engineer I - Platform Billing Core",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502921?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=9A7F32B82F8081DB3C7555071562106C78A3BD3D",
+      "url": "https://www.adzuna.com/land/ad/5993502921?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=9A7F32B82F8081DB3C7555071562106C78A3BD3D",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:40Z",
       "annual_pay": null
@@ -773,7 +706,7 @@
       "title": "Senior Software Engineer - Storage Engine, Database Internals",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502915?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=1965E74F243C9E5847C4F31B1397E8E4A77B62BD",
+      "url": "https://www.adzuna.com/land/ad/5993502915?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=1965E74F243C9E5847C4F31B1397E8E4A77B62BD",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:40Z",
       "annual_pay": null
@@ -793,7 +726,7 @@
       "title": "Full Stack Software Engineer - AI @ Austin, TX",
       "company": "VBEST Software Inc",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5989972318?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=0EE534083602471584BA0E3749A6D2D221F8DBAE",
+      "url": "https://www.adzuna.com/land/ad/5989972318?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=0EE534083602471584BA0E3749A6D2D221F8DBAE",
       "source": "adzuna",
       "posted": "2026-12-04T15:15:45Z",
       "annual_pay": null
@@ -803,7 +736,7 @@
       "title": "Senior Software Engineer - Java, Google Cloud Platform",
       "company": "Apex Systems",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5998545109?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=9F93169D2C364D520E2ED1E51BEB7B9E462D46C0",
+      "url": "https://www.adzuna.com/land/ad/5998545109?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=9F93169D2C364D520E2ED1E51BEB7B9E462D46C0",
       "source": "adzuna",
       "posted": "2026-12-10T17:39:01Z",
       "annual_pay": null
@@ -813,7 +746,7 @@
       "title": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
       "company": "Elastic",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5993502319?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=DD2824A78F59623A601DCBBF4C72ECB26CFEB662",
+      "url": "https://www.adzuna.com/land/ad/5993502319?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=DD2824A78F59623A601DCBBF4C72ECB26CFEB662",
       "source": "adzuna",
       "posted": "2026-12-07T11:09:02Z",
       "annual_pay": null
@@ -823,7 +756,7 @@
       "title": "Software Engineer",
       "company": "webAI",
       "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5980531765?se=bNmg78v28RGKs5293zvzEg&utm_medium=api&utm_source=17909487&v=41BE5AE8429D2FADFF5FFF3B0A20B4A2B2F328F9",
+      "url": "https://www.adzuna.com/land/ad/5980531765?se=XspdQsr28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=41BE5AE8429D2FADFF5FFF3B0A20B4A2B2F328F9",
       "source": "adzuna",
       "posted": "2026-11-27T04:02:14Z",
       "annual_pay": null
@@ -923,7 +856,7 @@
       "title": "Software Developer 3",
       "company": "Oracle Corporation",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/6000390895?se=Fsi18cv28RGj6o5JssM-ew&utm_medium=api&utm_source=17909487&v=E69EB4DE40DF8ABD1C7D8586F97FF66826FB2321",
+      "url": "https://www.adzuna.com/land/ad/6000390895?se=ZCR6Q8r28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=E69EB4DE40DF8ABD1C7D8586F97FF66826FB2321",
       "source": "adzuna",
       "posted": "2026-12-11T19:42:17Z",
       "annual_pay": null
@@ -933,7 +866,7 @@
       "title": "Software Developer 2",
       "company": "Oracle Corporation",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/6000390937?se=Fsi18cv28RGj6o5JssM-ew&utm_medium=api&utm_source=17909487&v=256CD8673E4C166673B01BEF272151FEAB50131A",
+      "url": "https://www.adzuna.com/land/ad/6000390937?se=ZCR6Q8r28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=256CD8673E4C166673B01BEF272151FEAB50131A",
       "source": "adzuna",
       "posted": "2026-12-11T19:42:19Z",
       "annual_pay": null
@@ -943,7 +876,7 @@
       "title": "Senior Software Developer",
       "company": "Oracle Corporation",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5998727977?se=Fsi18cv28RGj6o5JssM-ew&utm_medium=api&utm_source=17909487&v=D67CC8ED93A8DCA9F58AC234A2D9646715F638A7",
+      "url": "https://www.adzuna.com/land/ad/5998727977?se=ZCR6Q8r28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=D67CC8ED93A8DCA9F58AC234A2D9646715F638A7",
       "source": "adzuna",
       "posted": "2026-12-10T19:39:59Z",
       "annual_pay": null
@@ -953,7 +886,7 @@
       "title": "Wireless Software Developer",
       "company": "Cinntra Inc",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5970617214?se=Fsi18cv28RGj6o5JssM-ew&utm_medium=api&utm_source=17909487&v=83D42A3AD8D2E51A35A14F478FB4EE23DFF084A0",
+      "url": "https://www.adzuna.com/land/ad/5970617214?se=ZCR6Q8r28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=83D42A3AD8D2E51A35A14F478FB4EE23DFF084A0",
       "source": "adzuna",
       "posted": "2026-11-18T12:24:45Z",
       "annual_pay": null
@@ -963,7 +896,7 @@
       "title": "SDET- Software Developer Engineer Test - Mid-Level",
       "company": "Judge Group, Inc.",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5978996928?se=Fsi18cv28RGj6o5JssM-ew&utm_medium=api&utm_source=17909487&v=0CACCF685E3C3DAEDCA8AC0F1ED1638FC249CB21",
+      "url": "https://www.adzuna.com/land/ad/5978996928?se=ZCR6Q8r28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=0CACCF685E3C3DAEDCA8AC0F1ED1638FC249CB21",
       "source": "adzuna",
       "posted": "2026-11-25T22:25:02Z",
       "annual_pay": null
@@ -1003,7 +936,7 @@
       "title": "Senior VoIP Software Developer / Real-Time Communications Engineer",
       "company": "Systems Integration Solutions, Inc.",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5998729150?se=Fsi18cv28RGj6o5JssM-ew&utm_medium=api&utm_source=17909487&v=EF1D208AB129F7FBEB8E7687B10BE8231D8E660B",
+      "url": "https://www.adzuna.com/land/ad/5998729150?se=ZCR6Q8r28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=EF1D208AB129F7FBEB8E7687B10BE8231D8E660B",
       "source": "adzuna",
       "posted": "2026-12-10T19:42:27Z",
       "annual_pay": null
@@ -1023,7 +956,7 @@
       "title": "Jr Software Developer",
       "company": "webAI",
       "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5981891270?se=Fsi18cv28RGj6o5JssM-ew&utm_medium=api&utm_source=17909487&v=546043B4E2B6F553EA451A0F80A17B222A65AA9A",
+      "url": "https://www.adzuna.com/land/ad/5981891270?se=ZCR6Q8r28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=546043B4E2B6F553EA451A0F80A17B222A65AA9A",
       "source": "adzuna",
       "posted": "2026-11-28T10:39:39Z",
       "annual_pay": null
@@ -1093,7 +1026,7 @@
       "title": "AI Coding Tools Expert Contributor - Software Developers & Engineers (Remote, Freelance)",
       "company": "NewtonX",
       "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5999230667?se=Fsi18cv28RGj6o5JssM-ew&utm_medium=api&utm_source=17909487&v=6D1B4EB0911DDA4E3C48E921FDB764CB136E9F76",
+      "url": "https://www.adzuna.com/land/ad/5999230667?se=ZCR6Q8r28RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=6D1B4EB0911DDA4E3C48E921FDB764CB136E9F76",
       "source": "adzuna",
       "posted": "2026-12-11T03:07:14Z",
       "annual_pay": null
@@ -1109,51 +1042,11 @@
       "annual_pay": null
     },
     {
-      "id": "adzuna:5990582725",
-      "title": "Strategic Software Development Engineer",
-      "company": "York Spaces Systems",
-      "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/details/5990582725?utm_medium=api&utm_source=17909487",
-      "source": "adzuna",
-      "posted": "2026-12-05T00:28:30Z",
-      "annual_pay": null
-    },
-    {
-      "id": "adzuna:5975255766",
-      "title": "Principal Software Development Engineer",
-      "company": "Lumen",
-      "location": "Tarrytown, Travis County",
-      "url": "https://www.adzuna.com/details/5975255766?utm_medium=api&utm_source=17909487",
-      "source": "adzuna",
-      "posted": "2026-11-22T11:57:05Z",
-      "annual_pay": null
-    },
-    {
-      "id": "adzuna:5988282721",
-      "title": "Principal Software Development Engineer",
-      "company": "Oracle",
-      "location": "Tarrytown, Travis County",
-      "url": "https://www.adzuna.com/details/5988282721?utm_medium=api&utm_source=17909487",
-      "source": "adzuna",
-      "posted": "2026-12-03T11:48:52Z",
-      "annual_pay": null
-    },
-    {
-      "id": "adzuna:5971350147",
-      "title": "Senior .Net Software Developer",
-      "company": "Raag Solutions",
-      "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/details/5971350147?utm_medium=api&utm_source=17909487",
-      "source": "adzuna",
-      "posted": "2026-11-19T03:15:22Z",
-      "annual_pay": null
-    },
-    {
       "id": "adzuna:5996671461",
       "title": "Healthcare Application Engineer",
       "company": "IDR, Inc.",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5996671461?se=JLDPOwP38RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=405189FC53549318519345E58D6B37A59CD5457E",
+      "url": "https://www.adzuna.com/land/ad/5996671461?se=JC7Mfgn38RGVrqeGqX4wZg&utm_medium=api&utm_source=17909487&v=405189FC53549318519345E58D6B37A59CD5457E",
       "source": "adzuna",
       "posted": "2026-12-09T19:39:02Z",
       "annual_pay": null
@@ -1167,16 +1060,6 @@
       "source": "adzuna",
       "posted": "2026-12-11T00:41:27Z",
       "annual_pay": 115000.0
-    },
-    {
-      "id": "adzuna:5998542992",
-      "title": "Senior Field Application Engineer - MPU & Embedded AI",
-      "company": "Apex Systems",
-      "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5998542992?se=JLDPOwP38RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=39358DF9DDBFA89837135E078AF040DEBDCDF396",
-      "source": "adzuna",
-      "posted": "2026-12-10T17:37:19Z",
-      "annual_pay": null
     },
     {
       "id": "adzuna:5990163997",
@@ -1197,6 +1080,16 @@
       "source": "adzuna",
       "posted": "2026-12-04T13:44:03Z",
       "annual_pay": 100000.0
+    },
+    {
+      "id": "adzuna:5998542992",
+      "title": "Senior Field Application Engineer - MPU & Embedded AI",
+      "company": "Apex Systems",
+      "location": "Bee Cave, Travis County",
+      "url": "https://www.adzuna.com/land/ad/5998542992?se=JC7Mfgn38RGVrqeGqX4wZg&utm_medium=api&utm_source=17909487&v=39358DF9DDBFA89837135E078AF040DEBDCDF396",
+      "source": "adzuna",
+      "posted": "2026-12-10T17:37:19Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5964754706",
@@ -1293,7 +1186,7 @@
       "title": "Application Security Engineer, X Money",
       "company": "SpaceX",
       "location": "Bee Cave, Travis County",
-      "url": "https://www.adzuna.com/land/ad/5989978617?se=JLDPOwP38RGSCe0hnxOY1A&utm_medium=api&utm_source=17909487&v=B7A3CF518FCE9ADAC4DF92DF74F21534478C6A72",
+      "url": "https://www.adzuna.com/land/ad/5989978617?se=JC7Mfgn38RGVrqeGqX4wZg&utm_medium=api&utm_source=17909487&v=B7A3CF518FCE9ADAC4DF92DF74F21534478C6A72",
       "source": "adzuna",
       "posted": "2026-12-04T15:18:19Z",
       "annual_pay": null
@@ -1339,52 +1232,32 @@
       "annual_pay": null
     },
     {
-      "id": "adzuna:5999903864",
-      "title": "Application Engineer - Semiconductor process and equipment",
-      "company": "Canon USA & Affiliates",
-      "location": "Tarrytown, Travis County",
-      "url": "https://www.adzuna.com/details/5999903864?utm_medium=api&utm_source=17909487",
-      "source": "adzuna",
-      "posted": "2026-12-11T11:44:28Z",
-      "annual_pay": null
-    },
-    {
-      "id": "adzuna:5997439446",
-      "title": "Senior OPC Field Applications Engineer",
-      "company": "ASML",
+      "id": "adzuna:5974777505",
+      "title": "Software Engineer 3",
+      "company": "Truecar",
       "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/details/5997439446?utm_medium=api&utm_source=17909487",
+      "url": "https://www.adzuna.com/details/5974777505?utm_medium=api&utm_source=17909487",
       "source": "adzuna",
-      "posted": "2026-12-10T05:53:51Z",
-      "annual_pay": 160488.0
+      "posted": "2026-11-22T01:51:25Z",
+      "annual_pay": 123500.0
     },
     {
-      "id": "adzuna:5966423817",
-      "title": "Field Application Engineer (SEG, Austin)",
-      "company": "Universal Robots",
+      "id": "adzuna:5999404495",
+      "title": "Senior Software Engineer, Documents",
+      "company": "GoodLeap",
       "location": "Austin, Travis County",
-      "url": "https://www.adzuna.com/details/5966423817?utm_medium=api&utm_source=17909487",
+      "url": "https://www.adzuna.com/details/5999404495?utm_medium=api&utm_source=17909487",
       "source": "adzuna",
-      "posted": "2026-11-14T22:10:42Z",
-      "annual_pay": null
-    },
-    {
-      "id": "adzuna:5986470371",
-      "title": "Principal Applications Engineer (Thermal & Multiphysics)",
-      "company": "Insight Global",
-      "location": "Tarrytown, Travis County",
-      "url": "https://www.adzuna.com/details/5986470371?utm_medium=api&utm_source=17909487",
-      "source": "adzuna",
-      "posted": "2026-12-02T11:44:18Z",
-      "annual_pay": null
+      "posted": "2026-12-11T05:48:26Z",
+      "annual_pay": 151700.0
     }
   ],
   "evidence_table": [
     {
       "key": "demand.relevant_postings",
       "dimension": "demand",
-      "value": "90 relevant postings analysed",
-      "supporting_postings": 90,
+      "value": "84 relevant postings analysed",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1449,15 +1322,11 @@
         "adzuna:5998116810",
         "adzuna:5999230667",
         "adzuna:5977328600",
-        "adzuna:5990582725",
-        "adzuna:5975255766",
-        "adzuna:5988282721",
-        "adzuna:5971350147",
         "adzuna:5996671461",
         "adzuna:5999028692",
-        "adzuna:5998542992",
         "adzuna:5990163997",
         "adzuna:5989903391",
+        "adzuna:5998542992",
         "adzuna:5964754706",
         "adzuna:5970540052",
         "adzuna:5981042717",
@@ -1472,17 +1341,15 @@
         "adzuna:5980240392",
         "adzuna:5964398128",
         "adzuna:6001418680",
-        "adzuna:5999903864",
-        "adzuna:5997439446",
-        "adzuna:5966423817",
-        "adzuna:5986470371"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "demand.market_size",
       "dimension": "demand",
-      "value": "1,031 matching postings reported by the job board",
-      "supporting_postings": 90,
+      "value": "1,030 matching postings reported by the job board",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1547,15 +1414,11 @@
         "adzuna:5998116810",
         "adzuna:5999230667",
         "adzuna:5977328600",
-        "adzuna:5990582725",
-        "adzuna:5975255766",
-        "adzuna:5988282721",
-        "adzuna:5971350147",
         "adzuna:5996671461",
         "adzuna:5999028692",
-        "adzuna:5998542992",
         "adzuna:5990163997",
         "adzuna:5989903391",
+        "adzuna:5998542992",
         "adzuna:5964754706",
         "adzuna:5970540052",
         "adzuna:5981042717",
@@ -1570,17 +1433,15 @@
         "adzuna:5980240392",
         "adzuna:5964398128",
         "adzuna:6001418680",
-        "adzuna:5999903864",
-        "adzuna:5997439446",
-        "adzuna:5966423817",
-        "adzuna:5986470371"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "demand.posted_last_7_days",
       "dimension": "demand",
-      "value": "47 of 90 dated postings (52%) were posted in the last 7 days",
-      "supporting_postings": 90,
+      "value": "46 of 84 dated postings (55%) were posted in the last 7 days",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1627,15 +1488,14 @@
         "adzuna:6002418464",
         "adzuna:5996995761",
         "adzuna:6001418680",
-        "adzuna:5999903864",
-        "adzuna:5997439446"
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "demand.posted_last_30_days",
       "dimension": "demand",
-      "value": "90 of 90 dated postings (100%) were posted in the last 30 days",
-      "supporting_postings": 90,
+      "value": "84 of 84 dated postings (100%) were posted in the last 30 days",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1700,15 +1560,11 @@
         "adzuna:5998116810",
         "adzuna:5999230667",
         "adzuna:5977328600",
-        "adzuna:5990582725",
-        "adzuna:5975255766",
-        "adzuna:5988282721",
-        "adzuna:5971350147",
         "adzuna:5996671461",
         "adzuna:5999028692",
-        "adzuna:5998542992",
         "adzuna:5990163997",
         "adzuna:5989903391",
+        "adzuna:5998542992",
         "adzuna:5964754706",
         "adzuna:5970540052",
         "adzuna:5981042717",
@@ -1723,17 +1579,15 @@
         "adzuna:5980240392",
         "adzuna:5964398128",
         "adzuna:6001418680",
-        "adzuna:5999903864",
-        "adzuna:5997439446",
-        "adzuna:5966423817",
-        "adzuna:5986470371"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "competition.top_employers",
       "dimension": "competition",
-      "value": "top hiring employers by postings: Oracle (13), Elastic (10), Procore (3), Apex Systems (3), IBM (2)",
-      "supporting_postings": 90,
+      "value": "top hiring employers by postings: Oracle Corporation (12), Elastic (10), Procore (3), Apex Systems (3), IBM (2)",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1764,15 +1618,14 @@
         "adzuna:5999928581",
         "adzuna:5997432173",
         "adzuna:5998116810",
-        "adzuna:5988282721",
         "adzuna:5998542992"
       ]
     },
     {
       "key": "competition.distinct_employers",
       "dimension": "competition",
-      "value": "55 distinct employers across 90 postings that name an employer",
-      "supporting_postings": 90,
+      "value": "51 distinct employers across 84 postings that name an employer",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1837,15 +1690,11 @@
         "adzuna:5998116810",
         "adzuna:5999230667",
         "adzuna:5977328600",
-        "adzuna:5990582725",
-        "adzuna:5975255766",
-        "adzuna:5988282721",
-        "adzuna:5971350147",
         "adzuna:5996671461",
         "adzuna:5999028692",
-        "adzuna:5998542992",
         "adzuna:5990163997",
         "adzuna:5989903391",
+        "adzuna:5998542992",
         "adzuna:5964754706",
         "adzuna:5970540052",
         "adzuna:5981042717",
@@ -1860,17 +1709,15 @@
         "adzuna:5980240392",
         "adzuna:5964398128",
         "adzuna:6001418680",
-        "adzuna:5999903864",
-        "adzuna:5997439446",
-        "adzuna:5966423817",
-        "adzuna:5986470371"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "competition.top5_share",
       "dimension": "competition",
-      "value": "the top 5 employers account for 31 of 90 postings (34%)",
-      "supporting_postings": 90,
+      "value": "the top 5 employers account for 30 of 84 postings (36%)",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1901,15 +1748,14 @@
         "adzuna:5999928581",
         "adzuna:5997432173",
         "adzuna:5998116810",
-        "adzuna:5988282721",
         "adzuna:5998542992"
       ]
     },
     {
       "key": "pay.disclosure",
       "dimension": "compensation",
-      "value": "14 of 90 postings (16%) disclose pay",
-      "supporting_postings": 90,
+      "value": "15 of 84 postings (18%) disclose pay",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1924,14 +1770,15 @@
         "adzuna:5996995761",
         "adzuna:5979235797",
         "adzuna:5978277116",
-        "adzuna:5997439446"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "pay.median",
       "dimension": "compensation",
-      "value": "median disclosed pay is USD 142,500 per year",
-      "supporting_postings": 14,
+      "value": "median disclosed pay is USD 135,000 per year",
+      "supporting_postings": 15,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1946,14 +1793,15 @@
         "adzuna:5996995761",
         "adzuna:5979235797",
         "adzuna:5978277116",
-        "adzuna:5997439446"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "pay.middle_50",
       "dimension": "compensation",
-      "value": "the middle 50% of disclosed pay is USD 117,388 to USD 160,366 per year",
-      "supporting_postings": 14,
+      "value": "the middle 50% of disclosed pay is USD 119,250 to USD 156,500 per year",
+      "supporting_postings": 15,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1968,14 +1816,15 @@
         "adzuna:5996995761",
         "adzuna:5979235797",
         "adzuna:5978277116",
-        "adzuna:5997439446"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "pay.range",
       "dimension": "compensation",
       "value": "disclosed pay ranges from USD 100,000 to USD 230,000 per year",
-      "supporting_postings": 14,
+      "supporting_postings": 15,
       "posting_ids": [
         "adzuna:5996272974",
         "adzuna:5996272946",
@@ -1990,14 +1839,15 @@
         "adzuna:5996995761",
         "adzuna:5979235797",
         "adzuna:5978277116",
-        "adzuna:5997439446"
+        "adzuna:5974777505",
+        "adzuna:5999404495"
       ]
     },
     {
       "key": "skills.coverage",
       "dimension": "skills",
-      "value": "24 of 90 postings (27%) name at least one specific skill in the text the job board returns",
-      "supporting_postings": 90,
+      "value": "31 of 84 postings (37%) name at least one specific skill in the text the job board returns",
+      "supporting_postings": 84,
       "posting_ids": [
         "adzuna:5994422570",
         "adzuna:5996233668",
@@ -2009,6 +1859,7 @@
         "adzuna:5993502432",
         "adzuna:5983861164",
         "adzuna:5993502929",
+        "adzuna:5983861431",
         "adzuna:5988076392",
         "adzuna:5998555187",
         "adzuna:5991300544",
@@ -2018,18 +1869,24 @@
         "adzuna:5992379691",
         "adzuna:5970617214",
         "adzuna:5981041986",
+        "adzuna:5974703648",
+        "adzuna:5989598975",
         "adzuna:5998729150",
+        "adzuna:5996877486",
         "adzuna:5977328600",
-        "adzuna:5971350147",
         "adzuna:5998542992",
-        "adzuna:5994794360"
+        "adzuna:5994794360",
+        "adzuna:5980240392",
+        "adzuna:5964398128",
+        "adzuna:6001418680",
+        "adzuna:5974777505"
       ]
     },
     {
       "key": "skill.cpp",
       "dimension": "skills",
-      "value": "C++ is requested in 7 of 24 postings that name skills (29%)",
-      "supporting_postings": 24,
+      "value": "C++ is requested in 7 of 31 postings that name skills (23%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5994422570",
         "adzuna:5989975507",
@@ -2043,8 +1900,8 @@
     {
       "key": "skill.communication",
       "dimension": "skills",
-      "value": "Communication is requested in 5 of 24 postings that name skills (21%)",
-      "supporting_postings": 24,
+      "value": "Communication is requested in 5 of 31 postings that name skills (16%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5989975507",
         "adzuna:5993735106",
@@ -2056,8 +1913,8 @@
     {
       "key": "skill.linux",
       "dimension": "skills",
-      "value": "Linux is requested in 5 of 24 postings that name skills (21%)",
-      "supporting_postings": 24,
+      "value": "Linux is requested in 5 of 31 postings that name skills (16%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5994422570",
         "adzuna:5993735106",
@@ -2069,8 +1926,8 @@
     {
       "key": "skill.python",
       "dimension": "skills",
-      "value": "Python is requested in 5 of 24 postings that name skills (21%)",
-      "supporting_postings": 24,
+      "value": "Python is requested in 5 of 31 postings that name skills (16%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5989975507",
         "adzuna:5993735106",
@@ -2082,8 +1939,8 @@
     {
       "key": "skill.java",
       "dimension": "skills",
-      "value": "Java is requested in 4 of 24 postings that name skills (17%)",
-      "supporting_postings": 24,
+      "value": "Java is requested in 4 of 31 postings that name skills (13%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5996234281",
         "adzuna:5991300544",
@@ -2094,8 +1951,8 @@
     {
       "key": "skill.problem_solving",
       "dimension": "skills",
-      "value": "Problem Solving is requested in 4 of 24 postings that name skills (17%)",
-      "supporting_postings": 24,
+      "value": "Problem Solving is requested in 4 of 31 postings that name skills (13%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5996234281",
         "adzuna:5991300544",
@@ -2104,20 +1961,10 @@
       ]
     },
     {
-      "key": "skill.csharp",
-      "dimension": "skills",
-      "value": "C# is requested in 2 of 24 postings that name skills (8%)",
-      "supporting_postings": 24,
-      "posting_ids": [
-        "adzuna:5971350147",
-        "adzuna:5994794360"
-      ]
-    },
-    {
       "key": "skill.dbt",
       "dimension": "skills",
-      "value": "dbt is requested in 2 of 24 postings that name skills (8%)",
-      "supporting_postings": 24,
+      "value": "dbt is requested in 2 of 31 postings that name skills (6%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5996233668",
         "adzuna:5988225894"
@@ -2126,8 +1973,8 @@
     {
       "key": "skill.elasticsearch",
       "dimension": "skills",
-      "value": "Elasticsearch is requested in 2 of 24 postings that name skills (8%)",
-      "supporting_postings": 24,
+      "value": "Elasticsearch is requested in 2 of 31 postings that name skills (6%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5993502432",
         "adzuna:5993502929"
@@ -2136,8 +1983,8 @@
     {
       "key": "skill.google_cloud",
       "dimension": "skills",
-      "value": "Google Cloud is requested in 2 of 24 postings that name skills (8%)",
-      "supporting_postings": 24,
+      "value": "Google Cloud is requested in 2 of 31 postings that name skills (6%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5998555187",
         "adzuna:5998545109"
@@ -2146,47 +1993,59 @@
     {
       "key": "skill.lucene",
       "dimension": "skills",
-      "value": "Lucene is requested in 2 of 24 postings that name skills (8%)",
-      "supporting_postings": 24,
+      "value": "Lucene is requested in 2 of 31 postings that name skills (6%)",
+      "supporting_postings": 31,
       "posting_ids": [
         "adzuna:5993502432",
         "adzuna:5993502929"
       ]
     },
     {
-      "key": "skill.net",
+      "key": "skill.react",
       "dimension": "skills",
-      "value": ".NET is requested in 1 of 24 postings that name skills (4%)",
-      "supporting_postings": 24,
+      "value": "React is requested in 2 of 31 postings that name skills (6%)",
+      "supporting_postings": 31,
       "posting_ids": [
-        "adzuna:5971350147"
+        "adzuna:5989972318",
+        "adzuna:5974777505"
       ]
     },
     {
-      "key": "skill.ci_cd",
+      "key": "skill.ruby",
       "dimension": "skills",
-      "value": "CI/CD is requested in 1 of 24 postings that name skills (4%)",
-      "supporting_postings": 24,
+      "value": "Ruby is requested in 2 of 31 postings that name skills (6%)",
+      "supporting_postings": 31,
       "posting_ids": [
-        "adzuna:5993502319"
+        "adzuna:5983861164",
+        "adzuna:5974777505"
       ]
     },
     {
-      "key": "skill.dtls_srtp",
+      "key": "skill.static_timing_analysis",
       "dimension": "skills",
-      "value": "DTLS-SRTP is requested in 1 of 24 postings that name skills (4%)",
-      "supporting_postings": 24,
+      "value": "Static Timing Analysis is requested in 2 of 31 postings that name skills (6%)",
+      "supporting_postings": 31,
       "posting_ids": [
-        "adzuna:5998729150"
+        "adzuna:5980240392",
+        "adzuna:5964398128"
       ]
     },
     {
-      "key": "skill.generative_ai",
+      "key": "skill.api_development",
       "dimension": "skills",
-      "value": "Generative AI is requested in 1 of 24 postings that name skills (4%)",
-      "supporting_postings": 24,
+      "value": "API development is requested in 1 of 31 postings that name skills (3%)",
+      "supporting_postings": 31,
       "posting_ids": [
-        "adzuna:5989972318"
+        "adzuna:5974703648"
+      ]
+    },
+    {
+      "key": "skill.api_integration",
+      "dimension": "skills",
+      "value": "API integration is requested in 1 of 31 postings that name skills (3%)",
+      "supporting_postings": 31,
+      "posting_ids": [
+        "adzuna:5989598975"
       ]
     }
   ]

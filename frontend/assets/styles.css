@@ -114,6 +114,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--panel); pa
 
 .badge { font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; }
 .badge--bad { background: var(--bad-bg); color: var(--bad-fg); }
+.badge--warn { background: var(--warn-bg); color: var(--warn-fg); }
 
 /* ---------- nav ---------- */
 

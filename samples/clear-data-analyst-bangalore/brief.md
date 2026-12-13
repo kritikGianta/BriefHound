@@ -1,76 +1,77 @@
 # Talent Market Brief: Data Analyst · Bangalore
 
-_Generated 13 Dec 2026 14:40 UTC from 78 relevant job postings._
+_Generated 13 Dec 2026 15:25 UTC from 76 relevant job postings._
 
-**Hiring outlook: Competitive** — High distinct employer count and steady posting volume across many companies drive a competitive market for talent.
+**Hiring outlook: Competitive** — High distinct employer count and steady posting volume indicate many employers chasing the same profile.
 
 ## Summary
 
-The market for Data Analyst roles in Bangalore shows active demand with 78 relevant postings analyzed out of 201 matching postings reported by the job board. Hiring activity is distributed across 68 distinct employers, indicating broad market participation without single-employer dominance.
+The market for Data Analyst roles in Bangalore shows active hiring demand with 76 relevant postings analysed out of 201 matching postings reported by the job board. With 67 distinct employers and steady recent posting activity, hiring for this role is widely distributed across companies.
 
 ## Key insights
 
 | Confidence | Finding | Postings |
 |---|---|---|
-| **High** | Out of 78 relevant postings analyzed, 25 postings (32%) were posted in the last 7 days. | 78 |
-| **High** | There are 68 distinct employers across 78 postings that name an employer, with the top 5 employers accounting for 11 of 78 postings (14%). | 78 |
-| _Low_ | Only 6 of 78 postings (8%) disclose pay, showing a median disclosed pay of INR 1,525,000 per year. | 6 |
-| Medium | SQL is requested in 5 of 21 postings that name skills (24%), making it the most frequently requested skill. | 21 |
+| **High** | Out of 76 dated postings, 22 postings representing 29% were posted in the last 7 days. | 76 |
+| **High** | There are 67 distinct employers across 76 postings that name an employer, with the top 5 employers accounting for 11 of 76 postings or 14%. | 76 |
+| _Low_ | Only 6 of 76 postings corresponding to 8% disclose pay, featuring a median disclosed pay of INR 1,525,000 per year. | 6 |
+| Medium | SQL is requested in 5 of 23 postings that name skills, making up 22% of those postings. | 23 |
 
 ## Recommendations
 
-- **Job title:** Data Analyst — Data Analyst is the most direct and widely recognized title matching the primary function observed in the posting data.
+- **Job title:** Data Analyst — Data Analyst is the most direct and common title matching the request and found within the dataset.
 - **Salary band:** INR 1,187,500 – INR 1,825,000 per year (middle 50% (25th-75th percentile) of 6 disclosed salaries, annualised)
-- **Lead the job description with:** SQL, Data Modeling, Python, ETL, Salesforce, Statistics
+- **Lead the job description with:** SQL, Data Modeling, Python, Statistics, ERP, ETL
 
 ## Market data
 
 ### Demand
 
-- Relevant postings analysed: **78** (job board reports ~201 matches)
-- Posted in the last 7 days: 25 (32%); last 30 days: 78 (100%) of 78 dated postings
-- Top employers: Eurofins GSC IT DC (3), Cisco (2), Euromonitor (2), Labcorp (2), eBay (2), ThermoFisher Scientific (2), Amazon (2), Deutsche Bank (2)
-- 68 distinct employers; top 5 hold 14% of postings that name an employer
+- Relevant postings analysed: **76** (job board reports ~201 matches)
+- Posted in the last 7 days: 22 (29%); last 30 days: 76 (100%) of 76 dated postings
+- Top employers: Eurofins GSC IT DC (3), Cisco (2), Euromonitor (2), Labcorp (2), eBay (2), Amazon (2), Apna (2), Deutsche Bank (2)
+- 67 distinct employers; top 5 hold 14% of postings that name an employer
 
 ### Compensation
 
-- Postings disclosing pay: 6 of 78 (8%)
+- Postings disclosing pay: 6 of 76 (8%)
 - Median: **INR 1,525,000** per year
 - Middle 50%: INR 1,187,500 – INR 1,825,000 per year
 - Range: INR 600,000 – INR 1,950,000 per year
 
 ### Skills (counted once per posting)
 
-Shares are out of the 21 of 78 postings whose text names at least one specific skill.
+Shares are out of the 23 of 76 postings whose text names at least one specific skill.
 
 | Skill | Postings | Share |
 |---|---|---|
-| SQL | 5 | 24% |
-| Data Modeling | 4 | 19% |
-| Python | 4 | 19% |
-| ETL | 2 | 10% |
-| Salesforce | 2 | 10% |
-| Statistics | 2 | 10% |
-| Adobe Customer Journey Analytics | 1 | 5% |
-| Agile | 1 | 5% |
-| Apache Spark | 1 | 5% |
-| Azure | 1 | 5% |
-| Data Visualization | 1 | 5% |
-| Data Warehousing | 1 | 5% |
-| Databricks | 1 | 5% |
-| ERP | 1 | 5% |
-| ERP Cloud | 1 | 5% |
+| SQL | 5 | 22% |
+| Data Modeling | 4 | 17% |
+| Python | 4 | 17% |
+| Statistics | 3 | 13% |
+| ERP | 2 | 9% |
+| ETL | 2 | 9% |
+| Salesforce | 2 | 9% |
+| Adobe Customer Journey Analytics | 1 | 4% |
+| Agile | 1 | 4% |
+| Apache Spark | 1 | 4% |
+| Artificial Intelligence | 1 | 4% |
+| Azure | 1 | 4% |
+| Business Intelligence | 1 | 4% |
+| Data Reconciliation | 1 | 4% |
+| Data Visualization | 1 | 4% |
 
 ## Run notes
 
 - No clarifying questions were needed.
 - Searches run: 1
-- Postings fetched: 147; analysed: 78
+- Postings fetched: 145; analysed: 76
 - Data providers: Adzuna
-- Models: google:gemini-3.5-flash-lite
-- Assumption: Assumed standard full-time employment with no specific work mode constraint.
+- Models: google:gemini-3.5-flash-lite, groq:openai/gpt-oss-120b
+- Assumption: Assuming any seniority level
+- Assumption: Assuming any work mode
 - Caveat: Pay figures rest on only 6 disclosed salaries.
-- Caveat: Job APIs return only short description snippets: 21 of 78 postings name any specific skill, so skill shares are measured over those postings and rarer skills are undercounted.
+- Caveat: Job APIs return only short description snippets: 23 of 76 postings name any specific skill, so skill shares are measured over those postings and rarer skills are undercounted.
 
 ## Evidence (postings analysed)
 
@@ -124,4 +125,4 @@ Shares are out of the 21 of 78 postings whose text names at least one specific s
 - [Business Analyst, Global Solutions & Risk Compliance (GSRC)](https://www.adzuna.in/details/5986169743?utm_medium=api&utm_source=17909487) — ADCI - Karnataka, Bangalore, Karnataka (adzuna)
 - [Business Analyst III](https://www.adzuna.in/details/5989225523?utm_medium=api&utm_source=17909487) — ThermoFisher Scientific, Bangalore, Karnataka (adzuna)
 - [Business Analyst, Global Solutions & Risk Compliance (GSRC)](https://www.adzuna.in/details/5990725079?utm_medium=api&utm_source=17909487) — Amazon, Bangalore, Karnataka (adzuna)
-- … and 28 more in the JSON brief
+- … and 26 more in the JSON brief

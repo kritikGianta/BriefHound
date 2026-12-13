@@ -22,8 +22,8 @@ Sample output for the two required requests is in [`samples/`](samples/):
 
 | Sample | What happened | Result |
 |---|---|---|
-| [`clear-data-analyst-bangalore`](samples/clear-data-analyst-bangalore/brief.md) | Clear request, no questions | 78 relevant postings, median INR 15.25 lakh/yr (6 disclosed), *Competitive* |
-| [`ambiguous-engineer-texas`](samples/ambiguous-engineer-texas/brief.md) | Asked 2 questions (which engineer, which city), answered "Software engineer, based in Austin" | 90 relevant postings of ~1,030, median USD 142.5k/yr (14 disclosed), *Hard to fill* |
+| [`clear-data-analyst-bangalore`](samples/clear-data-analyst-bangalore/brief.md) | Clear request, no questions | 76 relevant postings, median INR 15.25 lakh/yr (6 disclosed), *Competitive* |
+| [`ambiguous-engineer-texas`](samples/ambiguous-engineer-texas/brief.md) | Asked 2 questions (which engineer, which city), answered "Software engineer, based in Austin" | 84 relevant postings of ~1,030, median USD 135k/yr (15 disclosed), *Competitive* |
 
 Each sample folder has `brief.json`, `brief.md` and `interaction.json` (the questions, the answer
 and the progress log). `brief.json` includes the evidence table with the posting ids behind every
@@ -85,6 +85,7 @@ flowchart TD
     plan -- review asked, first plan only --> review[review_plan<br/><b>interrupt&#40;&#41;</b> approve or edit]
     review --> fetch
     plan -- otherwise --> fetch[fetch<br/><i>model calls search_jobs tool</i>]
+    plan -- retry would repeat an earlier search --> metrics
     fetch -- "< 10 relevant and retries left" --> plan
     fetch -- enough, or 2 retries used --> metrics[compute_metrics<br/><i>pure Python</i>]
     metrics -- Send per batch of 50 --> batch[analyze_batch ×N<br/><i>skill extraction, in parallel</i>]
@@ -105,7 +106,7 @@ checks that the drawing names exactly the compiled graph's nodes and edges.
 | `interrupt()` + `Command(resume=...)` | `clarify` and `review_plan` nodes in [`nodes.py`](briefhound/nodes.py); resumed by [`runner.py`](briefhound/runner.py) |
 | Checkpointer | `SqliteSaver` on a Docker volume ([`runtime.py`](briefhound/runtime.py)); a paused run survives a restart |
 | Conditional edge: clarify or skip | `route_after_intake` |
-| Conditional edge: plan approval or straight to search | `route_after_plan` (opt-in per run, first plan only) |
+| Conditional edge: plan approval or straight to search | `route_after_plan` (opt-in per run, first plan only); it also skips to `compute_metrics` when a broadened plan would only repeat an earlier search |
 | Conditional edge: enough postings or fetch again | `route_after_fetch`, max 2 retries, each retry broader |
 | Jobs API as a `@tool` bound to the model | `search_jobs` in [`jobs/tools.py`](briefhound/jobs/tools.py), bound with `bind_tools` in the `fetch` node |
 | Pydantic structured output | every model call goes through `with_structured_output` ([`llm.py`](briefhound/llm.py)); final output is `MarketBrief` ([`schemas.py`](briefhound/schemas.py)) |
@@ -129,7 +130,7 @@ checks that the drawing names exactly the compiled graph's nodes and edges.
   first `plan`, with `{"kind": "plan_review", "plan": {...}}`. Nothing has been fetched yet.
   - Resume with `true` or `"approve"` to run the plan as proposed.
   - Or resume with the fields to change, for example
-    `{"title_variants": [...], "location": "", "max_days_old": 14}`. Edits go through the same
+    `{"title_variants": [...], "exclude_terms": ["dental"], "location": "", "max_days_old": 14}`. Edits go through the same
     `SearchPlan` validators as model output (dedupe, clamping). An edit that fails validation is
     ignored, and the run notes say so.
   - Broadened retries do not ask again, so a run pauses for its plan at most once.
@@ -149,7 +150,11 @@ The model writes the words and Python computes the numbers.
    budget.
 2. **Clean:** postings are deduplicated (normalised title, company without suffixes, city; the
    richest copy is kept). A posting counts as relevant if its title contains at least two-thirds of
-   the core words of a planned title.
+   the core words of a planned title and none of the plan's `exclude_terms`.
+   - The planner names words that mark a different job sharing the role's main word ("veterinary"
+     and "dental" for Registered Nurse). The user can edit them at the plan pause.
+   - Exclusions that share a word with the role, or that are only seniority words ("principal"),
+     are ignored. The brief says how many postings were left out and why.
 3. **Metrics:** pure Python.
    - Salaries are annualised from the hour, month or year figure and converted to one currency
      (Frankfurter rates, with a static fallback).
@@ -187,12 +192,21 @@ is limited by the number of postings that disclose pay, not by all postings. Thr
 configurable (`CONFIDENCE_HIGH_MIN`, `CONFIDENCE_MEDIUM_MIN`).
 
 Hiring outlook comes from a transparent heuristic that is given to the model as a signal. The model
-may override it, but only with a reason drawn from the evidence:
+may override it, but only with a reason drawn from the evidence. "Demand" is the job board's total
+scaled by the share of fetched postings that were relevant, so a board total for loosely matching
+jobs does not count as demand for this one.
 
-- **Hard to fill:** at least 1,000 matching postings on the board and at least 40% posted in the
-  last 7 days.
-- **Competitive:** at least 150 matching postings, or at least 25 distinct employers hiring.
+- **Hard to fill:** demand of at least 1,000 and at least 40% posted in the last 7 days.
+- **Competitive:** demand of at least 150, or at least 25 distinct employers hiring.
 - **Favourable:** otherwise.
+- **Thin evidence (fewer than 10 relevant postings after broadening):** the rule sets *Hard to
+  fill* and the model cannot override it. A role this rarely advertised is a specialised profile,
+  and the reason says plainly that the call is low-confidence.
+
+Recommendations follow the same evidence rules. The suggested title must name the requested job; a
+common but different title in the data ("Nurse Case Manager" for "Registered Nurse") is replaced
+with the requested one. Lead skills are only recommended when at least 5 postings name skills;
+otherwise the brief says why not.
 
 ### Failure handling
 
@@ -203,8 +217,11 @@ may override it, but only with a reason drawn from the evidence:
 | Every model down | Rule-based intake, direct search, template brief; the run notes say so |
 | Model never calls the tool | The `fetch` node searches directly with the planned queries |
 | Jobs API error, rate limit or empty result | Retries with backoff, then the next provider; errors never echo keys or URLs |
-| Too few relevant postings | Up to 2 broader retries (wider date range, more titles, then country-wide), then a brief with low-confidence tags and a caveat |
-| Zero postings | An honest "no data" brief instead of a crash |
+| Too few relevant postings | Up to 2 broader retries (wider date range, more titles, then country-wide), then a brief with low-confidence tags, a thin-evidence outlook and a caveat |
+| A retry that would repeat an earlier search | Skipped: `plan` goes straight to `compute_metrics` and the brief says broadening stopped |
+| Zero relevant postings | A no-data brief written without the model: it says what was searched and returned, with no "0 of 0" figures |
+| Other jobs that share a word with the role | Removed by the plan's `exclude_terms`; counted in a caveat |
+| More relevant postings than `MAX_POSTINGS` (400) | The first 400 are analysed and the brief says so |
 | Vague answers to questions | Recorded as assumptions; never loops |
 | Browser disconnects mid-run | The run finishes on the server; the page recovers it from the checkpoint |
 | Concurrent CLI and server | WAL mode SQLite with busy timeouts |
@@ -245,7 +262,8 @@ All settings come from environment variables (`.env`). See [`.env.example`](.env
 | `MAX_API_CALLS_PER_RUN` | 10 | Protects free quotas |
 | `CACHE_TTL_HOURS` | 72 | Response cache lifetime |
 | `MAX_CLARIFY_ROUNDS` / `MAX_SEARCH_RETRIES` | 2 / 2 | Loop caps |
-| `MIN_RELEVANT_POSTINGS` | 10 | Below this, fetch again |
+| `MIN_RELEVANT_POSTINGS` | 10 | Below this, fetch again; still below after retries means thin evidence |
+| `MAX_POSTINGS` | 400 | Most relevant postings analysed in one run |
 | `ANALYSIS_BATCH_SIZE` | 50 | Postings per parallel batch |
 | `RATE_LIMIT_RUNS_PER_MINUTE` | 6 | Per client IP |
 | `PORT` | 8000 | For hosts that set it |
@@ -275,7 +293,7 @@ frontend/         static site, no build step:
                     briefs.html briefs + history    (briefs.js, brief.js)
                   shared core.js / motion.js, CSS, SVGs, photos, vendor/gsap (self-hosted)
 samples/          the two required sample runs
-tests/            134 tests; fake models and providers, no keys or network needed
+tests/            146 tests; fake models and providers, no keys or network needed
 ```
 
 ## Tests
@@ -296,6 +314,9 @@ The suite runs offline with fake models and providers. It covers:
 - hallucinated numbers being dropped;
 - plan approval: pause once, apply edits through the validators, never re-ask on broadened retries;
 - every insight linking to exactly the postings its figures count;
+- output quality found in live runs: exclusions for other jobs, the title and lead-skills rules,
+  the no-data brief, the thin-evidence outlook, stopping a repeated retry and stating the analysis
+  limit;
 - long-term memory;
 - the SSE API, and two processes sharing one SQLite store;
 - the frontend:
@@ -319,6 +340,12 @@ with a health check.
   primary provider.
 - **Free tiers.** Model capacity varies by hour, and Adzuna's free plan has small daily limits. The
   cache, the call budget and the model fallback chain exist for this reason.
+- **Relevance is word-based.** A posting is kept when its title shares the planned titles' core
+  words and has none of the plan's exclusions. The exclusions come from the model, so they can miss
+  a different job or, rarely, drop a valid one. Both are visible: the brief counts what was left
+  out, and the user can edit the list at the plan pause.
+- **The thin-evidence outlook is a judgement.** With fewer than 10 matching postings, "Hard to fill"
+  rests on the idea that rarely advertised roles have small talent pools, not on measured supply.
 
 ## Security
 

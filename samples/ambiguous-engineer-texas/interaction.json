@@ -1,30 +1,30 @@
 {
   "request": "Engineer, Texas",
-  "started_at": "2026-12-13T14:41:02.460506+00:00",
+  "started_at": "2026-12-13T15:25:52.779250+00:00",
   "clarifications": [
     {
       "questions": [
-        "What specific type of engineer are you hiring for? [Software Engineer, Civil Engineer, Mechanical Engineer]",
-        "Which city in Texas is the position located in? [Austin, Dallas, Houston]"
+        "What specific type of engineer are you looking to hire? [Civil Engineer, Software Engineer, Mechanical Engineer]",
+        "Which city in Texas are you hiring in? [Austin, Dallas, Houston]"
       ],
       "answer": "Software engineer, based in Austin"
     }
   ],
   "progress": [
-    "Loaded saved preferences: country_code=us",
+    "No saved preferences for this user yet",
     "Request needs clarification: asking 2 question(s)",
     "User answered: Software engineer, based in Austin",
-    "Request understood: Software Engineer, Austin, TX",
-    "Search plan ready: Software Engineer, Software Developer, SWE, Application Engineer, Software Programmer in Austin, TX, last 30 days",
-    "Search 1: 5 tool call(s) via adzuna; 115 postings fetched (2 API call(s), 3 from cache); 90 relevant unique so far",
-    "Computed metrics for 90 relevant postings: 55 employers, median USD 142,500/yr from 14 disclosed salaries",
+    "Request understood: Software Engineer, Austin",
+    "Search plan ready: Software Engineer, Software Developer, Software Programmer, Application Engineer, Back End Engineer in Austin, last 30 days",
+    "Search 1: 5 tool call(s) via adzuna; 111 postings fetched (2 API call(s), 3 from cache); 84 relevant unique so far",
+    "Computed metrics for 84 relevant postings: 51 employers, median USD 135,000/yr from 15 disclosed salaries",
     "Extracting skills in 2 parallel batch(es) of up to 50",
     "Batch 1: skills extracted for 50 postings",
-    "Batch 2: skills extracted for 40 postings",
-    "Skills mentioned in 24 of 90 postings; top: C++ (7), Communication (5), Linux (5), Python (5), Java (4)",
-    "Brief ready: outlook Hard to fill, 4 insights",
+    "Batch 2: skills extracted for 34 postings",
+    "Skills mentioned in 31 of 84 postings; top: C++ (7), Communication (5), Linux (5), Python (5), Java (4)",
+    "Brief ready: outlook Competitive, 4 insights",
     "Saved preferences for future runs"
   ],
-  "thread_id": "c1a72fad91ae49e6b1e07c6513ef6dc5",
-  "finished_at": "2026-12-13T14:41:15.676052+00:00"
+  "thread_id": "162c10b323484d03a8eb7facc4eb64a0",
+  "finished_at": "2026-12-13T15:26:25.046868+00:00"
 }

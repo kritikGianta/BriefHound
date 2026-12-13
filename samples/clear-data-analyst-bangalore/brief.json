@@ -1,104 +1,47 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-13T14:40:56.108006Z",
-  "summary": "The market for Data Analyst roles in Bangalore shows active demand with 78 relevant postings analyzed out of 201 matching postings reported by the job board. Hiring activity is distributed across 68 distinct employers, indicating broad market participation without single-employer dominance.",
+  "generated_at": "2026-12-13T15:25:47.325153Z",
+  "summary": "The market for Data Analyst roles in Bangalore shows active hiring demand with 76 relevant postings analysed out of 201 matching postings reported by the job board. With 67 distinct employers and steady recent posting activity, hiring for this role is widely distributed across companies.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "Out of 78 relevant postings analyzed, 25 postings (32%) were posted in the last 7 days.",
+      "finding": "Out of 76 dated postings, 22 postings representing 29% were posted in the last 7 days.",
       "confidence": "High",
-      "supporting_postings": 78,
+      "supporting_postings": 76,
       "evidence_keys": [
-        "demand.relevant_postings",
         "demand.posted_last_7_days"
       ],
       "posting_ids": [
-        "adzuna:5988869393",
         "adzuna:5996767200",
-        "adzuna:5989783492",
-        "adzuna:5987239980",
-        "adzuna:5972370915",
-        "adzuna:5982300432",
-        "adzuna:5964774530",
         "adzuna:6000805227",
         "adzuna:6002220974",
         "adzuna:6002218969",
-        "adzuna:5972408749",
-        "adzuna:5979238099",
         "adzuna:5995666089",
         "adzuna:6000804540",
-        "adzuna:5987233012",
         "adzuna:5996252513",
         "adzuna:5997996462",
         "adzuna:5991319463",
-        "adzuna:5986177203",
-        "adzuna:5970531286",
         "adzuna:5994548741",
-        "adzuna:5973111570",
-        "adzuna:5990723811",
-        "adzuna:5964494066",
-        "adzuna:5983333533",
         "adzuna:6000814523",
         "adzuna:6000805333",
-        "adzuna:5975254354",
-        "adzuna:5964782207",
-        "adzuna:5988869388",
         "adzuna:5993508417",
         "adzuna:6001429083",
-        "adzuna:5967974292",
         "adzuna:5996926719",
         "adzuna:5993596793",
-        "adzuna:5972595057",
-        "adzuna:5970562569",
-        "adzuna:5987835937",
-        "adzuna:5986479610",
-        "adzuna:5989786317",
         "adzuna:5993356835",
         "adzuna:5996255177",
-        "adzuna:5988271203",
-        "adzuna:5984919007",
-        "adzuna:5985833675",
-        "adzuna:5965395340",
-        "adzuna:5989807319",
-        "adzuna:5986169743",
-        "adzuna:5989225523",
-        "adzuna:5990725079",
-        "adzuna:5990727962",
-        "adzuna:5990725336",
-        "adzuna:6002221089",
-        "adzuna:5992088765",
-        "adzuna:5969568913",
-        "adzuna:5981754922",
-        "adzuna:5984060008",
-        "adzuna:5984346104",
-        "adzuna:5984346046",
-        "adzuna:5986478519",
-        "adzuna:5991326024",
-        "adzuna:5979863810",
-        "adzuna:5970540866",
-        "adzuna:5967963685",
-        "adzuna:5989225268",
-        "adzuna:5989799311",
-        "adzuna:6001440839",
-        "adzuna:5984617951",
-        "adzuna:5981042737",
-        "adzuna:5973090724",
-        "adzuna:6000805352",
-        "adzuna:5985725041",
-        "adzuna:5979231708",
-        "adzuna:5990728580",
-        "adzuna:5970557610",
-        "adzuna:5983333856",
         "adzuna:5997830362",
-        "adzuna:5995666742"
+        "adzuna:5991326024",
+        "adzuna:6001440839",
+        "adzuna:6000805352"
       ]
     },
     {
       "dimension": "competition",
-      "finding": "There are 68 distinct employers across 78 postings that name an employer, with the top 5 employers accounting for 11 of 78 postings (14%).",
+      "finding": "There are 67 distinct employers across 76 postings that name an employer, with the top 5 employers accounting for 11 of 76 postings or 14%.",
       "confidence": "High",
-      "supporting_postings": 78,
+      "supporting_postings": 76,
       "evidence_keys": [
         "competition.distinct_employers",
         "competition.top5_share"
@@ -156,8 +99,8 @@
         "adzuna:5990725079",
         "adzuna:5990727962",
         "adzuna:5990725336",
-        "adzuna:6002221089",
-        "adzuna:5992088765",
+        "adzuna:5989549926",
+        "adzuna:5997830362",
         "adzuna:5969568913",
         "adzuna:5981754922",
         "adzuna:5984060008",
@@ -179,14 +122,12 @@
         "adzuna:5979231708",
         "adzuna:5990728580",
         "adzuna:5970557610",
-        "adzuna:5983333856",
-        "adzuna:5997830362",
-        "adzuna:5995666742"
+        "adzuna:5983333856"
       ]
     },
     {
       "dimension": "compensation",
-      "finding": "Only 6 of 78 postings (8%) disclose pay, showing a median disclosed pay of INR 1,525,000 per year.",
+      "finding": "Only 6 of 76 postings corresponding to 8% disclose pay, featuring a median disclosed pay of INR 1,525,000 per year.",
       "confidence": "Low",
       "supporting_postings": 6,
       "evidence_keys": [
@@ -204,41 +145,24 @@
     },
     {
       "dimension": "skills",
-      "finding": "SQL is requested in 5 of 21 postings that name skills (24%), making it the most frequently requested skill.",
+      "finding": "SQL is requested in 5 of 23 postings that name skills, making up 22% of those postings.",
       "confidence": "Medium",
-      "supporting_postings": 21,
+      "supporting_postings": 23,
       "evidence_keys": [
-        "skill.sql",
-        "skills.coverage"
+        "skill.sql"
       ],
       "posting_ids": [
         "adzuna:5996767200",
         "adzuna:6000805227",
         "adzuna:5993596793",
         "adzuna:5970557610",
-        "adzuna:5983333856",
-        "adzuna:5964774530",
-        "adzuna:5972408749",
-        "adzuna:5997996462",
-        "adzuna:5973111570",
-        "adzuna:5964494066",
-        "adzuna:5967974292",
-        "adzuna:5986479610",
-        "adzuna:5996255177",
-        "adzuna:5984919007",
-        "adzuna:5990727962",
-        "adzuna:5969568913",
-        "adzuna:5979863810",
-        "adzuna:6001440839",
-        "adzuna:5981042737",
-        "adzuna:6000805352",
-        "adzuna:5995666742"
+        "adzuna:5983333856"
       ]
     }
   ],
   "recommendations": {
     "job_title": "Data Analyst",
-    "title_rationale": "Data Analyst is the most direct and widely recognized title matching the primary function observed in the posting data.",
+    "title_rationale": "Data Analyst is the most direct and common title matching the request and found within the dataset.",
     "salary_band": {
       "low": 1187500.0,
       "high": 1825000.0,
@@ -250,106 +174,107 @@
       "SQL",
       "Data Modeling",
       "Python",
-      "ETL",
-      "Salesforce",
-      "Statistics"
-    ]
+      "Statistics",
+      "ERP",
+      "ETL"
+    ],
+    "lead_skills_note": null
   },
   "hiring_outlook": "Competitive",
-  "outlook_reason": "High distinct employer count and steady posting volume across many companies drive a competitive market for talent.",
+  "outlook_reason": "High distinct employer count and steady posting volume indicate many employers chasing the same profile.",
   "top_skills": [
     {
       "skill": "SQL",
       "postings": 5,
-      "share": 0.238
+      "share": 0.217
     },
     {
       "skill": "Data Modeling",
       "postings": 4,
-      "share": 0.19
+      "share": 0.174
     },
     {
       "skill": "Python",
       "postings": 4,
-      "share": 0.19
+      "share": 0.174
+    },
+    {
+      "skill": "Statistics",
+      "postings": 3,
+      "share": 0.13
+    },
+    {
+      "skill": "ERP",
+      "postings": 2,
+      "share": 0.087
     },
     {
       "skill": "ETL",
       "postings": 2,
-      "share": 0.095
+      "share": 0.087
     },
     {
       "skill": "Salesforce",
       "postings": 2,
-      "share": 0.095
-    },
-    {
-      "skill": "Statistics",
-      "postings": 2,
-      "share": 0.095
+      "share": 0.087
     },
     {
       "skill": "Adobe Customer Journey Analytics",
       "postings": 1,
-      "share": 0.048
+      "share": 0.043
     },
     {
       "skill": "Agile",
       "postings": 1,
-      "share": 0.048
+      "share": 0.043
     },
     {
       "skill": "Apache Spark",
       "postings": 1,
-      "share": 0.048
+      "share": 0.043
+    },
+    {
+      "skill": "Artificial Intelligence",
+      "postings": 1,
+      "share": 0.043
     },
     {
       "skill": "Azure",
       "postings": 1,
-      "share": 0.048
+      "share": 0.043
+    },
+    {
+      "skill": "Business Intelligence",
+      "postings": 1,
+      "share": 0.043
+    },
+    {
+      "skill": "Data Reconciliation",
+      "postings": 1,
+      "share": 0.043
     },
     {
       "skill": "Data Visualization",
       "postings": 1,
-      "share": 0.048
-    },
-    {
-      "skill": "Data Warehousing",
-      "postings": 1,
-      "share": 0.048
-    },
-    {
-      "skill": "Databricks",
-      "postings": 1,
-      "share": 0.048
-    },
-    {
-      "skill": "ERP",
-      "postings": 1,
-      "share": 0.048
-    },
-    {
-      "skill": "ERP Cloud",
-      "postings": 1,
-      "share": 0.048
+      "share": 0.043
     }
   ],
-  "postings_with_skills": 21,
+  "postings_with_skills": 23,
   "metrics": {
-    "postings_fetched": 147,
-    "duplicates_removed": 22,
-    "relevant_postings": 78,
-    "filtered_irrelevant": 47,
+    "postings_fetched": 145,
+    "duplicates_removed": 21,
+    "relevant_postings": 76,
+    "filtered_irrelevant": 48,
     "total_available": 201,
     "sources": {
-      "adzuna": 78
+      "adzuna": 76
     },
     "recency": {
-      "within_7_days": 25,
-      "within_30_days": 53,
+      "within_7_days": 22,
+      "within_30_days": 54,
       "older": 0,
       "unknown": 0,
-      "newest": "2026-12-13T12:49:03Z",
+      "newest": "2026-12-13T12:48:43Z",
       "oldest": "2026-11-13T18:33:17Z"
     },
     "top_employers": [
@@ -374,15 +299,7 @@
         "postings": 2
       },
       {
-        "name": "ThermoFisher Scientific",
-        "postings": 2
-      },
-      {
         "name": "Amazon",
-        "postings": 2
-      },
-      {
-        "name": "Deutsche Bank",
         "postings": 2
       },
       {
@@ -390,19 +307,27 @@
         "postings": 2
       },
       {
+        "name": "Deutsche Bank",
+        "postings": 2
+      },
+      {
         "name": "Smiths Detection",
+        "postings": 1
+      },
+      {
+        "name": "India’s first online school",
         "postings": 1
       }
     ],
-    "distinct_employers": 68,
-    "postings_with_employer": 78,
-    "top5_employer_share": 0.141,
+    "distinct_employers": 67,
+    "postings_with_employer": 76,
+    "top5_employer_share": 0.145,
     "salary": {
       "currency": "INR",
       "period": "year",
-      "postings_considered": 78,
+      "postings_considered": 76,
       "disclosed": 6,
-      "disclosed_share": 0.077,
+      "disclosed_share": 0.079,
       "estimates_excluded": 0,
       "converted_periods": {},
       "currency_converted_from": {},
@@ -416,22 +341,24 @@
   "run_notes": {
     "clarifications": [],
     "assumptions": [
-      "Assumed standard full-time employment with no specific work mode constraint."
+      "Assuming any seniority level",
+      "Assuming any work mode"
     ],
     "search_attempts": 1,
     "broadened": false,
-    "postings_fetched": 147,
-    "postings_analysed": 78,
+    "postings_fetched": 145,
+    "postings_analysed": 76,
     "providers_used": [
       "adzuna"
     ],
     "models_used": [
-      "google:gemini-3.5-flash-lite"
+      "google:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-120b"
     ],
     "plan_review": null,
     "caveats": [
       "Pay figures rest on only 6 disclosed salaries.",
-      "Job APIs return only short description snippets: 21 of 78 postings name any specific skill, so skill shares are measured over those postings and rarer skills are undercounted."
+      "Job APIs return only short description snippets: 23 of 76 postings name any specific skill, so skill shares are measured over those postings and rarer skills are undercounted."
     ]
   },
   "evidence": [
@@ -956,23 +883,23 @@
       "annual_pay": null
     },
     {
-      "id": "adzuna:6002221089",
-      "title": "Data Specialist III",
-      "company": "ThermoFisher Scientific",
+      "id": "adzuna:5989549926",
+      "title": "Business Analyst",
+      "company": "Lokal App",
       "location": "Bangalore, Karnataka",
-      "url": "https://www.adzuna.in/details/6002221089?utm_medium=api&utm_source=17909487",
+      "url": "https://www.adzuna.in/details/5989549926?utm_medium=api&utm_source=17909487",
       "source": "adzuna",
-      "posted": "2026-12-13T12:49:03Z",
+      "posted": "2026-12-04T18:18:35Z",
       "annual_pay": null
     },
     {
-      "id": "adzuna:5992088765",
-      "title": "Data Engineer - Analytics",
-      "company": "TE Connectivity",
+      "id": "adzuna:5997830362",
+      "title": "Business and Growth Analyst",
+      "company": "Apna",
       "location": "Bangalore, Karnataka",
-      "url": "https://www.adzuna.in/details/5992088765?utm_medium=api&utm_source=17909487",
+      "url": "https://www.adzuna.in/details/5997830362?utm_medium=api&utm_source=17909487",
       "source": "adzuna",
-      "posted": "2026-12-06T12:45:00Z",
+      "posted": "2026-12-10T18:22:28Z",
       "annual_pay": null
     },
     {
@@ -1194,34 +1121,14 @@
       "source": "adzuna",
       "posted": "2026-11-30T18:17:21Z",
       "annual_pay": null
-    },
-    {
-      "id": "adzuna:5997830362",
-      "title": "Business and Growth Analyst",
-      "company": "Apna",
-      "location": "Bangalore, Karnataka",
-      "url": "https://www.adzuna.in/details/5997830362?utm_medium=api&utm_source=17909487",
-      "source": "adzuna",
-      "posted": "2026-12-10T18:22:28Z",
-      "annual_pay": null
-    },
-    {
-      "id": "adzuna:5995666742",
-      "title": "Data Analytics Sales Specialist, Google Cloud",
-      "company": "Google",
-      "location": "Bangalore, Karnataka",
-      "url": "https://www.adzuna.in/details/5995666742?utm_medium=api&utm_source=17909487",
-      "source": "adzuna",
-      "posted": "2026-12-09T12:44:28Z",
-      "annual_pay": null
     }
   ],
   "evidence_table": [
     {
       "key": "demand.relevant_postings",
       "dimension": "demand",
-      "value": "78 relevant postings analysed",
-      "supporting_postings": 78,
+      "value": "76 relevant postings analysed",
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5988869393",
         "adzuna:5996767200",
@@ -1275,8 +1182,8 @@
         "adzuna:5990725079",
         "adzuna:5990727962",
         "adzuna:5990725336",
-        "adzuna:6002221089",
-        "adzuna:5992088765",
+        "adzuna:5989549926",
+        "adzuna:5997830362",
         "adzuna:5969568913",
         "adzuna:5981754922",
         "adzuna:5984060008",
@@ -1298,16 +1205,14 @@
         "adzuna:5979231708",
         "adzuna:5990728580",
         "adzuna:5970557610",
-        "adzuna:5983333856",
-        "adzuna:5997830362",
-        "adzuna:5995666742"
+        "adzuna:5983333856"
       ]
     },
     {
       "key": "demand.market_size",
       "dimension": "demand",
       "value": "201 matching postings reported by the job board",
-      "supporting_postings": 78,
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5988869393",
         "adzuna:5996767200",
@@ -1361,8 +1266,8 @@
         "adzuna:5990725079",
         "adzuna:5990727962",
         "adzuna:5990725336",
-        "adzuna:6002221089",
-        "adzuna:5992088765",
+        "adzuna:5989549926",
+        "adzuna:5997830362",
         "adzuna:5969568913",
         "adzuna:5981754922",
         "adzuna:5984060008",
@@ -1384,16 +1289,14 @@
         "adzuna:5979231708",
         "adzuna:5990728580",
         "adzuna:5970557610",
-        "adzuna:5983333856",
-        "adzuna:5997830362",
-        "adzuna:5995666742"
+        "adzuna:5983333856"
       ]
     },
     {
       "key": "demand.posted_last_7_days",
       "dimension": "demand",
-      "value": "25 of 78 dated postings (32%) were posted in the last 7 days",
-      "supporting_postings": 78,
+      "value": "22 of 76 dated postings (29%) were posted in the last 7 days",
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5996767200",
         "adzuna:6000805227",
@@ -1413,20 +1316,17 @@
         "adzuna:5993596793",
         "adzuna:5993356835",
         "adzuna:5996255177",
-        "adzuna:6002221089",
-        "adzuna:5992088765",
+        "adzuna:5997830362",
         "adzuna:5991326024",
         "adzuna:6001440839",
-        "adzuna:6000805352",
-        "adzuna:5997830362",
-        "adzuna:5995666742"
+        "adzuna:6000805352"
       ]
     },
     {
       "key": "demand.posted_last_30_days",
       "dimension": "demand",
-      "value": "78 of 78 dated postings (100%) were posted in the last 30 days",
-      "supporting_postings": 78,
+      "value": "76 of 76 dated postings (100%) were posted in the last 30 days",
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5988869393",
         "adzuna:5996767200",
@@ -1480,8 +1380,8 @@
         "adzuna:5990725079",
         "adzuna:5990727962",
         "adzuna:5990725336",
-        "adzuna:6002221089",
-        "adzuna:5992088765",
+        "adzuna:5989549926",
+        "adzuna:5997830362",
         "adzuna:5969568913",
         "adzuna:5981754922",
         "adzuna:5984060008",
@@ -1503,16 +1403,14 @@
         "adzuna:5979231708",
         "adzuna:5990728580",
         "adzuna:5970557610",
-        "adzuna:5983333856",
-        "adzuna:5997830362",
-        "adzuna:5995666742"
+        "adzuna:5983333856"
       ]
     },
     {
       "key": "competition.top_employers",
       "dimension": "competition",
       "value": "top hiring employers by postings: Eurofins GSC IT DC (3), Cisco (2), Euromonitor (2), Labcorp (2), eBay (2)",
-      "supporting_postings": 78,
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5988869393",
         "adzuna:6002218969",
@@ -1530,8 +1428,8 @@
     {
       "key": "competition.distinct_employers",
       "dimension": "competition",
-      "value": "68 distinct employers across 78 postings that name an employer",
-      "supporting_postings": 78,
+      "value": "67 distinct employers across 76 postings that name an employer",
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5988869393",
         "adzuna:5996767200",
@@ -1585,8 +1483,8 @@
         "adzuna:5990725079",
         "adzuna:5990727962",
         "adzuna:5990725336",
-        "adzuna:6002221089",
-        "adzuna:5992088765",
+        "adzuna:5989549926",
+        "adzuna:5997830362",
         "adzuna:5969568913",
         "adzuna:5981754922",
         "adzuna:5984060008",
@@ -1608,16 +1506,14 @@
         "adzuna:5979231708",
         "adzuna:5990728580",
         "adzuna:5970557610",
-        "adzuna:5983333856",
-        "adzuna:5997830362",
-        "adzuna:5995666742"
+        "adzuna:5983333856"
       ]
     },
     {
       "key": "competition.top5_share",
       "dimension": "competition",
-      "value": "the top 5 employers account for 11 of 78 postings (14%)",
-      "supporting_postings": 78,
+      "value": "the top 5 employers account for 11 of 76 postings (14%)",
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5988869393",
         "adzuna:6002218969",
@@ -1635,8 +1531,8 @@
     {
       "key": "pay.disclosure",
       "dimension": "compensation",
-      "value": "6 of 78 postings (8%) disclose pay",
-      "supporting_postings": 78,
+      "value": "6 of 76 postings (8%) disclose pay",
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5987233012",
         "adzuna:5997996462",
@@ -1691,11 +1587,10 @@
     {
       "key": "skills.coverage",
       "dimension": "skills",
-      "value": "21 of 78 postings (27%) name at least one specific skill in the text the job board returns",
-      "supporting_postings": 78,
+      "value": "23 of 76 postings (30%) name at least one specific skill in the text the job board returns",
+      "supporting_postings": 76,
       "posting_ids": [
         "adzuna:5996767200",
-        "adzuna:5964774530",
         "adzuna:6000805227",
         "adzuna:5972408749",
         "adzuna:5997996462",
@@ -1709,19 +1604,22 @@
         "adzuna:5990727962",
         "adzuna:5969568913",
         "adzuna:5979863810",
+        "adzuna:5970540866",
         "adzuna:6001440839",
         "adzuna:5981042737",
+        "adzuna:5973090724",
         "adzuna:6000805352",
+        "adzuna:5985725041",
+        "adzuna:5990728580",
         "adzuna:5970557610",
-        "adzuna:5983333856",
-        "adzuna:5995666742"
+        "adzuna:5983333856"
       ]
     },
     {
       "key": "skill.sql",
       "dimension": "skills",
-      "value": "SQL is requested in 5 of 21 postings that name skills (24%)",
-      "supporting_postings": 21,
+      "value": "SQL is requested in 5 of 23 postings that name skills (22%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:5996767200",
         "adzuna:6000805227",
@@ -1733,8 +1631,8 @@
     {
       "key": "skill.data_modeling",
       "dimension": "skills",
-      "value": "Data Modeling is requested in 4 of 21 postings that name skills (19%)",
-      "supporting_postings": 21,
+      "value": "Data Modeling is requested in 4 of 23 postings that name skills (17%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:5996767200",
         "adzuna:6000805227",
@@ -1745,8 +1643,8 @@
     {
       "key": "skill.python",
       "dimension": "skills",
-      "value": "Python is requested in 4 of 21 postings that name skills (19%)",
-      "supporting_postings": 21,
+      "value": "Python is requested in 4 of 23 postings that name skills (17%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:6000805227",
         "adzuna:5993596793",
@@ -1755,10 +1653,31 @@
       ]
     },
     {
+      "key": "skill.statistics",
+      "dimension": "skills",
+      "value": "Statistics is requested in 3 of 23 postings that name skills (13%)",
+      "supporting_postings": 23,
+      "posting_ids": [
+        "adzuna:5964494066",
+        "adzuna:6001440839",
+        "adzuna:5990728580"
+      ]
+    },
+    {
+      "key": "skill.erp",
+      "dimension": "skills",
+      "value": "ERP is requested in 2 of 23 postings that name skills (9%)",
+      "supporting_postings": 23,
+      "posting_ids": [
+        "adzuna:5990727962",
+        "adzuna:5969568913"
+      ]
+    },
+    {
       "key": "skill.etl",
       "dimension": "skills",
-      "value": "ETL is requested in 2 of 21 postings that name skills (10%)",
-      "supporting_postings": 21,
+      "value": "ETL is requested in 2 of 23 postings that name skills (9%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:5997996462",
         "adzuna:5993596793"
@@ -1767,28 +1686,18 @@
     {
       "key": "skill.salesforce",
       "dimension": "skills",
-      "value": "Salesforce is requested in 2 of 21 postings that name skills (10%)",
-      "supporting_postings": 21,
+      "value": "Salesforce is requested in 2 of 23 postings that name skills (9%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:5996255177",
         "adzuna:5981042737"
       ]
     },
     {
-      "key": "skill.statistics",
-      "dimension": "skills",
-      "value": "Statistics is requested in 2 of 21 postings that name skills (10%)",
-      "supporting_postings": 21,
-      "posting_ids": [
-        "adzuna:5964494066",
-        "adzuna:6001440839"
-      ]
-    },
-    {
       "key": "skill.adobe_customer_journey_analytics",
       "dimension": "skills",
-      "value": "Adobe Customer Journey Analytics is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
+      "value": "Adobe Customer Journey Analytics is requested in 1 of 23 postings that name skills (4%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:6000805352"
       ]
@@ -1796,8 +1705,8 @@
     {
       "key": "skill.agile",
       "dimension": "skills",
-      "value": "Agile is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
+      "value": "Agile is requested in 1 of 23 postings that name skills (4%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:5973111570"
       ]
@@ -1805,64 +1714,55 @@
     {
       "key": "skill.apache_spark",
       "dimension": "skills",
-      "value": "Apache Spark is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
+      "value": "Apache Spark is requested in 1 of 23 postings that name skills (4%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:6000805227"
       ]
     },
     {
+      "key": "skill.artificial_intelligence",
+      "dimension": "skills",
+      "value": "Artificial Intelligence is requested in 1 of 23 postings that name skills (4%)",
+      "supporting_postings": 23,
+      "posting_ids": [
+        "adzuna:5979863810"
+      ]
+    },
+    {
       "key": "skill.azure",
       "dimension": "skills",
-      "value": "Azure is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
+      "value": "Azure is requested in 1 of 23 postings that name skills (4%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:5967974292"
       ]
     },
     {
+      "key": "skill.business_intelligence",
+      "dimension": "skills",
+      "value": "Business Intelligence is requested in 1 of 23 postings that name skills (4%)",
+      "supporting_postings": 23,
+      "posting_ids": [
+        "adzuna:5981042737"
+      ]
+    },
+    {
+      "key": "skill.data_reconciliation",
+      "dimension": "skills",
+      "value": "Data Reconciliation is requested in 1 of 23 postings that name skills (4%)",
+      "supporting_postings": 23,
+      "posting_ids": [
+        "adzuna:5990728580"
+      ]
+    },
+    {
       "key": "skill.data_visualization",
       "dimension": "skills",
-      "value": "Data Visualization is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
+      "value": "Data Visualization is requested in 1 of 23 postings that name skills (4%)",
+      "supporting_postings": 23,
       "posting_ids": [
         "adzuna:5986479610"
-      ]
-    },
-    {
-      "key": "skill.data_warehousing",
-      "dimension": "skills",
-      "value": "Data Warehousing is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
-      "posting_ids": [
-        "adzuna:5984919007"
-      ]
-    },
-    {
-      "key": "skill.databricks",
-      "dimension": "skills",
-      "value": "Databricks is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
-      "posting_ids": [
-        "adzuna:5972408749"
-      ]
-    },
-    {
-      "key": "skill.erp",
-      "dimension": "skills",
-      "value": "ERP is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
-      "posting_ids": [
-        "adzuna:5969568913"
-      ]
-    },
-    {
-      "key": "skill.erp_cloud",
-      "dimension": "skills",
-      "value": "ERP Cloud is requested in 1 of 21 postings that name skills (5%)",
-      "supporting_postings": 21,
-      "posting_ids": [
-        "adzuna:5990727962"
       ]
     }
   ]
