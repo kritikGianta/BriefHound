@@ -1,0 +1,23 @@
+# Render Blueprint for the live demo. Render builds the Dockerfile in this folder and asks for the
+# keys when the Blueprint is created (sync: false keeps their values out of this file).
+# Local runs do not read this file. On the free plan the service sleeps after 15 idle minutes, and
+# saved data (history, memory, cache) resets on each restart or deploy.
+services:
+  - type: web
+    name: briefhound
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: JOOBLE_API_KEY
+        sync: false

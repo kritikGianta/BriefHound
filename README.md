@@ -173,7 +173,7 @@ briefhound/     the agent: graph, nodes, state, schemas, prompts, analytics, web
 frontend/       the web pages (plain HTML, CSS and JavaScript, no build step)
 samples/        the two sample runs
 tests/          offline test suite
-deploy/         Hugging Face Space files (the live demo builds from this repo)
+render.yaml     Render settings for the live demo (not used by local runs)
 WRITEUP.md      the one-page write-up
 ```
 
