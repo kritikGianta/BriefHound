@@ -32,8 +32,11 @@ class Settings(BaseSettings):
     adzuna_app_id: str | None = None
     adzuna_app_key: SecretStr | None = None
     jooble_api_key: SecretStr | None = None
-    jobs_providers: Annotated[list[str], NoDecode] = ["jooble", "adzuna"]
+    jobs_providers: Annotated[list[str], NoDecode] = ["adzuna", "jooble"]
     http_timeout_seconds: float = 10.0
+    max_api_calls_per_run: int = Field(default=10, ge=1, le=100)
+    max_tool_calls_per_search: int = Field(default=5, ge=1, le=10)
+    live_fx_rates: bool = True
 
     data_dir: Path = Path("data")
     cache_ttl_hours: int = Field(default=72, ge=0)
@@ -44,7 +47,9 @@ class Settings(BaseSettings):
     min_relevant_postings: int = Field(default=10, ge=1)
     max_search_retries: int = Field(default=2, ge=0, le=5)
     analysis_batch_size: int = Field(default=50, ge=5, le=200)
+    analysis_concurrency: int = Field(default=4, ge=1, le=16)
     max_postings: int = Field(default=400, ge=10)
+    rate_limit_runs_per_minute: int = Field(default=6, ge=1)
     confidence_high_min: int = Field(default=25, ge=2)
     confidence_medium_min: int = Field(default=10, ge=1)
 

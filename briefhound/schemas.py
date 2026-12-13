@@ -25,6 +25,13 @@ def _clean_str(value: object) -> object:
     return value
 
 
+def _capitalise_if_lower(value: object) -> object:
+    """'bengaluru' -> 'Bengaluru'. Text with any capitals is kept as the user or model wrote it."""
+    if isinstance(value, str) and value == value.lower():
+        return " ".join(word[:1].upper() + word[1:] for word in value.split(" "))
+    return value
+
+
 def _dedupe(items: list[str], limit: int | None = None) -> list[str]:
     seen: set[str] = set()
     out: list[str] = []
@@ -67,6 +74,7 @@ class HiringRequest(BaseModel):
     notes: str | None = Field(default=None, description="Any other constraint the user stated.")
 
     _strip = field_validator("role", "location", "seniority", "notes", mode="before")(_clean_str)
+    _capitalise = field_validator("role", "location", mode="after")(_capitalise_if_lower)
 
     @field_validator("country_code", mode="before")
     @classmethod
@@ -210,11 +218,18 @@ class SearchAttempt(BaseModel):
     attempt: int = Field(description="0 for the first search, 1 and 2 for broadened retries.")
     plan: SearchPlan
     providers_used: list[str] = Field(default_factory=list)
+    tool_calls: int = 0
+    llm_planned: bool = Field(
+        default=True, description="False when the plan was executed directly (LLM unavailable)."
+    )
     api_calls: int = 0
     cache_hits: int = 0
-    fetched: int = 0
-    new_unique: int = 0
-    relevant_total: int = 0
+    fetched: int = Field(default=0, description="Raw postings returned in this attempt.")
+    total_available: int | None = Field(
+        default=None, description="Largest match count reported by a provider."
+    )
+    unique_total: int = Field(default=0, description="Unique postings after this attempt.")
+    relevant_total: int = Field(default=0, description="Relevant unique postings so far.")
     errors: list[str] = Field(default_factory=list)
 
 
@@ -257,10 +272,15 @@ class MarketMetrics(BaseModel):
     postings_fetched: int
     duplicates_removed: int
     relevant_postings: int
+    filtered_irrelevant: int = 0
+    total_available: int | None = Field(
+        default=None, description="Market-size signal: matches reported by the provider."
+    )
     sources: dict[str, int] = Field(default_factory=dict)
     recency: RecencyStats
     top_employers: list[EmployerCount] = Field(default_factory=list)
     distinct_employers: int = 0
+    postings_with_employer: int = 0
     top5_employer_share: float = 0.0
     salary: SalaryStats
 
@@ -384,6 +404,9 @@ class MarketBrief(BaseModel):
     hiring_outlook: Outlook
     outlook_reason: str
     top_skills: list[SkillCount]
+    postings_with_skills: int = Field(
+        default=0, description="Postings naming at least one skill; denominator of skill shares."
+    )
     metrics: MarketMetrics
     run_notes: RunNotes
     evidence: list[PostingRef]
@@ -393,3 +416,4 @@ class RunEvent(BaseModel):
     node: str
     message: str
     level: Literal["info", "warning", "error"] = "info"
+    model: str | None = Field(default=None, description="LLM that produced this step, if any.")

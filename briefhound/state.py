@@ -37,17 +37,18 @@ class AgentState(TypedDict, total=False):
     is_clear: bool  # routing flag: skip or enter the clarify pause
     pending_questions: list[str]  # 1-3 questions shown at the next pause
     clarifications: Annotated[list[ClarificationRound], operator.add]  # Q&A history
-    assumptions: Annotated[list[str], operator.add]  # defaults the agent chose, for run notes
+    assumptions: list[str]  # defaults chosen at the latest intake (replaced, not appended)
 
     # Search
     search_plan: SearchPlan | None  # current plan; replaced when broadening
     search_attempts: Annotated[list[SearchAttempt], operator.add]  # one entry per fetch round
-    postings: list[Posting]  # cumulative, de-duplicated, relevance-filtered postings
+    postings: list[Posting]  # every unique posting fetched so far; relevance applied on read
 
     # Analysis
     metrics: MarketMetrics | None  # deterministic demand and pay statistics
     batch_results: Annotated[list[BatchResult], operator.add]  # fan-in from parallel batches
     skills: list[SkillCount]  # merged skill frequencies, counted once per posting
+    skill_coverage: int  # postings whose text mentions at least one skill (share denominator)
 
     # Output
     brief: MarketBrief | None
