@@ -179,8 +179,3 @@ WRITEUP.md      the one-page write-up
 Settings such as the model order or retry limits are in [`.env.example`](.env.example). Keys stay
 in `.env`, which git ignores.
 
-## Credits
-
-The photos are CC0 images from [StockSnap](https://stocksnap.io), by LinkedIn Sales Navigator,
-Startup Stock Photos and Matt Bango. Animations use [GSAP](https://gsap.com), self-hosted under
-GreenSock's standard licence.
