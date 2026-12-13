@@ -15,6 +15,13 @@ def test_hiring_request_normalises_codes_and_blanks():
     assert r.work_mode == "onsite"
 
 
+def test_hiring_request_capitalises_all_lowercase_role_and_location():
+    r = HiringRequest(role="software engineer intern", location="bengaluru")
+    assert (r.role, r.location) == ("Software Engineer Intern", "Bengaluru")
+    kept = HiringRequest(role="iOS Developer", location="New York")
+    assert (kept.role, kept.location) == ("iOS Developer", "New York")
+
+
 def test_hiring_request_drops_invalid_codes():
     r = HiringRequest(country_code="India", currency="rupees")
     assert r.country_code is None
