@@ -330,3 +330,83 @@ def test_store_remembers_currency_across_runs(make_graph):
 
     other = graph.invoke({"request_text": "Data Analyst, Bangalore"}, run_config("m3", "bob"))
     assert other["metrics"].salary.currency == "INR"
+
+
+def test_plan_review_pauses_once_and_runs_the_edited_plan(make_graph):
+    graph, _ = make_graph(providers=[FakeProvider(postings_for=analyst_postings(60))])
+    cfg = run_config("review")
+    graph.invoke({"request_text": "Data Analyst, Bangalore", "review_plan": True}, cfg)
+
+    snapshot = graph.get_state(cfg)
+    assert snapshot.next == ("review_plan",)
+    payload = snapshot.interrupts[0].value
+    assert payload["kind"] == "plan_review"
+    assert payload["plan"]["title_variants"] == ["Data Analyst"]
+    assert payload["plan"]["country"] == "India"
+
+    state = graph.invoke(
+        Command(resume={"title_variants": ["Data Analyst", "BI Analyst"], "max_days_old": 14}),
+        cfg,
+    )
+    plan = state["search_attempts"][0].plan
+    assert plan.title_variants == ["Data Analyst", "BI Analyst"] and plan.max_days_old == 14
+    review = state["brief"].run_notes.plan_review
+    assert review.approved_as_proposed is False
+    assert review.changes == [
+        "Titles: Data Analyst -> Data Analyst, BI Analyst",
+        "Posted within: 30 -> 14 days",
+    ]
+    assert "edited by the user" in state["brief_markdown"]
+
+
+def test_plan_review_is_asked_once_even_when_the_search_broadens(make_graph):
+    provider = FakeProvider(
+        postings_for=lambda q, p: (
+            [make_posting(i, "Underwater Welder") for i in range(3)] if p == 1 else []
+        )
+    )
+    graph, _ = make_graph(providers=[provider])
+    cfg = run_config("review-niche")
+    graph.invoke({"request_text": "Underwater Welder, Bangalore", "review_plan": True}, cfg)
+    state = graph.invoke(Command(resume="approve"), cfg)
+
+    assert not graph.get_state(cfg).interrupts
+    assert len(state["search_attempts"]) == 3
+    assert state["brief"].run_notes.plan_review.approved_as_proposed is True
+
+
+def test_plan_review_is_skipped_unless_requested(make_graph):
+    graph, _ = make_graph(providers=[FakeProvider(postings_for=analyst_postings(30))])
+    state = graph.invoke({"request_text": "Data Analyst, Bangalore"}, run_config("no-review"))
+    assert state["brief"].run_notes.plan_review is None
+
+
+def test_every_insight_links_to_the_postings_it_counts(make_graph):
+    graph, _ = make_graph(providers=[FakeProvider(postings_for=analyst_postings(60))])
+    state = graph.invoke({"request_text": "Data Analyst, Bangalore"}, run_config("trace"))
+    brief: MarketBrief = state["brief"]
+    listed = {ref.id for ref in brief.evidence}
+
+    assert brief.insights
+    for insight in brief.insights:
+        assert insight.posting_ids, insight.finding
+        assert set(insight.posting_ids) <= listed
+
+    # Pay figures count exactly the postings that disclose pay, and each carries its salary.
+    paid = [ref for ref in brief.evidence if ref.annual_pay is not None]
+    assert len(paid) == brief.metrics.salary.disclosed == 20
+    assert all(ref.annual_pay == 1_200_000 for ref in paid)
+    index = state["posting_index"]
+    assert sorted(index.groups["pay_disclosed"]) == sorted(ref.id for ref in paid)
+    # Skill lists match the counted skills, once per posting.
+    for skill in brief.top_skills:
+        assert len(index.skills[skill.skill]) == skill.postings
+    assert len(index.groups["with_skills"]) == brief.postings_with_skills
+    assert len(index.groups["last_7_days"]) == brief.metrics.recency.within_7_days
+    # The brief carries the evidence table, each row with its own postings, so an insight that
+    # cites two figures can show each figure's postings separately.
+    table = {row.key: row for row in brief.evidence_table}
+    assert len(table["pay.median"].posting_ids) == table["pay.median"].supporting_postings == 20
+    for insight in brief.insights:
+        cited = [i for key in insight.evidence_keys for i in table[key].posting_ids]
+        assert set(insight.posting_ids) == set(cited)

@@ -83,3 +83,41 @@ def test_brief_draft_rejects_unknown_outlook():
             hiring_outlook="Easy",
             outlook_reason="r",
         )
+
+
+def test_plan_review_answers_approve_edit_or_fall_back():
+    from briefhound.nodes import apply_plan_review
+    from briefhound.schemas import SearchPlan
+
+    plan = SearchPlan(
+        title_variants=["Data Analyst"],
+        location="Pune",
+        country_code="in",
+        max_days_old=30,
+        target_postings=100,
+        rationale="r",
+    )
+    for answer in (True, None, "approve", "Looks good!", {"approve": True}):
+        same, review = apply_plan_review(plan, answer)
+        assert same == plan and review.approved_as_proposed and not review.changes
+
+    edited, review = apply_plan_review(plan, "Data Analyst, MIS Analyst")
+    assert edited.title_variants == ["Data Analyst", "MIS Analyst"]
+    assert review.changes == ["Titles: Data Analyst -> Data Analyst, MIS Analyst"]
+
+    edited, review = apply_plan_review(plan, {"location": "", "max_days_old": 500})
+    assert edited.location == "" and edited.max_days_old == 90  # clamped by SearchPlan
+    assert review.changes == ["Location: Pune -> whole country", "Posted within: 30 -> 90 days"]
+
+    kept, review = apply_plan_review(plan, {"title_variants": []})
+    assert kept == plan and review.approved_as_proposed and review.note
+
+
+def test_clarify_answers_are_recorded_without_the_option_hints():
+    from briefhound.nodes import normalise_answer
+
+    questions = ["Which engineer? [Software, Civil]", "Which city?"]
+    assert normalise_answer(["Software", "Austin"], questions) == (
+        "Which engineer? -> Software; Which city? -> Austin"
+    )
+    assert normalise_answer(["", ""], questions) == "No preference"

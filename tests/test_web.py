@@ -1,12 +1,13 @@
 import json
 import re
+from html.parser import HTMLParser
 
 import pytest
 from fastapi.testclient import TestClient
 from langgraph.store.memory import InMemoryStore
 
 from briefhound.runtime import AgentRuntime
-from briefhound.web import create_app
+from briefhound.web import SAMPLES_DIR, create_app
 from tests.fakes import FakeProvider, make_posting
 
 
@@ -79,6 +80,29 @@ def test_ambiguous_run_pauses_and_resumes_over_http(client):
     assert again.status_code == 409
 
 
+def test_plan_review_over_http_accepts_edited_fields(client):
+    events = sse_events(
+        client.post(
+            "/api/runs",
+            json={"request": "Data Analyst, Bangalore", "user_id": "web3", "review_plan": True},
+        )
+    )
+    assert events[-1]["type"] == "interrupt" and events[-1]["kind"] == "plan_review"
+    assert {"step"} <= {e["type"] for e in events}
+    thread_id = events[-1]["thread_id"]
+    resumed = sse_events(
+        client.post(
+            f"/api/runs/{thread_id}/resume",
+            json={"answer": {"title_variants": ["Data Analyst", "BI Analyst"]}, "user_id": "web3"},
+        )
+    )
+    brief = resumed[-1]["brief"]
+    assert brief["run_notes"]["plan_review"]["changes"] == [
+        "Titles: Data Analyst -> Data Analyst, BI Analyst"
+    ]
+    assert all(insight["posting_ids"] for insight in brief["insights"])
+
+
 def test_validation_and_not_found(client):
     assert client.post("/api/runs", json={"request": "x"}).status_code == 422
     assert (
@@ -123,7 +147,7 @@ def test_frontend_is_served_with_csp_safe_assets(client):
     html = page.text
     # The CSP forbids inline scripts and styles, so the page must load everything from files.
     assert "<script>" not in html and " style=" not in html and "onclick=" not in html
-    for asset in ("/assets/app.js", "/assets/styles.css", "/assets/favicon.svg"):
+    for asset in ("/assets/landing.js", "/assets/styles.css", "/assets/favicon.svg"):
         response = client.get(asset)
         assert response.status_code == 200, asset
     # Photos are self-hosted (img-src 'self') and must carry a real image type under nosniff.
@@ -136,7 +160,34 @@ def test_frontend_is_served_with_csp_safe_assets(client):
     assert "script-src" not in page.headers["content-security-policy"]  # falls back to 'self'
     # Unversioned pages and assets are revalidated, so a redeploy is never hidden by the cache.
     assert page.headers["cache-control"] == "no-cache"
-    assert client.get("/assets/app.js").headers["cache-control"] == "no-cache"
+    assert client.get("/assets/landing.js").headers["cache-control"] == "no-cache"
+
+
+def test_landing_page_is_marketing_and_the_workspace_is_separate(client):
+    landing = client.get("/").text
+    workspace = client.get("/app")
+    assert workspace.status_code == 200
+    app_html = workspace.text
+    assert "<script>" not in app_html and " style=" not in app_html and "onclick=" not in app_html
+    # The landing page only links to the product; the forms live on /app.
+    assert 'href="/app"' in landing
+    assert "data-panel" not in landing and 'id="request-form"' not in landing
+    for element in ('id="request-form"', 'id="clarify-form"', 'id="plan-form"', 'id="agent-graph"'):
+        assert element in app_html, element
+    for module in ("/assets/app.js", "/assets/graph.js"):
+        response = client.get(module)
+        assert response.status_code == 200 and "javascript" in response.headers["content-type"]
+
+
+def test_workspace_graph_drawing_matches_the_compiled_graph(client):
+    """The SVG in app.html is drawn by hand; it must name exactly the StateGraph's nodes and
+    edges, so the live view can never show a step the agent does not have (or miss one)."""
+    html = client.get("/app").text
+    compiled = client.app.state.runtime.graph.get_graph()
+    drawn_nodes = set(re.findall(r'data-node="([a-z_]+)"', html))
+    assert drawn_nodes == set(compiled.nodes)
+    drawn_edges = {tuple(e.split(">")) for e in re.findall(r'data-edge="([a-z_]+>[a-z_]+)"', html)}
+    assert drawn_edges == {(e.source, e.target) for e in compiled.edges}
 
 
 def test_briefs_page_is_served_with_its_modules(client):
@@ -154,7 +205,7 @@ def test_briefs_page_is_served_with_its_modules(client):
 
 def test_animation_library_is_self_hosted(client):
     # GSAP is vendored so the CSP can stay script-src 'self' (no CDN).
-    for page in ("/", "/briefs"):
+    for page in ("/", "/app", "/briefs"):
         html = client.get(page).text
         assert '<script defer src="/assets/vendor/gsap/gsap.min.js"></script>' in html, page
         assert "cdn." not in html and "unpkg" not in html, page
@@ -188,3 +239,71 @@ def test_samples_listing(client):
     detail = client.get("/api/samples/ambiguous-engineer-texas").json()
     assert detail["interaction"]["clarifications"]
     assert client.get("/api/samples/nope").status_code == 404
+
+
+class _FactParser(HTMLParser):
+    """Collects (fact, text) for every element carrying data-fact="<sample>:<path>"."""
+
+    def __init__(self):
+        super().__init__()
+        self.stack: list[list] = []
+        self.facts: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag, attrs):
+        fact = dict(attrs).get("data-fact")
+        self.stack.append([tag, fact, []])
+
+    def handle_endtag(self, tag):
+        while self.stack:
+            open_tag, fact, parts = self.stack.pop()
+            if fact:
+                self.facts.append((fact, " ".join("".join(parts).split())))
+            if self.stack:
+                self.stack[-1][2].extend(parts)
+            if open_tag == tag:
+                break
+
+    def handle_data(self, data):
+        if self.stack:
+            self.stack[-1][2].append(data)
+
+
+def _resolve(sample: str, path: str):
+    folder = SAMPLES_DIR / sample
+    root, _, rest = path.partition(".")
+    if root == "interaction":
+        value = json.loads((folder / "interaction.json").read_text(encoding="utf-8"))
+        path = rest
+    else:
+        value = json.loads((folder / "brief.json").read_text(encoding="utf-8"))
+    for part in path.split("."):
+        value = value[int(part)] if isinstance(value, list) else value[part]
+    return value
+
+
+def _renderings(value: float) -> set[str]:
+    """Ways the landing page may print a number: 90, 142,500, 142.5K, 15.25 lakh, 29%."""
+    out = {f"{value:,.0f}", str(round(value))}
+    if value >= 1000:
+        out |= {f"{value / 1000:.1f}".rstrip("0").rstrip(".") + "K", f"{round(value / 1000)}K"}
+    if value >= 100_000:
+        out.add(f"{value / 100_000:.2f} lakh")
+    if 0 < value <= 1:
+        out.add(f"{round(value * 100)}%")
+    return out
+
+
+def test_landing_numbers_come_from_the_saved_samples(client):
+    """Every figure on the landing page is tagged with the sample value it quotes. If the samples
+    are regenerated, this fails until the page is updated, so the page never shows stale data."""
+    parser = _FactParser()
+    parser.feed(client.get("/").text)
+    assert len(parser.facts) >= 30
+    for fact, text in parser.facts:
+        sample, _, path = fact.partition(":")
+        value = _resolve(sample, path)
+        if isinstance(value, int | float) and not isinstance(value, bool):
+            assert any(r in text for r in _renderings(value)), (fact, text, value)
+        else:
+            needle, haystack = text.casefold(), str(value).casefold()
+            assert needle and needle in haystack, (fact, text, value)

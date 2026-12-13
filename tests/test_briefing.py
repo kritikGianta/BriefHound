@@ -108,3 +108,28 @@ def test_fallback_draft_only_uses_evidence():
     assert all(not untraceable_numbers(i.finding, sources) for i in draft.insights)
     assert draft.hiring_outlook == "Competitive"
     assert draft.lead_skills == ["SQL", "Python"]
+
+
+def test_evidence_rows_carry_posting_ids_but_never_send_them_to_the_model():
+    from briefhound.schemas import PostingIndex
+
+    index = PostingIndex(
+        groups={"all": ["a", "b", "c"], "pay_disclosed": ["a"], "with_skills": ["a", "b"]},
+        skills={"SQL": ["a", "b"], "Python": ["b"]},
+    )
+    rows = {r.key: r for r in build_evidence(metrics(), SKILLS, 100, 80, index)}
+    assert rows["demand.relevant_postings"].posting_ids == ("a", "b", "c")
+    assert rows["pay.median"].posting_ids == ("a",)
+    assert rows["skill.sql"].posting_ids == ("a", "b")
+    assert rows["skills.coverage"].posting_ids == ("a", "b")
+    assert "posting_ids" not in rows["skill.sql"].as_dict()
+
+
+def test_skill_evidence_keys_keep_symbols_apart():
+    skills = [
+        SkillCount(skill="C", postings=3, share=0.3),
+        SkillCount(skill="C++", postings=2, share=0.2),
+        SkillCount(skill="C#", postings=1, share=0.1),
+    ]
+    keys = [r.key for r in build_evidence(metrics(), skills, 10, 10) if r.dimension == "skills"]
+    assert keys == ["skills.coverage", "skill.c", "skill.cpp", "skill.csharp"]
