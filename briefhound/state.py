@@ -46,6 +46,7 @@ class AgentState(TypedDict, total=False):
     search_plan: SearchPlan | None  # current plan; replaced when broadening
     plan_review: PlanReview | None  # outcome of the plan-approval pause, if it happened
     search_attempts: Annotated[list[SearchAttempt], operator.add]  # one entry per fetch round
+    search_exhausted: bool  # set by plan when a retry would only repeat an earlier search
     postings: list[Posting]  # every unique posting fetched so far; relevance applied on read
 
     # Analysis

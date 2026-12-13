@@ -44,13 +44,21 @@ if the user asked for a seniority.
 - location: the city or region to search; empty string searches the whole country.
 - country_code: ISO 3166-1 alpha-2, lowercase.
 - max_days_old: 30 unless told otherwise. target_postings: 100 to 200.
+- exclude_terms: up to 8 lowercase words or short phrases that, in a posting title, mean a \
+DIFFERENT job that the search words will also pull in. Think of jobs that share the role's main \
+word: "Registered Nurse" -> ["veterinary", "dental", "nursery", "student", "assistant"]; \
+"Software Engineer" -> ["civil", "mechanical", "electrical", "sales"]; "Data Analyst" -> \
+["data entry"]. Never include a word from the requested role or its title variants. Use an empty \
+list when the role is unambiguous. Never seniority or contract words ("senior", "principal", \
+"lead", "intern", "contract"): they change the level of a job, not the job.
 - rationale: one sentence."""
 
 BROADEN_ADDENDUM = """
 This is broadening attempt {attempt} of {max_retries}: earlier searches found too few relevant \
 postings (see history). Make the search wider while staying on the same occupation: keep the \
 earlier titles and add broader or more common ones, widen the location (city -> metro area or \
-state -> whole country with an empty location), and raise max_days_old (up to 90)."""
+state -> whole country with an empty location), and raise max_days_old (up to 90). Keep the \
+earlier exclude_terms."""
 
 FETCH_SYSTEM = """You gather job postings for a talent-market research agent by calling the \
 search_jobs tool. Execute the search plan: call search_jobs once per title variant (at most {max_calls} \
@@ -78,7 +86,10 @@ Write:
 - insights: 4-7 findings covering demand, compensation, skills and competition. Each finding is \
 one specific sentence quoting numbers from the evidence, with evidence_keys listing the table \
 keys it relies on. Skip a dimension if the evidence for it is empty.
-- recommended_title: the job title to advertise, chosen from titles seen in the data.
+- recommended_title: the job title to advertise for the requested role, chosen from titles seen \
+in the data. It must name the same job as the request: never a different job or specialism that \
+merely shares a word with it (for "Registered Nurse", not "Nurse Case Manager"). When unsure, use \
+the requested title.
 - title_rationale: one sentence.
 - lead_skills: 3-8 skills from the skills table to lead the job description with.
 - hiring_outlook: exactly one of Favourable, Competitive, Hard to fill:
@@ -89,7 +100,8 @@ time-to-hire or premium pay.
   Use the outlook signals provided. Job-board data shows demand, not candidate supply, so reason \
 from demand volume, freshness, employer spread and pay.
 - outlook_reason: one line citing the signals.
-If evidence is thin (few postings), say so plainly in the summary instead of overstating."""
+If evidence is thin (few postings, thin_evidence true in the signals), say so plainly in the \
+summary instead of overstating, and use the heuristic outlook."""
 
 
 def _qa_block(rounds: list[ClarificationRound]) -> str:
@@ -135,6 +147,7 @@ def plan_messages(
             "titles": a.plan.title_variants,
             "location": a.plan.location or "(whole country)",
             "max_days_old": a.plan.max_days_old,
+            "exclude_terms": a.plan.exclude_terms,
             "relevant_postings_found": a.relevant_total,
         }
         for a in attempts

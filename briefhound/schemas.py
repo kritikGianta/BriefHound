@@ -158,6 +158,14 @@ class SearchPlan(BaseModel):
     max_days_old: int = Field(description="Only postings newer than this many days (7 to 90).")
     target_postings: int = Field(description="How many unique postings to aim for (20 to 400).")
     rationale: str = Field(description="One sentence on why this plan fits the request.")
+    exclude_terms: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Up to 8 single words or short phrases that, when they appear in a posting title, "
+            "mean a different job from the one requested (for 'Registered Nurse': 'veterinary', "
+            "'dental', 'student'). Never a word from the requested role itself."
+        ),
+    )
 
     @field_validator("title_variants", mode="after")
     @classmethod
@@ -183,6 +191,16 @@ class SearchPlan(BaseModel):
     @classmethod
     def _days(cls, value: int) -> int:
         return _clamp(value, 7, 90)
+
+    @field_validator("exclude_terms", mode="before")
+    @classmethod
+    def _exclude(cls, value: object) -> list[str]:
+        if value is None:
+            return []
+        if isinstance(value, str):
+            value = value.split(",")
+        terms = [" ".join(str(t).casefold().split()) for t in value]
+        return _dedupe([t for t in terms if t], limit=8)
 
     @field_validator("target_postings", mode="after")
     @classmethod
@@ -406,6 +424,9 @@ class Recommendations(BaseModel):
     title_rationale: str
     salary_band: SalaryBand | None
     lead_skills: list[str]
+    lead_skills_note: str | None = Field(
+        default=None, description="Why no lead skills are recommended, when the list is empty."
+    )
 
 
 class RunNotes(BaseModel):

@@ -93,12 +93,19 @@ def test_plan_review_over_http_accepts_edited_fields(client):
     resumed = sse_events(
         client.post(
             f"/api/runs/{thread_id}/resume",
-            json={"answer": {"title_variants": ["Data Analyst", "BI Analyst"]}, "user_id": "web3"},
+            json={
+                "answer": {
+                    "title_variants": ["Data Analyst", "BI Analyst"],
+                    "exclude_terms": ["data entry"],
+                },
+                "user_id": "web3",
+            },
         )
     )
     brief = resumed[-1]["brief"]
     assert brief["run_notes"]["plan_review"]["changes"] == [
-        "Titles: Data Analyst -> Data Analyst, BI Analyst"
+        "Titles: Data Analyst -> Data Analyst, BI Analyst",
+        "Left out titles with: none -> data entry",
     ]
     assert all(insight["posting_ids"] for insight in brief["insights"])
 

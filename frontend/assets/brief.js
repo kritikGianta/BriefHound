@@ -76,12 +76,12 @@ export function renderBrief(brief, markdown, { threadId, sample } = {}) {
     {
       label: "Relevant postings",
       value: fmt(m.relevant_postings),
-      note: m.total_available ? `of ~${fmt(m.total_available)} the job boards report` : `${fmt(m.postings_fetched)} fetched`,
+      note: !m.relevant_postings ? `none of ${fmt(m.filtered_irrelevant || 0)} returned postings matched` : m.total_available ? `of ~${fmt(m.total_available)} the job boards report` : `${fmt(m.postings_fetched)} fetched`,
     },
     {
       label: "Median pay",
       value: salary.median ? moneyShort(salary.median, salary.currency) : "Not enough data",
-      note: salary.disclosed ? `per ${salary.period || "year"}, from ${fmt(salary.disclosed)} disclosed salaries` : "Too few postings disclose pay",
+      note: salary.disclosed ? `per ${salary.period || "year"}, from ${fmt(salary.disclosed)} disclosed salaries` : m.relevant_postings ? "Too few postings disclose pay" : "No matching postings",
     },
     {
       label: "Hiring employers",
@@ -114,7 +114,7 @@ export function renderBrief(brief, markdown, { threadId, sample } = {}) {
       "div",
       {},
       el("dt", { text: "Lead with" }),
-      el("dd", {}, (rec.lead_skills || []).length ? el("div", { class: "tags" }, rec.lead_skills.map((s) => el("span", { class: "tag", text: s }))) : "No skill was mentioned often enough"),
+      el("dd", {}, (rec.lead_skills || []).length ? el("div", { class: "tags" }, rec.lead_skills.map((s) => el("span", { class: "tag", text: s }))) : rec.lead_skills_note || "No skill was mentioned often enough"),
     ),
   );
 
@@ -163,6 +163,7 @@ export function renderBrief(brief, markdown, { threadId, sample } = {}) {
 const ROW_LABEL = {
   "demand.relevant_postings": "All relevant postings",
   "demand.market_size": "All relevant postings",
+  "demand.unmatched": "Matching postings",
   "demand.posted_last_7_days": "Posted in the last 7 days",
   "demand.posted_last_30_days": "Posted in the last 30 days",
   "competition.top_employers": "Top 5 employers",
@@ -286,7 +287,8 @@ function renderPay(s) {
   const root = $("#pay-chart");
   if (!s.median || s.minimum === null || s.maximum === null) {
     $("#pay-sub").textContent = "";
-    root.replaceChildren(el("p", { class: "empty", text: `Only ${fmt(s.disclosed || 0)} postings disclose pay, too few for a reliable range.` }));
+    const text = s.postings_considered ? `Only ${fmt(s.disclosed || 0)} postings disclose pay, too few for a reliable range.` : "No matching postings, so pay was not measured.";
+    root.replaceChildren(el("p", { class: "empty", text }));
     return;
   }
   const cur = s.currency;

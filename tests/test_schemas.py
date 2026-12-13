@@ -112,6 +112,26 @@ def test_plan_review_answers_approve_edit_or_fall_back():
     kept, review = apply_plan_review(plan, {"title_variants": []})
     assert kept == plan and review.approved_as_proposed and review.note
 
+    edited, review = apply_plan_review(plan, {"exclude_terms": ["Data Entry", "data entry"]})
+    assert edited.exclude_terms == ["data entry"]
+    assert review.changes == ["Left out titles with: none -> data entry"]
+
+
+def test_plan_exclusions_are_normalised():
+    base = dict(
+        title_variants=["Registered Nurse"],
+        location="",
+        country_code="gb",
+        max_days_old=30,
+        target_postings=100,
+        rationale="r",
+    )
+    assert SearchPlan(**base).exclude_terms == []
+    assert SearchPlan(**base, exclude_terms=None).exclude_terms == []
+    plan = SearchPlan(**base, exclude_terms=" Veterinary,DENTAL ,  dental,, student  nurse")
+    assert plan.exclude_terms == ["veterinary", "dental", "student nurse"]
+    assert len(SearchPlan(**base, exclude_terms=[f"w{i}" for i in range(12)]).exclude_terms) == 8
+
 
 def test_clarify_answers_are_recorded_without_the_option_hints():
     from briefhound.nodes import normalise_answer

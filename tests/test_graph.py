@@ -10,10 +10,10 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 
 from briefhound.jobs.http import ProviderError
-from briefhound.schemas import IntakeAssessment, MarketBrief
+from briefhound.schemas import IntakeAssessment, MarketBrief, SearchPlan
 from briefhound.state import checkpoint_serde
 from tests.conftest import run_config
-from tests.fakes import FakeProvider, FakeRouter, make_posting, unavailable
+from tests.fakes import FakeProvider, FakeRouter, default_brief, make_posting, unavailable
 
 
 def analyst_postings(count: int):
@@ -170,6 +170,9 @@ def test_niche_role_broadens_twice_then_reports_thin_evidence(make_graph):
     assert all(i.confidence == "Low" for i in brief.insights)
     assert any("Thin evidence" in c for c in brief.run_notes.caveats)
     assert brief.recommendations.salary_band is None
+    # Three postings cannot carry a demand-side outlook: the rule decides and says so.
+    assert brief.hiring_outlook == "Hard to fill"
+    assert brief.outlook_reason.startswith("Only 3 postings matched this role after 3 searches")
 
 
 def test_large_dataset_is_batched_and_skill_counts_merge_exactly(make_graph):
@@ -252,7 +255,13 @@ def test_all_providers_down_still_returns_an_honest_brief(make_graph):
     brief = state["brief"]
     assert brief.metrics.relevant_postings == 0
     assert len(state["search_attempts"]) == 3
-    assert any("Thin evidence" in c for c in brief.run_notes.caveats)
+    caveats = brief.run_notes.caveats
+    assert (
+        "No relevant postings after 3 search(es), so this brief has no market figures." in caveats
+    )
+    assert any(c.startswith("No job board answered: ") and "HTTP 500" in c for c in caveats)
+    assert brief.summary.endswith("Demand, pay and skills cannot be measured from this data.")
+    assert "- Not measured: no matching postings." in state["brief_markdown"]
 
 
 def test_all_llms_down_uses_deterministic_fallbacks(make_graph):
@@ -410,3 +419,161 @@ def test_every_insight_links_to_the_postings_it_counts(make_graph):
     for insight in brief.insights:
         cited = [i for key in insight.evidence_keys for i in table[key].posting_ids]
         assert set(insight.posting_ids) == set(cited)
+
+
+# --- Output quality fixes found in live runs -----------------------------------------------------
+
+
+def nurse_plan(exclude):
+    def plan(messages):
+        return SearchPlan(
+            title_variants=["Registered Nurse", "Staff Nurse"],
+            location="Manchester",
+            country_code="gb",
+            max_days_old=30,
+            target_postings=100,
+            rationale="test plan",
+            exclude_terms=exclude,
+        )
+
+    return plan
+
+
+def nurse_postings(query, page):
+    if page != 1 or query.title != "Registered Nurse":
+        return []
+    return (
+        [
+            make_posting(i, "Registered Nurse", description="SQL" if i < 2 else "Patient care")
+            for i in range(12)
+        ]
+        + [make_posting(100 + i, "Registered Veterinary Nurse") for i in range(4)]
+        + [make_posting(200 + i, "Dental Nurse") for i in range(3)]
+        + [
+            make_posting(300 + i, "Principal Registered Nurse", description="Patient care")
+            for i in range(2)
+        ]
+    )
+
+
+def test_plan_exclusions_keep_other_jobs_out_of_every_number(make_graph):
+    # "Staff Nurse" reduces to the single word "nurse", so without exclusions veterinary and
+    # dental nurses would count as registered nurses. "nurse" (the role's own word) and
+    # "principal" (a seniority, not a different job) are ignored as exclusions.
+    router = FakeRouter(plan=nurse_plan(["nurse", "principal", "veterinary", "dental"]))
+    graph, _ = make_graph(router=router, providers=[FakeProvider(postings_for=nurse_postings)])
+    state = graph.invoke({"request_text": "Registered Nurse, Manchester"}, run_config("nurse"))
+
+    brief = state["brief"]
+    assert brief.metrics.relevant_postings == 14
+    assert {ref.title for ref in brief.evidence} == {
+        "Registered Nurse",
+        "Principal Registered Nurse",
+    }
+    assert (
+        "Left out 7 postings whose titles name a different job (veterinary, dental)."
+        in brief.run_notes.caveats
+    )
+    assert any(e.message.startswith("Left out 7 postings") for e in state["run_log"])
+
+
+def test_title_and_lead_skills_are_only_recommended_when_the_data_supports_them(make_graph):
+    def off_role_brief(messages):
+        draft = default_brief(messages)
+        return draft.model_copy(
+            update={"recommended_title": "Nurse Case Manager", "title_rationale": "Common."}
+        )
+
+    router = FakeRouter(plan=nurse_plan(["veterinary", "dental"]), brief=off_role_brief)
+    graph, _ = make_graph(router=router, providers=[FakeProvider(postings_for=nurse_postings)])
+    state = graph.invoke({"request_text": "Registered Nurse, Manchester"}, run_config("title"))
+
+    rec = state["brief"].recommendations
+    assert rec.job_title == "Registered Nurse"
+    assert rec.title_rationale.startswith("The requested title: 14 of the 14 postings analysed")
+    # Only 2 of 14 postings name a skill: too few to tell a client what to lead with.
+    assert rec.lead_skills == []
+    assert rec.lead_skills_note == (
+        "Not recommended: only 2 of the 14 postings analysed name specific skills, too few to "
+        "rank them."
+    )
+    assert rec.lead_skills_note in state["brief_markdown"]
+
+
+def test_no_matching_postings_gives_an_honest_no_data_brief(make_graph):
+    # The job board returns welders, but none is an underwater welder.
+    provider = FakeProvider(
+        postings_for=lambda q, p: [make_posting(i, "Welder") for i in range(20)] if p == 1 else []
+    )
+    router = FakeRouter()
+    graph, _ = make_graph(router=router, providers=[provider])
+    state = graph.invoke({"request_text": "Underwater Welder, Bangalore"}, run_config("none"))
+
+    brief = state["brief"]
+    assert "BriefDraft" not in router.calls  # nothing for a model to write about
+    assert brief.metrics.relevant_postings == 0
+    assert brief.summary.startswith("No Underwater Welder postings were found in Bangalore")
+    assert [(i.finding, i.supporting_postings, i.confidence) for i in brief.insights] == [
+        (
+            "None of the 20 postings returned for the searched titles had a matching job title.",
+            0,
+            "Low",
+        )
+    ]
+    assert [row.key for row in brief.evidence_table] == [
+        "demand.relevant_postings",
+        "demand.unmatched",
+    ]
+    assert brief.hiring_outlook == "Hard to fill"
+    assert brief.outlook_reason.startswith("No postings matched this role after 3 searches")
+    rec = brief.recommendations
+    assert rec.job_title == "Underwater Welder" and rec.salary_band is None
+    assert rec.lead_skills_note == "Not recommended: no postings matched the role."
+    assert (
+        "- Relevant postings analysed: **0** (the job boards returned 20 postings for the "
+        "searched titles, none with a matching title)"
+    ) in state["brief_markdown"]
+
+
+def test_broadening_stops_when_a_retry_would_repeat_an_earlier_search(make_graph):
+    def widest_plan(messages):  # already the whole country over the longest window
+        return SearchPlan(
+            title_variants=["Underwater Welder"],
+            location="",
+            country_code="in",
+            max_days_old=90,
+            target_postings=100,
+            rationale="test plan",
+        )
+
+    provider = FakeProvider(
+        postings_for=lambda q, p: (
+            [make_posting(i, "Underwater Welder") for i in range(3)] if p == 1 else []
+        )
+    )
+    graph, _ = make_graph(router=FakeRouter(plan=widest_plan), providers=[provider])
+    state = graph.invoke({"request_text": "Underwater Welder, Bangalore"}, run_config("widest"))
+
+    assert len(state["search_attempts"]) == 1  # no repeated search
+    assert state["search_exhausted"] is True
+    assert len({query.title for query, _ in provider.calls}) == 1
+    assert any(e.message.startswith("No wider search left") for e in state["run_log"])
+    brief = state["brief"]
+    assert brief.metrics.relevant_postings == 3
+    assert any(
+        c.startswith("Stopped broadening after 1 search(es)") for c in brief.run_notes.caveats
+    )
+
+
+def test_the_analysis_limit_is_stated_in_the_brief(make_graph):
+    graph, _ = make_graph(
+        providers=[FakeProvider(postings_for=analyst_postings(30))], max_postings=20
+    )
+    state = graph.invoke({"request_text": "Data Analyst, Bangalore"}, run_config("cap"))
+
+    brief = state["brief"]
+    assert brief.metrics.relevant_postings == 20
+    assert (
+        "Analysed the first 20 of 30 relevant postings, the per-run limit (MAX_POSTINGS)."
+        in brief.run_notes.caveats
+    )

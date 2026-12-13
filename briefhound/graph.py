@@ -10,7 +10,10 @@ START -> recall -> intake -- clear --> plan -- review asked, first plan --> revi
 compute_metrics -- Send per batch --> analyze_batch (parallel) -> merge_skills
                 -> write_brief -> remember -> END
 
-frontend/app.html draws this graph by hand; tests/test_web.py checks it names the same nodes.
+plan also goes straight to compute_metrics when a retry would only repeat an earlier search.
+
+frontend/app.html draws this graph by hand; tests/test_web.py checks it has the same nodes and
+edges.
 """
 
 from langgraph.graph import END, START, StateGraph
@@ -45,7 +48,9 @@ def build_graph(deps: AgentDeps, checkpointer=None, store=None) -> CompiledState
     graph.add_edge("clarify", "intake")
     # Optional pause: the user approves or edits the first search plan before any API call.
     graph.add_conditional_edges(
-        "plan", nodes.route_after_plan, {"review_plan": "review_plan", "fetch": "fetch"}
+        "plan",
+        nodes.route_after_plan,
+        {"review_plan": "review_plan", "fetch": "fetch", "compute_metrics": "compute_metrics"},
     )
     graph.add_edge("review_plan", "fetch")
     # Decision 2: enough relevant postings, or broaden and fetch again (bounded retries)?

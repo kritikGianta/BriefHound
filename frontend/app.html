@@ -78,7 +78,7 @@
           <label class="switch">
             <input type="checkbox" id="review-plan" checked>
             <span class="switch__track" aria-hidden="true"></span>
-            <span><strong>Let me review the search plan</strong><small>The agent pauses before any job-board call so you can approve or edit the titles, location and date range.</small></span>
+            <span><strong>Let me review the search plan</strong><small>The agent pauses before any job-board call so you can approve or edit the titles, the jobs to leave out, the location and the date range.</small></span>
           </label>
 
           <button class="btn btn--dark btn--block btn--lg" type="submit" id="submit-btn">Scout the market</button>
@@ -127,6 +127,14 @@
             <div class="title-add">
               <input type="text" id="plan-title-input" maxlength="80" placeholder="Add a title, then press Enter" aria-label="Add a job title" autocomplete="off">
               <button type="button" class="btn btn--white" id="plan-title-add">Add</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="exclude-label">Leave out titles containing <small class="muted">(other jobs that share a word, up to 8)</small></span>
+            <ul class="title-list" id="plan-excludes" aria-labelledby="exclude-label"></ul>
+            <div class="title-add">
+              <input type="text" id="plan-exclude-input" maxlength="40" placeholder="Add a word, then press Enter" aria-label="Add a word to leave out" autocomplete="off">
+              <button type="button" class="btn btn--white" id="plan-exclude-add">Add</button>
             </div>
           </div>
           <div class="field-row">
@@ -185,7 +193,7 @@
                match the compiled StateGraph, so the drawing cannot drift from the code. -->
           <svg class="agraph" id="agent-graph" viewBox="0 0 340 566" role="img" aria-labelledby="graph-title graph-desc">
             <title id="graph-title">Agent graph</title>
-            <desc id="graph-desc">START, recall, intake, then clarify (a pause for questions) or plan. Plan goes to review_plan (an optional pause) or fetch. Fetch loops back to plan when too few postings are found, otherwise goes to compute_metrics, which sends batches to analyze_batch in parallel, then merge_skills, write_brief, remember and END.</desc>
+            <desc id="graph-desc">START, recall, intake, then clarify (a pause for questions) or plan. Plan goes to review_plan (an optional pause) or fetch. Fetch loops back to plan when too few postings are found, otherwise goes to compute_metrics; plan skips straight to compute_metrics when no wider search is left. Compute_metrics sends batches to analyze_batch in parallel, then merge_skills, write_brief, remember and END.</desc>
             <defs>
               <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0 0 L8 4 L0 8 z" class="ge-head"/>
@@ -203,6 +211,7 @@
               <path class="ge" data-edge="plan>fetch" d="M120 180 V202" marker-end="url(#arrow)"/>
               <path class="ge ge--loop" data-edge="fetch>plan" d="M58 217 C30 217 30 165 56 165" marker-end="url(#arrow)"/>
               <path class="ge" data-edge="fetch>compute_metrics" d="M120 232 V262" marker-end="url(#arrow)"/>
+              <path class="ge ge--loop" data-edge="plan>compute_metrics" d="M58 176 C26 176 6 184 6 204 V258 C6 272 22 277 56 277" marker-end="url(#arrow)"/>
               <path class="ge" data-edge="compute_metrics>analyze_batch" data-batch="0" d="M120 292 C120 306 59 306 59 322" marker-end="url(#arrow)"/>
               <path class="ge" data-edge="compute_metrics>analyze_batch" data-batch="1" d="M120 292 C120 306 170 306 170 322" marker-end="url(#arrow)"/>
               <path class="ge" data-edge="compute_metrics>analyze_batch" data-batch="2" d="M120 292 C120 306 281 306 281 322" marker-end="url(#arrow)"/>
@@ -215,7 +224,8 @@
               <path class="ge" data-edge="remember>__end__" d="M120 516 V532" marker-end="url(#arrow)"/>
             </g>
 
-            <text class="ge-label" x="8" y="194">too few</text>
+            <text class="ge-label" x="9" y="194">too few</text>
+            <text class="ge-label" x="12" y="252">nothing wider</text>
             <text class="ge-label" x="196" y="304">Send</text>
 
             <g class="gn gn--end" data-node="__start__"><rect x="96" y="6" width="48" height="18" rx="9"/><text x="120" y="18.5">START</text></g>

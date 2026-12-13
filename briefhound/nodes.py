@@ -18,7 +18,15 @@ from langgraph.types import Send, interrupt
 from pydantic import ValidationError
 
 from briefhound import briefing
-from briefhound.analytics import compute_market_metrics, dedupe, filter_relevant, index_postings
+from briefhound.analytics import (
+    compute_market_metrics,
+    dedupe,
+    excluded_term,
+    filter_relevant,
+    index_postings,
+    is_relevant,
+    title_tokens,
+)
 from briefhound.config import Settings
 from briefhound.jobs.countries import country_name, currency_for, to_country_code
 from briefhound.jobs.fx import FxRates
@@ -115,7 +123,7 @@ def normalise_answer(answer: object, questions: list[str]) -> str:
 
 
 APPROVALS = {"", "approve", "approved", "yes", "y", "ok", "okay", "looks good", "go", "run it"}
-PLAN_EDIT_FIELDS = ("title_variants", "location", "max_days_old")
+PLAN_EDIT_FIELDS = ("title_variants", "location", "max_days_old", "exclude_terms")
 
 
 def _titles(value: object) -> list[str]:
@@ -162,6 +170,11 @@ def apply_plan_review(plan: SearchPlan, answer: object) -> tuple[SearchPlan, Pla
         changes.append(f"Location: {old} -> {new}")
     if edited.max_days_old != plan.max_days_old:
         changes.append(f"Posted within: {plan.max_days_old} -> {edited.max_days_old} days")
+    if edited.exclude_terms != plan.exclude_terms:
+        old = ", ".join(plan.exclude_terms) or "none"
+        changes.append(
+            f"Left out titles with: {old} -> {', '.join(edited.exclude_terms) or 'none'}"
+        )
     if not changes:
         return plan, PlanReview(approved_as_proposed=True)
     return edited, PlanReview(approved_as_proposed=False, changes=changes)
@@ -212,8 +225,22 @@ def ensure_broader(new: SearchPlan, previous: SearchPlan, attempt: int) -> Searc
             "max_days_old": max(new.max_days_old, min(90, previous.max_days_old * 2)),
             "location": "" if attempt >= 2 else new.location,
             "target_postings": max(new.target_postings, previous.target_postings),
+            # A wider search must not let back in the jobs the first plan ruled out.
+            "exclude_terms": list(dict.fromkeys([*previous.exclude_terms, *new.exclude_terms]))[:8],
         }
     )
+
+
+def covered_by(plan: SearchPlan, earlier: SearchPlan) -> bool:
+    """True when an earlier search already asked the job boards for everything this plan would:
+    the same or fewer titles, in the same place (or the whole country), over no longer a window."""
+    same_titles = {t.casefold() for t in plan.title_variants} <= {
+        t.casefold() for t in earlier.title_variants
+    }
+    same_place = plan.country_code == earlier.country_code and (
+        not earlier.location or plan.location.casefold() == earlier.location.casefold()
+    )
+    return same_titles and same_place and plan.max_days_old <= earlier.max_days_old
 
 
 def search_variants(state: AgentState) -> list[str]:
@@ -225,9 +252,47 @@ def search_variants(state: AgentState) -> list[str]:
     return flat
 
 
+def search_exclusions(state: AgentState) -> list[str]:
+    """The current plan's exclusions, minus two kinds of mistake: terms that share a word with
+    the role or a searched title ('nurse' in a nurse search would throw away every posting), and
+    terms made only of seniority or contract words ('principal', 'senior', 'intern'), which
+    change the level of a job, not the job."""
+    plan = state.get("search_plan")
+    if not plan or not plan.exclude_terms:
+        return []
+    own: set[str] = set()
+    for variant in search_variants(state):
+        own |= title_tokens(variant)
+    return [t for t in plan.exclude_terms if title_tokens(t) and not title_tokens(t) & own]
+
+
 def relevant_postings(state: AgentState, limit: int | None = None) -> list[Posting]:
-    relevant = filter_relevant(state.get("postings") or [], search_variants(state))
+    relevant = filter_relevant(
+        state.get("postings") or [], search_variants(state), search_exclusions(state)
+    )
     return relevant[:limit] if limit else relevant
+
+
+def left_out(count: int) -> str:
+    if count == 1:
+        return "Left out 1 posting whose title names a different job"
+    return f"Left out {count} postings whose titles name a different job"
+
+
+def excluded_postings(state: AgentState) -> tuple[list[Posting], list[str]]:
+    """Postings whose title matched a searched title but named a different job, and the
+    exclusions that removed them (for the run log and the brief's caveats)."""
+    terms = search_exclusions(state)
+    if not terms:
+        return [], []
+    variants = search_variants(state)
+    dropped, used = [], []
+    for posting in state.get("postings") or []:
+        term = excluded_term(posting.title, terms)
+        if term and is_relevant(posting.title, variants):
+            dropped.append(posting)
+            used.append(term)
+    return dropped, list(dict.fromkeys(used))
 
 
 class AgentNodes:
@@ -400,6 +465,18 @@ class AgentNodes:
             )
         if attempts:
             plan = ensure_broader(plan, attempts[-1].plan, len(attempts))
+            if any(covered_by(plan, a.plan) for a in attempts):
+                last = attempts[-1].plan
+                where = last.location or f"all of {country_name(last.country_code)}"
+                message = (
+                    "No wider search left: earlier searches already covered these titles in "
+                    f"{where} for the last {last.max_days_old} days, so the agent continues with "
+                    f"the {attempts[-1].relevant_total} relevant postings found"
+                )
+                return {
+                    "search_exhausted": True,
+                    "run_log": [_event("plan", message, "warning", model)],
+                }
             label = (
                 f"Broadening search (retry {len(attempts)} of {self.settings.max_search_retries})"
             )
@@ -414,6 +491,8 @@ class AgentNodes:
     def route_after_plan(self, state: AgentState) -> str:
         """Pause for approval only on the first plan of a run that asked for it; broadened
         retries run without asking, so the user is interrupted at most once."""
+        if state.get("search_exhausted"):
+            return "compute_metrics"
         first_plan = not state.get("search_attempts")
         if state.get("review_plan") and first_plan and state.get("plan_review") is None:
             return "review_plan"
@@ -588,6 +667,24 @@ class AgentNodes:
         )
         batches = -(-len(postings) // self.settings.analysis_batch_size) if postings else 0
         events = [_event("analyze", message)]
+        dropped, terms = excluded_postings(state)
+        if dropped:
+            events.append(
+                _event(
+                    "analyze",
+                    f"{left_out(len(dropped))} ({', '.join(terms)})",
+                )
+            )
+        total = len(relevant_postings(state))
+        if total > len(postings):
+            events.append(
+                _event(
+                    "analyze",
+                    f"Analysing the first {len(postings)} of {total} relevant postings "
+                    "(per-run limit)",
+                    "warning",
+                )
+            )
         if batches:
             events.append(
                 _event(
@@ -714,12 +811,17 @@ class AgentNodes:
         attempts = state.get("search_attempts") or []
         caveats = []
         n = metrics.relevant_postings
-        if n < self.settings.min_relevant_postings:
+        if n == 0:
+            caveats.append(
+                f"No relevant postings after {len(attempts)} search(es), so this brief has no "
+                "market figures."
+            )
+        elif n < self.settings.min_relevant_postings:
             caveats.append(
                 f"Thin evidence: only {n} relevant postings after {len(attempts)} search(es), so "
                 "findings are directional only."
             )
-        if s.disclosed == 0:
+        if n and s.disclosed == 0:
             caveats.append("No postings disclosed pay, so no salary band is recommended.")
         elif s.disclosed < briefing.MIN_SALARIES_FOR_BAND:
             caveats.append(
@@ -757,8 +859,26 @@ class AgentNodes:
                 f"{len(fallback_batches)} skill batch(es) used keyword matching because "
                 "no language model was available."
             )
+        if attempts and not any(a.providers_used for a in attempts):
+            errors = [e for a in attempts for e in a.errors]
+            if errors:
+                caveats.append(f"No job board answered: {errors[0]}.")
         if any("budget" in e for a in attempts for e in a.errors):
             caveats.append("The per-run API call budget was reached, so the search stopped early.")
+        if state.get("search_exhausted"):
+            caveats.append(
+                f"Stopped broadening after {len(attempts)} search(es): the last one already "
+                "covered the widest search available, so another retry would only repeat it."
+            )
+        dropped, terms = excluded_postings(state)
+        if dropped:
+            caveats.append(f"{left_out(len(dropped))} ({', '.join(terms)}).")
+        total = len(relevant_postings(state))
+        if total > analysed:
+            caveats.append(
+                f"Analysed the first {analysed} of {total} relevant postings, the per-run limit "
+                "(MAX_POSTINGS)."
+            )
         return caveats
 
     def write_brief(self, state: AgentState) -> AgentState:
@@ -775,19 +895,27 @@ class AgentNodes:
         extra_sources = [state.get("request_text", ""), *titles]
         events = []
         model = None
+        searches = len(state.get("search_attempts") or [])
         try:
-            result = self.router.structured(
-                BriefDraft,
-                brief_messages(
-                    request.label(),
-                    [r.as_dict() for r in evidence],
-                    briefing.outlook_signals(metrics),
-                    titles,
-                    caveats,
-                ),
-                validate=briefing.draft_validator(evidence, extra_sources),
-            )
-            draft, model = result.value, result.model
+            if not postings:
+                # Nothing to describe: a model would only be dressing up zeros.
+                draft = briefing.no_data_draft(request, metrics, searches)
+                events.append(
+                    _event("brief", "No matching postings; wrote a no-data brief without the model")
+                )
+            else:
+                result = self.router.structured(
+                    BriefDraft,
+                    brief_messages(
+                        request.label(),
+                        [r.as_dict() for r in evidence],
+                        briefing.outlook_signals(metrics, self.settings.min_relevant_postings),
+                        titles,
+                        caveats,
+                    ),
+                    validate=briefing.draft_validator(evidence, extra_sources),
+                )
+                draft, model = result.value, result.model
         except LLMUnavailableError:
             draft = briefing.fallback_draft(request, metrics, evidence, skills, titles)
             caveats.append(
@@ -815,6 +943,12 @@ class AgentNodes:
             insights, _ = briefing.assemble_insights(
                 fallback, evidence, extra_sources, self.settings
             )
+
+        thin = briefing.thin_evidence_outlook(
+            metrics.relevant_postings, searches, searches > 1, self.settings.min_relevant_postings
+        )
+        if thin:
+            draft = draft.model_copy(update={"hiring_outlook": thin[0], "outlook_reason": thin[1]})
 
         notes = self._run_notes(state, analysed, caveats, model)
         brief = briefing.build_brief(

@@ -2,10 +2,15 @@ import pytest
 
 from briefhound.briefing import (
     build_evidence,
+    choose_title,
     confidence_for,
+    estimated_demand,
     fallback_draft,
     heuristic_outlook,
+    lead_skills_for,
+    outlook_signals,
     salary_band,
+    thin_evidence_outlook,
     untraceable_numbers,
 )
 from briefhound.config import Settings
@@ -133,3 +138,70 @@ def test_skill_evidence_keys_keep_symbols_apart():
     ]
     keys = [r.key for r in build_evidence(metrics(), skills, 10, 10) if r.dimension == "skills"]
     assert keys == ["skills.coverage", "skill.c", "skill.cpp", "skill.csharp"]
+
+
+def test_recommended_title_must_name_the_requested_job():
+    from tests.fakes import make_posting
+
+    postings = [make_posting(i, "Registered Nurse") for i in range(3)] + [
+        make_posting(9, "Nurse Case Manager")
+    ]
+    kept = choose_title("Senior Registered Nurse", " Most common. ", "Registered Nurse", postings)
+    assert kept == ("Senior Registered Nurse", "Most common.")
+    title, why = choose_title("Nurse Case Manager", "Common.", "Registered Nurse", postings)
+    assert title == "Registered Nurse"
+    assert why == (
+        "The requested title: 3 of the 4 postings analysed use it or a close variant, while "
+        "'Nurse Case Manager' describes a different job."
+    )
+
+
+def test_lead_skills_need_enough_postings_that_name_skills():
+    assert lead_skills_for(["SQL"], SKILLS, with_skills=80, analysed=100) == (
+        ["SQL", "Python"],
+        None,
+    )
+    assert lead_skills_for(["SQL"], SKILLS, with_skills=4, analysed=100) == (
+        [],
+        "Not recommended: only 4 of the 100 postings analysed name specific skills, too few to "
+        "rank them.",
+    )
+    assert lead_skills_for([], [], 0, 30)[1] == (
+        "Not recommended: none of the postings analysed name a specific skill."
+    )
+    assert lead_skills_for([], [], 0, 0)[1] == "Not recommended: no postings matched the role."
+
+
+def test_thin_evidence_decides_the_outlook_and_says_so():
+    assert thin_evidence_outlook(10, 1, False, 10) is None
+    assert thin_evidence_outlook(1, 1, False, 10) == (
+        "Hard to fill",
+        "Only 1 posting matched this role after 1 search: a rarely advertised, specialised "
+        "profile usually means a small talent pool and a long search (low confidence).",
+    )
+    outlook, reason = thin_evidence_outlook(0, 3, True, 10)
+    assert outlook == "Hard to fill"
+    assert reason.startswith("No postings matched this role after 3 searches, including broader")
+
+
+def test_job_board_totals_are_scaled_by_the_share_that_was_relevant():
+    m = metrics()
+    assert estimated_demand(m) == 480  # every fetched posting was relevant
+    m = m.model_copy(update={"filtered_irrelevant": 100})
+    assert estimated_demand(m) == 240  # half were off-topic, so half the board total
+    none = m.model_copy(update={"relevant_postings": 0, "filtered_irrelevant": 243})
+    assert estimated_demand(none) == 0
+    signals = outlook_signals(none, min_relevant=10)
+    assert signals["thin_evidence"] is True and signals["heuristic_outlook"] == "Hard to fill"
+
+
+def test_no_matching_postings_leave_no_misleading_evidence_rows():
+    m = metrics().model_copy(update={"relevant_postings": 0, "filtered_irrelevant": 243})
+    rows = build_evidence(m, [], 0, 0)
+    assert [(r.key, r.value) for r in rows] == [
+        ("demand.relevant_postings", "0 relevant postings analysed"),
+        (
+            "demand.unmatched",
+            "none of the 243 postings returned for the searched titles had a matching job title",
+        ),
+    ]

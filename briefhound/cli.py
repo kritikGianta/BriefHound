@@ -39,6 +39,7 @@ def _review_plan(plan: dict, scripted: str | None) -> str:
     print(f"  Titles:   {', '.join(plan['title_variants'])}")
     print(f"  Where:    {where}")
     print(f"  Posted:   last {plan['max_days_old']} days")
+    print(f"  Leave out titles with: {', '.join(plan.get('exclude_terms') or []) or 'nothing'}")
     print(f"  Why:      {plan.get('rationale', '')}")
     print("Press Enter to approve, or type replacement titles separated by commas.")
     if scripted is not None:

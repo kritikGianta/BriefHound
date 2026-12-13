@@ -88,9 +88,28 @@ def dedupe(postings: Iterable[Posting]) -> tuple[list[Posting], int]:
     return unique, total - len(unique)
 
 
-def is_relevant(title: str, variants: Iterable[str]) -> bool:
+def _words(text: str) -> list[str]:
+    return [_stem(t) for t in _norm(text).split()]
+
+
+def excluded_term(title: str, exclude: Iterable[str]) -> str | None:
+    """The first exclusion that appears in title as whole words ('dental' excludes 'Dental
+    Nurse' but not 'Accidental Damage Assessor'), or None."""
+    words = _words(title)
+    for term in exclude:
+        wanted = _words(term)
+        size = len(wanted)
+        if size and any(words[i : i + size] == wanted for i in range(len(words) - size + 1)):
+            return term
+    return None
+
+
+def is_relevant(title: str, variants: Iterable[str], exclude: Iterable[str] = ()) -> bool:
     """A posting is relevant if its title contains at least two thirds of the meaningful words
-    of any searched title variant ('Senior Data Analyst II' matches 'Data Analyst')."""
+    of any searched title variant ('Senior Data Analyst II' matches 'Data Analyst') and none of
+    the plan's exclusions ('Dental Nurse' is not a 'Registered Nurse')."""
+    if excluded_term(title, exclude):
+        return False
     posting_tokens = title_tokens(title)
     for variant in variants:
         wanted = title_tokens(variant)
@@ -99,9 +118,12 @@ def is_relevant(title: str, variants: Iterable[str]) -> bool:
     return False
 
 
-def filter_relevant(postings: Iterable[Posting], variants: Iterable[str]) -> list[Posting]:
+def filter_relevant(
+    postings: Iterable[Posting], variants: Iterable[str], exclude: Iterable[str] = ()
+) -> list[Posting]:
     variants = [v for v in variants if v]
-    return [p for p in postings if is_relevant(p.title, variants)]
+    exclude = list(exclude)
+    return [p for p in postings if is_relevant(p.title, variants, exclude)]
 
 
 # --- Salary ---------------------------------------------------------------------------------

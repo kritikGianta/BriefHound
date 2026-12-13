@@ -4,6 +4,7 @@ from briefhound.analytics import (
     compute_market_metrics,
     dedupe,
     employer_counts,
+    excluded_term,
     filter_relevant,
     is_relevant,
     recency_stats,
@@ -86,3 +87,17 @@ def test_compute_market_metrics_counts():
     assert metrics.total_available == 480
     assert metrics.salary.disclosed == 4
     assert metrics.sources == {"adzuna": 8}
+
+
+def test_exclusions_remove_other_jobs_that_share_a_word():
+    variants = ["Registered Nurse", "Staff Nurse"]  # "Staff Nurse" alone would match any nurse
+    exclude = ["veterinary", "dental", "data entry"]
+    assert is_relevant("Registered Nurse (Nights)", variants, exclude)
+    assert not is_relevant("Registered Veterinary Nurse", variants, exclude)
+    assert not is_relevant("Dental Nurse", variants, exclude)
+    assert is_relevant("Dental Nurse", variants)  # the problem the exclusions fix
+    # Whole words only, plural-insensitive, and phrases must appear in order.
+    assert excluded_term("Accidental Injury Nurse", exclude) is None
+    assert excluded_term("Student Nurses", ["student nurse"]) == "student nurse"
+    assert excluded_term("Data Entry Clerk", exclude) == "data entry"
+    assert excluded_term("Entry Level Data Analyst", exclude) is None

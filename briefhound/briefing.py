@@ -11,6 +11,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
+from briefhound.analytics import is_relevant
 from briefhound.config import Settings
 from briefhound.jobs.countries import country_name
 from briefhound.schemas import (
@@ -33,6 +34,8 @@ from briefhound.schemas import (
 )
 
 MIN_SALARIES_FOR_BAND = 3
+# Fewer postings than this naming any skill is an anecdote, not a basis for a job description.
+MIN_POSTINGS_FOR_LEAD_SKILLS = 5
 
 
 @dataclass(frozen=True)
@@ -117,6 +120,20 @@ def build_evidence(
     rows.append(
         EvidenceRow("demand.relevant_postings", "demand", f"{n} relevant postings analysed", n)
     )
+    if n == 0:
+        # Nothing matched: the job board's total and "0 of 0" pay rows would only mislead.
+        unmatched = metrics.filtered_irrelevant
+        if unmatched:
+            rows.append(
+                EvidenceRow(
+                    "demand.unmatched",
+                    "demand",
+                    f"none of the {unmatched} postings returned for the searched titles had a "
+                    "matching job title",
+                    0,
+                )
+            )
+        return rows
     if metrics.total_available:
         rows.append(
             EvidenceRow(
@@ -281,23 +298,57 @@ def untraceable_numbers(text: str, allowed_sources: list[str]) -> list[str]:
 # --- Outlook ----------------------------------------------------------------------------------
 
 
-def outlook_signals(metrics: MarketMetrics) -> dict:
+def estimated_demand(metrics: MarketMetrics) -> int:
+    """The job board's total counts every match for the search words, relevant or not. Scale it
+    by the share of fetched postings that were relevant, so 166 board matches of which none had
+    the right title count as no demand rather than as a busy market."""
+    n = metrics.relevant_postings
+    unique = n + metrics.filtered_irrelevant
+    if not metrics.total_available or not unique:
+        return n
+    return max(n, round(metrics.total_available * n / unique))
+
+
+def outlook_signals(metrics: MarketMetrics, min_relevant: int = 0) -> dict:
     rec = metrics.recency
     dated = metrics.relevant_postings - rec.unknown
     fresh = round(rec.within_7_days / dated, 2) if dated else None
     s = metrics.salary
     spread = round(s.p75 / s.p25, 2) if s.p25 and s.p75 and s.p25 > 0 else None
-    demand = metrics.total_available or metrics.relevant_postings
+    demand = estimated_demand(metrics)
+    thin = metrics.relevant_postings < min_relevant
     return {
         "relevant_postings": metrics.relevant_postings,
         "market_size_reported": metrics.total_available,
+        "estimated_relevant_market": demand,
         "share_posted_last_7_days": fresh,
         "distinct_employers": metrics.distinct_employers,
         "top5_employer_share": metrics.top5_employer_share,
         "salaries_disclosed": s.disclosed,
         "pay_p75_to_p25_ratio": spread,
-        "heuristic_outlook": heuristic_outlook(demand, fresh, metrics.distinct_employers),
+        "thin_evidence": thin,
+        "heuristic_outlook": (
+            "Hard to fill" if thin else heuristic_outlook(demand, fresh, metrics.distinct_employers)
+        ),
     }
+
+
+def thin_evidence_outlook(
+    relevant: int, searches: int, broadened: bool, min_relevant: int
+) -> tuple[Outlook, str] | None:
+    """Below min_relevant postings the demand signals are noise. A role that stays this rarely
+    advertised after broadening is a specialised profile, which is what Hard to fill describes
+    (scarce talent, long time-to-hire). The reason says plainly that the call is low-confidence."""
+    if relevant >= min_relevant:
+        return None
+    found = "No postings" if relevant == 0 else f"Only {relevant} posting" + "s" * (relevant != 1)
+    tries = f"{searches} search" + "es" * (searches != 1)
+    wider = ", including broader ones" if broadened else ""
+    return (
+        "Hard to fill",
+        f"{found} matched this role after {tries}{wider}: a rarely advertised, specialised "
+        "profile usually means a small talent pool and a long search (low confidence).",
+    )
 
 
 def heuristic_outlook(demand: int, fresh_share: float | None, distinct_employers: int) -> Outlook:
@@ -316,6 +367,42 @@ def heuristic_outlook(demand: int, fresh_share: float | None, distinct_employers
 def common_titles(postings: list[Posting], top: int = 5) -> list[str]:
     counts = Counter(" ".join(p.title.split()) for p in postings)
     return [title for title, _ in counts.most_common(top)]
+
+
+def choose_title(
+    proposed: str, rationale: str, role: str | None, postings: list[Posting]
+) -> tuple[str, str]:
+    """Keep the model's title only if it names the requested job. The most common title in the
+    data can be a different job that shares a word ('Nurse Case Manager' for 'Registered Nurse');
+    advertising that would mislead the client, so fall back to the requested title."""
+    proposed = proposed.strip()
+    if not role or is_relevant(proposed, [role]):
+        return proposed, rationale.strip()
+    using = sum(1 for p in postings if is_relevant(p.title, [role]))
+    if postings:
+        why = (
+            f"The requested title: {using} of the {len(postings)} postings analysed use it or a "
+            f"close variant, while '{proposed}' describes a different job."
+        )
+    else:
+        why = "The requested title; no matching postings were found to compare it with."
+    return role, why
+
+
+def lead_skills_for(
+    requested: list[str], skills: list[SkillCount], with_skills: int, analysed: int
+) -> tuple[list[str], str | None]:
+    """Lead skills only when enough postings name skills to rank them; otherwise say why not."""
+    if with_skills < MIN_POSTINGS_FOR_LEAD_SKILLS:
+        if not analysed:
+            return [], "Not recommended: no postings matched the role."
+        if not with_skills:
+            return [], "Not recommended: none of the postings analysed name a specific skill."
+        return [], (
+            f"Not recommended: only {with_skills} of the {analysed} postings analysed name "
+            "specific skills, too few to rank them."
+        )
+    return pick_lead_skills(requested, skills), None
 
 
 def draft_validator(evidence: list[EvidenceRow], extra_sources: list[str]):
@@ -446,6 +533,45 @@ def fallback_draft(
     )
 
 
+def no_data_draft(request: HiringRequest, metrics: MarketMetrics, searches: int) -> BriefDraft:
+    """The brief when nothing matched: say so plainly instead of asking a model to dress up
+    zeros. The outlook is set afterwards by thin_evidence_outlook."""
+    role = request.role or "matching"
+    where = request.location or country_name(request.country_code)
+    unmatched = metrics.filtered_irrelevant
+    tries = f"{searches} search" + "es" * (searches != 1)
+    returned = (
+        f"The job boards returned {unmatched} postings for the searched titles, but none had a "
+        "matching job title."
+        if unmatched
+        else "The job boards returned no postings for the searched titles."
+    )
+    finding = (
+        f"None of the {unmatched} postings returned for the searched titles had a matching job "
+        "title."
+        if unmatched
+        else "The job boards returned no postings for the searched titles."
+    )
+    return BriefDraft(
+        summary=(
+            f"No {role} postings were found in {where} after {tries}. {returned} Demand, pay and "
+            "skills cannot be measured from this data."
+        ),
+        insights=[
+            {
+                "dimension": "demand",
+                "finding": finding,
+                "evidence_keys": ["demand.unmatched" if unmatched else "demand.relevant_postings"],
+            }
+        ],
+        recommended_title=request.role or "Unknown",
+        title_rationale="The requested title; no matching postings were found to compare it with.",
+        lead_skills=[],
+        hiring_outlook="Hard to fill",
+        outlook_reason="No matching postings.",
+    )
+
+
 def build_brief(
     *,
     request: HiringRequest,
@@ -462,6 +588,10 @@ def build_brief(
 ) -> MarketBrief:
     location = request.location or country_name(request.country_code)
     pay = index.annual_pay if index else {}
+    title, title_why = choose_title(
+        draft.recommended_title, draft.title_rationale, request.role, postings
+    )
+    lead, lead_note = lead_skills_for(draft.lead_skills, skills, skill_coverage, len(postings))
     return MarketBrief(
         role=request.role or request_text,
         location=location,
@@ -469,10 +599,11 @@ def build_brief(
         summary=draft.summary.strip(),
         insights=insights,
         recommendations=Recommendations(
-            job_title=draft.recommended_title.strip(),
-            title_rationale=draft.title_rationale.strip(),
+            job_title=title,
+            title_rationale=title_why,
             salary_band=salary_band(metrics),
-            lead_skills=pick_lead_skills(draft.lead_skills, skills),
+            lead_skills=lead,
+            lead_skills_note=lead_note,
         ),
         hiring_outlook=draft.hiring_outlook,
         outlook_reason=draft.outlook_reason.strip(),

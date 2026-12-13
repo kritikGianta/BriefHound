@@ -51,13 +51,20 @@ def render_markdown(brief: MarketBrief) -> str:
         )
     else:
         lines.append("- **Salary band:** not recommended — too few postings disclose pay.")
-    lines.append(f"- **Lead the job description with:** {', '.join(rec.lead_skills) or 'n/a'}")
+    lead = ", ".join(rec.lead_skills) or rec.lead_skills_note or "n/a"
+    lines.append(f"- **Lead the job description with:** {lead}")
 
     lines += ["", "## Market data", "", "### Demand", ""]
-    lines.append(
-        f"- Relevant postings analysed: **{m.relevant_postings}**"
-        + (f" (job board reports ~{m.total_available:,} matches)" if m.total_available else "")
-    )
+    if m.relevant_postings:
+        board = f" (job board reports ~{m.total_available:,} matches)" if m.total_available else ""
+    elif m.filtered_irrelevant:
+        board = (
+            f" (the job boards returned {m.filtered_irrelevant} postings for the searched titles, "
+            "none with a matching title)"
+        )
+    else:
+        board = ""
+    lines.append(f"- Relevant postings analysed: **{m.relevant_postings}**{board}")
     r = m.recency
     dated = m.relevant_postings - r.unknown
     if dated:
@@ -76,10 +83,13 @@ def render_markdown(brief: MarketBrief) -> str:
         )
 
     lines += ["", "### Compensation", ""]
-    lines.append(
-        f"- Postings disclosing pay: {s.disclosed} of {m.relevant_postings} "
-        f"({pct(s.disclosed, m.relevant_postings)})"
-    )
+    if m.relevant_postings:
+        lines.append(
+            f"- Postings disclosing pay: {s.disclosed} of {m.relevant_postings} "
+            f"({pct(s.disclosed, m.relevant_postings)})"
+        )
+    else:
+        lines.append("- Not measured: no matching postings.")
     if s.median is not None:
         lines.append(f"- Median: **{money(s.median, ccy)}** per year")
         lines.append(f"- Middle 50%: {money(s.p25, ccy)} – {money(s.p75, ccy)} per year")

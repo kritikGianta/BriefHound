@@ -274,44 +274,95 @@ $("#clarify-form").addEventListener("submit", (e) => {
 $("#skip-clarify").addEventListener("click", () => resumeRun("no preference", "Going with sensible defaults…"));
 
 // ---------------------------------------------------------------------------------------------
-// Plan review: approve as proposed, or edit titles, location and date range
+// Plan review: approve as proposed, or edit titles, exclusions, location and date range
 
-const MAX_TITLES = 5;
 let proposed = null; // the plan as the agent proposed it
-let titles = [];
 
-function renderTitles() {
-  $("#plan-titles").replaceChildren(
-    ...titles.map((title, i) =>
-      el(
-        "li",
-        { class: "title-pill" },
-        el("span", { text: title }),
-        el("button", {
-          type: "button",
-          class: "title-pill__x",
-          "aria-label": `Remove ${title}`,
-          text: "×",
-          onclick: () => {
-            titles.splice(i, 1);
-            renderTitles();
-            syncPlanButton();
-          },
-        }),
+// An editable list of pills with an "add" field: used for job titles and for exclusions.
+function chipList({ list, input, button, max, noun, placeholder, clean }) {
+  let items = [];
+  const render = () => {
+    $(list).replaceChildren(
+      ...items.map((item, i) =>
+        el(
+          "li",
+          { class: "title-pill" },
+          el("span", { text: item }),
+          el("button", {
+            type: "button",
+            class: "title-pill__x",
+            "aria-label": `Remove ${item}`,
+            text: "×",
+            onclick: () => {
+              items.splice(i, 1);
+              render();
+              syncPlanButton();
+            },
+          }),
+        ),
       ),
-    ),
-  );
-  const full = titles.length >= MAX_TITLES;
-  $("#plan-title-input").disabled = full;
-  $("#plan-title-add").disabled = full;
-  $("#plan-title-input").placeholder = full ? "Five titles is the maximum" : "Add a title, then press Enter";
+    );
+    const full = items.length >= max;
+    $(input).disabled = full;
+    $(button).disabled = full;
+    $(input).placeholder = full ? `${max} is the maximum` : placeholder;
+  };
+  const add = () => {
+    const field = $(input);
+    const value = clean(field.value);
+    if (!value) return;
+    if (items.some((t) => t.toLowerCase() === value.toLowerCase())) {
+      toast(`That ${noun} is already in the plan`);
+    } else if (items.length < max) {
+      items.push(value);
+      render();
+      syncPlanButton();
+    }
+    field.value = "";
+    field.focus();
+  };
+  $(button).addEventListener("click", add);
+  $(input).addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      add();
+    }
+  });
+  return {
+    get: () => [...items],
+    set: (values) => {
+      items = [...(values || [])];
+      render();
+    },
+  };
 }
+
+const titles = chipList({
+  list: "#plan-titles",
+  input: "#plan-title-input",
+  button: "#plan-title-add",
+  max: 5,
+  noun: "title",
+  placeholder: "Add a title, then press Enter",
+  clean: (v) => v.trim().replace(/\s+/g, " "),
+});
+const excludes = chipList({
+  list: "#plan-excludes",
+  input: "#plan-exclude-input",
+  button: "#plan-exclude-add",
+  max: 8,
+  noun: "word",
+  placeholder: "Add a word, then press Enter",
+  clean: (v) => v.trim().replace(/\s+/g, " ").toLowerCase(),
+});
+
+const sameList = (a, b) => a.length === b.length && a.every((t, i) => t === b[i]);
 
 function planEdits() {
   if (!proposed) return {};
   const edits = {};
-  const sameTitles = titles.length === proposed.title_variants.length && titles.every((t, i) => t === proposed.title_variants[i]);
-  if (!sameTitles) edits.title_variants = [...titles];
+  if (!sameList(titles.get(), proposed.title_variants)) edits.title_variants = titles.get();
+  if (!sameList(excludes.get(), proposed.exclude_terms || [])) edits.exclude_terms = excludes.get();
   const location = $("#plan-location").value.trim();
   if (location !== (proposed.location || "")) edits.location = location;
   const days = Number($("#plan-days").value);
@@ -327,8 +378,8 @@ function syncPlanButton() {
 }
 
 function fillPlan(plan) {
-  titles = [...plan.title_variants];
-  renderTitles();
+  titles.set(plan.title_variants);
+  excludes.set(plan.exclude_terms);
   $("#plan-location").value = plan.location || "";
   $("#plan-location").placeholder = `Leave empty to search all of ${plan.country || "the country"}`;
   const days = $("#plan-days");
@@ -353,35 +404,13 @@ function showPlanReview(event) {
   $("#plan-submit").focus({ preventScroll: true });
 }
 
-function addTitle() {
-  const field = $("#plan-title-input");
-  const title = field.value.trim().replace(/\s+/g, " ");
-  if (!title) return;
-  if (titles.some((t) => t.toLowerCase() === title.toLowerCase())) {
-    toast("That title is already in the plan");
-  } else if (titles.length < MAX_TITLES) {
-    titles.push(title);
-    renderTitles();
-    syncPlanButton();
-  }
-  field.value = "";
-  field.focus();
-}
-
-$("#plan-title-add").addEventListener("click", addTitle);
-$("#plan-title-input").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    addTitle();
-  }
-});
 $("#plan-location").addEventListener("input", syncPlanButton);
 $("#plan-days").addEventListener("change", syncPlanButton);
 $("#plan-reset").addEventListener("click", () => proposed && fillPlan(proposed));
 
 $("#plan-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  if (!titles.length) {
+  if (!titles.get().length) {
     $("#plan-error").textContent = "Keep at least one job title to search.";
     $("#plan-error").hidden = false;
     return;
