@@ -5,6 +5,7 @@
 
 # Local-only docs and assessment material
 HISTORY.md
+PROCESS.md
 *.pdf
 
 # Runtime data (SQLite cache, checkpoints, store)

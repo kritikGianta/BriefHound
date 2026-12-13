@@ -12,6 +12,8 @@ __pycache__/
 venv/
 .pytest_cache/
 .ruff_cache/
+.github/
+PROCESS.md
 .vscode/
 .idea/
 Dockerfile

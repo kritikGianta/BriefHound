@@ -12,18 +12,18 @@ services:
     environment:
       DATA_DIR: /app/data
     ports:
-      - "8501:8501"
+      - "8000:8000"
     volumes:
       - briefhound-data:/app/data
     restart: unless-stopped
     develop:
       watch:
+        - action: sync+restart
+          path: ./briefhound
+          target: /app/briefhound
         - action: sync
-          path: .
-          target: /app
-          ignore:
-            - data/
-            - .git/
+          path: ./frontend
+          target: /app/frontend
         - action: rebuild
           path: requirements.txt
 

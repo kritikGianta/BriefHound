@@ -15,3 +15,5 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+# Line length is enforced by `ruff format`; long string literals are left intact on purpose.
+ignore = ["E501"]
