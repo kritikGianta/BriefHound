@@ -1,3 +1,4 @@
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
@@ -62,6 +63,9 @@ class Settings(BaseSettings):
     analysis_concurrency: int = Field(default=4, ge=1, le=16)
     max_postings: int = Field(default=400, ge=10)
     rate_limit_runs_per_minute: int = Field(default=6, ge=1)
+    # Sites allowed to show the app in a frame: "'none'" (default), or https origins separated by
+    # spaces, e.g. "https://huggingface.co" so a Hugging Face Space page can embed it.
+    frame_ancestors: str = "'none'"
     confidence_high_min: int = Field(default=25, ge=2)
     confidence_medium_min: int = Field(default=10, ge=1)
 
@@ -86,6 +90,19 @@ class Settings(BaseSettings):
         if unknown:
             raise ValueError(f"Unknown job providers: {sorted(unknown)}")
         return providers
+
+    @field_validator("frame_ancestors")
+    @classmethod
+    def _check_frame_ancestors(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if value in ("", "'none'", "none"):
+            return "'none'"
+        origin = re.compile(r"https://(\*\.)?[A-Za-z0-9.-]+(:\d{1,5})?")
+        if not all(origin.fullmatch(part) for part in value.split(" ")):
+            raise ValueError(
+                "frame_ancestors must be 'none' or https:// origins separated by spaces"
+            )
+        return value
 
     @field_validator("confidence_medium_min")
     @classmethod

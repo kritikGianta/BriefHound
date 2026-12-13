@@ -147,6 +147,18 @@ def test_security_headers_and_graph(client):
     assert "clarify" in client.get("/api/graph").text
 
 
+def test_framing_is_blocked_unless_a_site_is_allowed(client):
+    page = client.get("/")
+    assert page.headers["x-frame-options"] == "DENY"
+    assert "frame-ancestors 'none'" in page.headers["content-security-policy"]
+
+    # A Hugging Face Space shows the app in a frame on huggingface.co.
+    client.app.state.frame_ancestors = "https://huggingface.co"
+    page = client.get("/")
+    assert "x-frame-options" not in page.headers
+    assert "frame-ancestors https://huggingface.co" in page.headers["content-security-policy"]
+
+
 def test_frontend_is_served_with_csp_safe_assets(client):
     page = client.get("/")
     assert page.status_code == 200

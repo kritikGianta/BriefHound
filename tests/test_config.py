@@ -76,3 +76,14 @@ def test_missing_keys_names_what_stops_a_search():
         jobs_providers="adzuna",
     )
     assert len(unused.missing_keys()) == 2
+
+
+def test_frame_ancestors_accepts_only_https_origins():
+    assert Settings(_env_file=None).frame_ancestors == "'none'"
+    allowed = Settings(
+        _env_file=None, frame_ancestors=" https://huggingface.co  https://*.hf.space "
+    )
+    assert allowed.frame_ancestors == "https://huggingface.co https://*.hf.space"
+    for bad in ("*", "http://example.com", "https://a.com; script-src *", "javascript:alert(1)"):
+        with pytest.raises(ValidationError):
+            Settings(_env_file=None, frame_ancestors=bad)
