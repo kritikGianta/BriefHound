@@ -1,0 +1,14 @@
+[server]
+headless = true
+fileWatcherType = "poll"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#FAFAFB"
+secondaryBackgroundColor = "#F1F2F6"
+textColor = "#111827"
+font = "sans serif"

@@ -1,0 +1,31 @@
+name: briefhound
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        INSTALL_DEV: "true"
+    image: briefhound:latest
+    container_name: briefhound
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+    ports:
+      - "8501:8501"
+    volumes:
+      - briefhound-data:/app/data
+    restart: unless-stopped
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - data/
+            - .git/
+        - action: rebuild
+          path: requirements.txt
+
+volumes:
+  briefhound-data:
