@@ -1,20 +1,20 @@
 {
   "request": "Data Analyst, Bangalore",
-  "started_at": "2026-12-13T07:52:45.530076+00:00",
+  "started_at": "2026-12-13T14:40:47.323027+00:00",
   "clarifications": [],
   "progress": [
     "Loaded saved preferences: country_code=in",
     "Request understood: Data Analyst, Bangalore",
-    "Search plan ready: Data Analyst, Business Data Analyst, BI Analyst, Analytics Analyst in Bangalore, last 30 days",
-    "Search 1: 4 tool call(s) via adzuna; 140 postings fetched (0 API call(s), 4 from cache); 74 relevant unique so far",
-    "Computed metrics for 74 relevant postings: 66 employers, median INR 1,525,000/yr from 6 disclosed salaries",
+    "Search plan ready: Data Analyst, Business Data Analyst, BI Analyst, Analytics Analyst, Data Analytics Specialist in Bangalore, last 30 days",
+    "Search 1: 5 tool call(s) via adzuna; 147 postings fetched (0 API call(s), 5 from cache); 78 relevant unique so far",
+    "Computed metrics for 78 relevant postings: 68 employers, median INR 1,525,000/yr from 6 disclosed salaries",
     "Extracting skills in 2 parallel batch(es) of up to 50",
-    "Batch 2: skills extracted for 24 postings",
+    "Batch 2: skills extracted for 28 postings",
     "Batch 1: skills extracted for 50 postings",
-    "Skills mentioned in 23 of 74 postings; top: Business Intelligence (6), AI (4), Data Modeling (3), SQL (3), ETL (2)",
+    "Skills mentioned in 21 of 78 postings; top: SQL (5), Data Modeling (4), Python (4), ETL (2), Salesforce (2)",
     "Brief ready: outlook Competitive, 4 insights",
     "Saved preferences for future runs"
   ],
-  "thread_id": "0259d15304df4221bd4cce2cb1ccb146",
-  "finished_at": "2026-12-13T07:52:56.102845+00:00"
+  "thread_id": "c06df9e514624b9ebef3ea79613326f0",
+  "finished_at": "2026-12-13T14:40:56.166159+00:00"
 }

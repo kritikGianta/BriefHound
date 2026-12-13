@@ -1,53 +1,244 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-13T07:52:56.062314Z",
-  "summary": "The talent market for Data Analyst in Bangalore features 74 relevant postings analysed out of 201 matching postings reported by the job board. With 66 distinct employers competing for talent, hiring activity remains active as all 74 postings were published in the last 30 days.",
+  "generated_at": "2026-12-13T14:40:56.108006Z",
+  "summary": "The market for Data Analyst roles in Bangalore shows active demand with 78 relevant postings analyzed out of 201 matching postings reported by the job board. Hiring activity is distributed across 68 distinct employers, indicating broad market participation without single-employer dominance.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "Out of 74 relevant postings analysed, 27 were posted in the last 7 days representing 36% of dated postings.",
+      "finding": "Out of 78 relevant postings analyzed, 25 postings (32%) were posted in the last 7 days.",
       "confidence": "High",
-      "supporting_postings": 74,
+      "supporting_postings": 78,
       "evidence_keys": [
         "demand.relevant_postings",
         "demand.posted_last_7_days"
+      ],
+      "posting_ids": [
+        "adzuna:5988869393",
+        "adzuna:5996767200",
+        "adzuna:5989783492",
+        "adzuna:5987239980",
+        "adzuna:5972370915",
+        "adzuna:5982300432",
+        "adzuna:5964774530",
+        "adzuna:6000805227",
+        "adzuna:6002220974",
+        "adzuna:6002218969",
+        "adzuna:5972408749",
+        "adzuna:5979238099",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:5987233012",
+        "adzuna:5996252513",
+        "adzuna:5997996462",
+        "adzuna:5991319463",
+        "adzuna:5986177203",
+        "adzuna:5970531286",
+        "adzuna:5994548741",
+        "adzuna:5973111570",
+        "adzuna:5990723811",
+        "adzuna:5964494066",
+        "adzuna:5983333533",
+        "adzuna:6000814523",
+        "adzuna:6000805333",
+        "adzuna:5975254354",
+        "adzuna:5964782207",
+        "adzuna:5988869388",
+        "adzuna:5993508417",
+        "adzuna:6001429083",
+        "adzuna:5967974292",
+        "adzuna:5996926719",
+        "adzuna:5993596793",
+        "adzuna:5972595057",
+        "adzuna:5970562569",
+        "adzuna:5987835937",
+        "adzuna:5986479610",
+        "adzuna:5989786317",
+        "adzuna:5993356835",
+        "adzuna:5996255177",
+        "adzuna:5988271203",
+        "adzuna:5984919007",
+        "adzuna:5985833675",
+        "adzuna:5965395340",
+        "adzuna:5989807319",
+        "adzuna:5986169743",
+        "adzuna:5989225523",
+        "adzuna:5990725079",
+        "adzuna:5990727962",
+        "adzuna:5990725336",
+        "adzuna:6002221089",
+        "adzuna:5992088765",
+        "adzuna:5969568913",
+        "adzuna:5981754922",
+        "adzuna:5984060008",
+        "adzuna:5984346104",
+        "adzuna:5984346046",
+        "adzuna:5986478519",
+        "adzuna:5991326024",
+        "adzuna:5979863810",
+        "adzuna:5970540866",
+        "adzuna:5967963685",
+        "adzuna:5989225268",
+        "adzuna:5989799311",
+        "adzuna:6001440839",
+        "adzuna:5984617951",
+        "adzuna:5981042737",
+        "adzuna:5973090724",
+        "adzuna:6000805352",
+        "adzuna:5985725041",
+        "adzuna:5979231708",
+        "adzuna:5990728580",
+        "adzuna:5970557610",
+        "adzuna:5983333856",
+        "adzuna:5997830362",
+        "adzuna:5995666742"
       ]
     },
     {
       "dimension": "competition",
-      "finding": "There are 66 distinct employers across 74 postings that name an employer, with the top 5 employers accounting for 11 postings or 15%.",
+      "finding": "There are 68 distinct employers across 78 postings that name an employer, with the top 5 employers accounting for 11 of 78 postings (14%).",
       "confidence": "High",
-      "supporting_postings": 74,
+      "supporting_postings": 78,
       "evidence_keys": [
         "competition.distinct_employers",
         "competition.top5_share"
+      ],
+      "posting_ids": [
+        "adzuna:5988869393",
+        "adzuna:5996767200",
+        "adzuna:5989783492",
+        "adzuna:5987239980",
+        "adzuna:5972370915",
+        "adzuna:5982300432",
+        "adzuna:5964774530",
+        "adzuna:6000805227",
+        "adzuna:6002220974",
+        "adzuna:6002218969",
+        "adzuna:5972408749",
+        "adzuna:5979238099",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:5987233012",
+        "adzuna:5996252513",
+        "adzuna:5997996462",
+        "adzuna:5991319463",
+        "adzuna:5986177203",
+        "adzuna:5970531286",
+        "adzuna:5994548741",
+        "adzuna:5973111570",
+        "adzuna:5990723811",
+        "adzuna:5964494066",
+        "adzuna:5983333533",
+        "adzuna:6000814523",
+        "adzuna:6000805333",
+        "adzuna:5975254354",
+        "adzuna:5964782207",
+        "adzuna:5988869388",
+        "adzuna:5993508417",
+        "adzuna:6001429083",
+        "adzuna:5967974292",
+        "adzuna:5996926719",
+        "adzuna:5993596793",
+        "adzuna:5972595057",
+        "adzuna:5970562569",
+        "adzuna:5987835937",
+        "adzuna:5986479610",
+        "adzuna:5989786317",
+        "adzuna:5993356835",
+        "adzuna:5996255177",
+        "adzuna:5988271203",
+        "adzuna:5984919007",
+        "adzuna:5985833675",
+        "adzuna:5965395340",
+        "adzuna:5989807319",
+        "adzuna:5986169743",
+        "adzuna:5989225523",
+        "adzuna:5990725079",
+        "adzuna:5990727962",
+        "adzuna:5990725336",
+        "adzuna:6002221089",
+        "adzuna:5992088765",
+        "adzuna:5969568913",
+        "adzuna:5981754922",
+        "adzuna:5984060008",
+        "adzuna:5984346104",
+        "adzuna:5984346046",
+        "adzuna:5986478519",
+        "adzuna:5991326024",
+        "adzuna:5979863810",
+        "adzuna:5970540866",
+        "adzuna:5967963685",
+        "adzuna:5989225268",
+        "adzuna:5989799311",
+        "adzuna:6001440839",
+        "adzuna:5984617951",
+        "adzuna:5981042737",
+        "adzuna:5973090724",
+        "adzuna:6000805352",
+        "adzuna:5985725041",
+        "adzuna:5979231708",
+        "adzuna:5990728580",
+        "adzuna:5970557610",
+        "adzuna:5983333856",
+        "adzuna:5997830362",
+        "adzuna:5995666742"
       ]
     },
     {
       "dimension": "compensation",
-      "finding": "Pay is disclosed in only 6 of 74 postings, with a median disclosed pay of INR 1,525,000 per year.",
+      "finding": "Only 6 of 78 postings (8%) disclose pay, showing a median disclosed pay of INR 1,525,000 per year.",
       "confidence": "Low",
       "supporting_postings": 6,
       "evidence_keys": [
         "pay.disclosure",
         "pay.median"
+      ],
+      "posting_ids": [
+        "adzuna:5987233012",
+        "adzuna:5997996462",
+        "adzuna:5964494066",
+        "adzuna:5967974292",
+        "adzuna:5993596793",
+        "adzuna:5981042737"
       ]
     },
     {
       "dimension": "skills",
-      "finding": "Business Intelligence is requested in 6 of 23 postings that name skills, making it the most frequently demanded skill at 26%.",
+      "finding": "SQL is requested in 5 of 21 postings that name skills (24%), making it the most frequently requested skill.",
       "confidence": "Medium",
-      "supporting_postings": 23,
+      "supporting_postings": 21,
       "evidence_keys": [
-        "skill.business_intelligence",
+        "skill.sql",
         "skills.coverage"
+      ],
+      "posting_ids": [
+        "adzuna:5996767200",
+        "adzuna:6000805227",
+        "adzuna:5993596793",
+        "adzuna:5970557610",
+        "adzuna:5983333856",
+        "adzuna:5964774530",
+        "adzuna:5972408749",
+        "adzuna:5997996462",
+        "adzuna:5973111570",
+        "adzuna:5964494066",
+        "adzuna:5967974292",
+        "adzuna:5986479610",
+        "adzuna:5996255177",
+        "adzuna:5984919007",
+        "adzuna:5990727962",
+        "adzuna:5969568913",
+        "adzuna:5979863810",
+        "adzuna:6001440839",
+        "adzuna:5981042737",
+        "adzuna:6000805352",
+        "adzuna:5995666742"
       ]
     }
   ],
   "recommendations": {
     "job_title": "Data Analyst",
-    "title_rationale": "Data Analyst is the most common and direct title matching the primary keyword and role in the dataset.",
+    "title_rationale": "Data Analyst is the most direct and widely recognized title matching the primary function observed in the posting data.",
     "salary_band": {
       "low": 1187500.0,
       "high": 1825000.0,
@@ -56,115 +247,119 @@
       "basis": "Middle 50% (25th-75th percentile) of 6 disclosed salaries, annualised"
     },
     "lead_skills": [
-      "Business Intelligence",
-      "AI",
-      "Data Modeling",
       "SQL",
+      "Data Modeling",
+      "Python",
       "ETL",
-      "Python"
+      "Salesforce",
+      "Statistics"
     ]
   },
   "hiring_outlook": "Competitive",
-  "outlook_reason": "High distinct employer count relative to postings and recent posting velocity indicate a competitive landscape.",
+  "outlook_reason": "High distinct employer count and steady posting volume across many companies drive a competitive market for talent.",
   "top_skills": [
     {
-      "skill": "Business Intelligence",
-      "postings": 6,
-      "share": 0.261
-    },
-    {
-      "skill": "AI",
-      "postings": 4,
-      "share": 0.174
+      "skill": "SQL",
+      "postings": 5,
+      "share": 0.238
     },
     {
       "skill": "Data Modeling",
-      "postings": 3,
-      "share": 0.13
+      "postings": 4,
+      "share": 0.19
     },
     {
-      "skill": "SQL",
-      "postings": 3,
-      "share": 0.13
+      "skill": "Python",
+      "postings": 4,
+      "share": 0.19
     },
     {
       "skill": "ETL",
       "postings": 2,
-      "share": 0.087
-    },
-    {
-      "skill": "Python",
-      "postings": 2,
-      "share": 0.087
+      "share": 0.095
     },
     {
       "skill": "Salesforce",
       "postings": 2,
-      "share": 0.087
+      "share": 0.095
     },
     {
       "skill": "Statistics",
       "postings": 2,
-      "share": 0.087
+      "share": 0.095
+    },
+    {
+      "skill": "Adobe Customer Journey Analytics",
+      "postings": 1,
+      "share": 0.048
     },
     {
       "skill": "Agile",
       "postings": 1,
-      "share": 0.043
+      "share": 0.048
     },
     {
       "skill": "Apache Spark",
       "postings": 1,
-      "share": 0.043
+      "share": 0.048
     },
     {
       "skill": "Azure",
       "postings": 1,
-      "share": 0.043
+      "share": 0.048
     },
     {
       "skill": "Data Visualization",
       "postings": 1,
-      "share": 0.043
+      "share": 0.048
     },
     {
       "skill": "Data Warehousing",
       "postings": 1,
-      "share": 0.043
+      "share": 0.048
     },
     {
       "skill": "Databricks",
       "postings": 1,
-      "share": 0.043
+      "share": 0.048
     },
     {
-      "skill": "Machine Learning",
+      "skill": "ERP",
       "postings": 1,
-      "share": 0.043
+      "share": 0.048
+    },
+    {
+      "skill": "ERP Cloud",
+      "postings": 1,
+      "share": 0.048
     }
   ],
-  "postings_with_skills": 23,
+  "postings_with_skills": 21,
   "metrics": {
-    "postings_fetched": 140,
-    "duplicates_removed": 20,
-    "relevant_postings": 74,
-    "filtered_irrelevant": 46,
+    "postings_fetched": 147,
+    "duplicates_removed": 22,
+    "relevant_postings": 78,
+    "filtered_irrelevant": 47,
     "total_available": 201,
     "sources": {
-      "adzuna": 74
+      "adzuna": 78
     },
     "recency": {
-      "within_7_days": 27,
-      "within_30_days": 47,
+      "within_7_days": 25,
+      "within_30_days": 53,
       "older": 0,
       "unknown": 0,
-      "newest": "2026-12-13T12:48:43Z",
+      "newest": "2026-12-13T12:49:03Z",
       "oldest": "2026-11-13T18:33:17Z"
     },
     "top_employers": [
       {
         "name": "Eurofins GSC IT DC",
         "postings": 3
+      },
+      {
+        "name": "Cisco",
+        "postings": 2
       },
       {
         "name": "Euromonitor",
@@ -179,11 +374,11 @@
         "postings": 2
       },
       {
-        "name": "Amazon",
+        "name": "ThermoFisher Scientific",
         "postings": 2
       },
       {
-        "name": "Apna",
+        "name": "Amazon",
         "postings": 2
       },
       {
@@ -191,27 +386,23 @@
         "postings": 2
       },
       {
+        "name": "Apna",
+        "postings": 2
+      },
+      {
         "name": "Smiths Detection",
-        "postings": 1
-      },
-      {
-        "name": "India’s first online school",
-        "postings": 1
-      },
-      {
-        "name": "ascendion",
         "postings": 1
       }
     ],
-    "distinct_employers": 66,
-    "postings_with_employer": 74,
-    "top5_employer_share": 0.149,
+    "distinct_employers": 68,
+    "postings_with_employer": 78,
+    "top5_employer_share": 0.141,
     "salary": {
       "currency": "INR",
       "period": "year",
-      "postings_considered": 74,
+      "postings_considered": 78,
       "disclosed": 6,
-      "disclosed_share": 0.081,
+      "disclosed_share": 0.077,
       "estimates_excluded": 0,
       "converted_periods": {},
       "currency_converted_from": {},
@@ -225,21 +416,22 @@
   "run_notes": {
     "clarifications": [],
     "assumptions": [
-      "Assumed mid-level seniority and onsite work mode since none were specified."
+      "Assumed standard full-time employment with no specific work mode constraint."
     ],
     "search_attempts": 1,
     "broadened": false,
-    "postings_fetched": 140,
-    "postings_analysed": 74,
+    "postings_fetched": 147,
+    "postings_analysed": 78,
     "providers_used": [
       "adzuna"
     ],
     "models_used": [
       "google:gemini-3.5-flash-lite"
     ],
+    "plan_review": null,
     "caveats": [
       "Pay figures rest on only 6 disclosed salaries.",
-      "Job APIs return only short description snippets: 23 of 74 postings name any specific skill, so skill shares are measured over those postings and rarer skills are undercounted."
+      "Job APIs return only short description snippets: 21 of 78 postings name any specific skill, so skill shares are measured over those postings and rarer skills are undercounted."
     ]
   },
   "evidence": [
@@ -249,7 +441,9 @@
       "company": "Eurofins GSC IT DC",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5988869393?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-04T07:24:41Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5996767200",
@@ -257,7 +451,9 @@
       "company": "Smiths Detection",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5996767200?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-10T07:20:23Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5989783492",
@@ -265,7 +461,9 @@
       "company": "India’s first online school",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-04T22:07:50Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5987239980",
@@ -273,7 +471,9 @@
       "company": "ascendion",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5987239980?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-03T09:43:44Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5972370915",
@@ -281,7 +481,9 @@
       "company": "Gururo",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5972370915?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-20T09:33:51Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5982300432",
@@ -289,7 +491,9 @@
       "company": "IBM",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5982300432?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-29T09:41:51Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5964774530",
@@ -297,7 +501,9 @@
       "company": "Fam",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5964774530?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-13T22:20:16Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6000805227",
@@ -305,7 +511,9 @@
       "company": "Kyndryl",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-12T12:46:17Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6002220974",
@@ -313,7 +521,9 @@
       "company": "Target",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/6002220974?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-13T12:48:43Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6002218969",
@@ -321,7 +531,9 @@
       "company": "Cisco",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/6002218969?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-13T12:45:28Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5972408749",
@@ -329,7 +541,9 @@
       "company": "Aditi Tech Consulting Private Limited",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5972408749?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-20T09:41:04Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5979238099",
@@ -337,7 +551,9 @@
       "company": "Zimmer Biomet",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5979238099?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-26T12:42:37Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5995666089",
@@ -345,7 +561,9 @@
       "company": "Danaher Corporation",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5995666089?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-09T12:44:10Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6000804540",
@@ -353,7 +571,9 @@
       "company": "Insight Global",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/6000804540?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-12T12:46:12Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5987233012",
@@ -361,7 +581,9 @@
       "company": "Time Hack Consulting",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5987233012?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-03T09:40:21Z",
+      "annual_pay": 1600000.0
     },
     {
       "id": "adzuna:5996252513",
@@ -369,7 +591,9 @@
       "company": "MiQ",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5996252513?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-09T22:13:58Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5997996462",
@@ -377,7 +601,9 @@
       "company": "Scripbox",
       "location": "Richmond Town, Bangalore",
       "url": "https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-10T20:50:04Z",
+      "annual_pay": 1450000.0
     },
     {
       "id": "adzuna:5991319463",
@@ -385,7 +611,9 @@
       "company": "Paytm",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5991319463?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-05T22:11:21Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5986177203",
@@ -393,7 +621,9 @@
       "company": "Euromonitor",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5986177203?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-02T18:18:10Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5970531286",
@@ -401,7 +631,9 @@
       "company": "Noora Health",
       "location": "Indiranagar, Bangalore",
       "url": "https://www.adzuna.in/details/5970531286?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-18T22:11:44Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5994548741",
@@ -409,7 +641,9 @@
       "company": "7-Eleven Global Solution Center – India",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5994548741?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-08T18:22:15Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5973111570",
@@ -417,7 +651,9 @@
       "company": "Rockwell Automation",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5973111570?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-20T22:34:58Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5990723811",
@@ -425,7 +661,9 @@
       "company": "Epsilon",
       "location": "Ramakrishna Hegde Nagar, Bangalore",
       "url": "https://www.adzuna.in/details/5990723811?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-05T12:41:12Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5964494066",
@@ -433,7 +671,9 @@
       "company": "HyrHub",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5964494066?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-13T18:33:17Z",
+      "annual_pay": 1100000.0
     },
     {
       "id": "adzuna:5983333533",
@@ -441,7 +681,9 @@
       "company": "Wipro",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5983333533?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-30T18:17:20Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6000814523",
@@ -449,7 +691,9 @@
       "company": "Stanley Black and Decker",
       "location": "Koramangala, Bangalore",
       "url": "https://www.adzuna.in/details/6000814523?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-12T12:47:34Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6000805333",
@@ -457,7 +701,9 @@
       "company": "Labcorp",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/6000805333?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-12T12:46:18Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5975254354",
@@ -465,7 +711,9 @@
       "company": "Lukka",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5975254354?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-22T22:25:15Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5964782207",
@@ -473,7 +721,9 @@
       "company": "Stripe",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5964782207?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-13T22:28:07Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5988869388",
@@ -481,7 +731,9 @@
       "company": "Eurofins GSC IT DC",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5988869388?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-04T07:24:41Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5993508417",
@@ -489,7 +741,9 @@
       "company": "Sattva Consulting",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5993508417?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-07T22:08:56Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6001429083",
@@ -497,7 +751,9 @@
       "company": "Future Standard",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/6001429083?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-12T22:10:19Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5967974292",
@@ -505,7 +761,9 @@
       "company": "WLEN WorldJobs LLP",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5967974292?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-16T22:16:20Z",
+      "annual_pay": 600000.0
     },
     {
       "id": "adzuna:5996926719",
@@ -513,7 +771,9 @@
       "company": "Schneider Electric",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5996926719?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-10T09:55:36Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5993596793",
@@ -521,7 +781,9 @@
       "company": "Acme Services Private Limited",
       "location": "Richmond Town, Bangalore",
       "url": "https://www.adzuna.in/details/5993596793?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-08T00:28:53Z",
+      "annual_pay": 1950000.0
     },
     {
       "id": "adzuna:5972595057",
@@ -529,7 +791,9 @@
       "company": "3M",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5972595057?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-20T12:35:39Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5970562569",
@@ -537,7 +801,9 @@
       "company": "eBay",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5970562569?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-18T22:33:07Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5987835937",
@@ -545,7 +811,9 @@
       "company": "Weekday AI",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5987835937?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-03T18:19:12Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5986479610",
@@ -553,7 +821,9 @@
       "company": "JPMorganChase",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5986479610?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-02T22:25:57Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5989786317",
@@ -561,7 +831,9 @@
       "company": "Weekday",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5989786317?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-04T22:10:07Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5993356835",
@@ -569,7 +841,9 @@
       "company": "Euromonitor",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5993356835?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-07T18:20:57Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5996255177",
@@ -577,7 +851,9 @@
       "company": "Cushman & Wakefield",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5996255177?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-09T22:16:01Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5988271203",
@@ -585,7 +861,9 @@
       "company": "Finastra Technology",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5988271203?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-03T22:12:52Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5984919007",
@@ -593,7 +871,9 @@
       "company": "State Street",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5984919007?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-01T22:41:19Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5985833675",
@@ -601,7 +881,9 @@
       "company": "The Cigna Group",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5985833675?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-02T12:45:09Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5965395340",
@@ -609,7 +891,9 @@
       "company": "RELX INC",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5965395340?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-14T12:32:14Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5989807319",
@@ -617,7 +901,9 @@
       "company": "Resmed",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5989807319?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-04T22:24:50Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5986169743",
@@ -625,7 +911,9 @@
       "company": "ADCI - Karnataka",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5986169743?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-02T18:08:44Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5989225523",
@@ -633,7 +921,9 @@
       "company": "ThermoFisher Scientific",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5989225523?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-04T12:44:58Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5990725079",
@@ -641,7 +931,9 @@
       "company": "Amazon",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5990725079?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-05T12:41:44Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5990727962",
@@ -649,7 +941,9 @@
       "company": "NetApp",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5990727962?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-05T12:43:59Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5990725336",
@@ -657,23 +951,29 @@
       "company": "Amazon",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5990725336?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-05T12:41:46Z",
+      "annual_pay": null
     },
     {
-      "id": "adzuna:5989549926",
-      "title": "Business Analyst",
-      "company": "Lokal App",
+      "id": "adzuna:6002221089",
+      "title": "Data Specialist III",
+      "company": "ThermoFisher Scientific",
       "location": "Bangalore, Karnataka",
-      "url": "https://www.adzuna.in/details/5989549926?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "url": "https://www.adzuna.in/details/6002221089?utm_medium=api&utm_source=17909487",
+      "source": "adzuna",
+      "posted": "2026-12-13T12:49:03Z",
+      "annual_pay": null
     },
     {
-      "id": "adzuna:5997830362",
-      "title": "Business and Growth Analyst",
-      "company": "Apna",
+      "id": "adzuna:5992088765",
+      "title": "Data Engineer - Analytics",
+      "company": "TE Connectivity",
       "location": "Bangalore, Karnataka",
-      "url": "https://www.adzuna.in/details/5997830362?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "url": "https://www.adzuna.in/details/5992088765?utm_medium=api&utm_source=17909487",
+      "source": "adzuna",
+      "posted": "2026-12-06T12:45:00Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5969568913",
@@ -681,7 +981,9 @@
       "company": "Eurofins GSC IT DC",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5969568913?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-18T06:48:50Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5981754922",
@@ -689,7 +991,9 @@
       "company": "Victoria’s Secret & Co.",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5981754922?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-28T18:16:58Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5984060008",
@@ -697,7 +1001,9 @@
       "company": "Stagwell Global LLC",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5984060008?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-01T12:30:14Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5984346104",
@@ -705,7 +1011,9 @@
       "company": "Deutsche Bank",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5984346104?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-01T14:57:29Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5984346046",
@@ -713,7 +1021,9 @@
       "company": "Deutsche Bank",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5984346046?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-01T14:57:29Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5986478519",
@@ -721,7 +1031,9 @@
       "company": "AQR Arbitrage",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5986478519?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-02T22:23:35Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5991326024",
@@ -729,7 +1041,9 @@
       "company": "eBay",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5991326024?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-05T22:16:38Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5979863810",
@@ -737,7 +1051,9 @@
       "company": "Mashreq Bank",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5979863810?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-26T22:22:04Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5970540866",
@@ -745,7 +1061,9 @@
       "company": "Zeta Global",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5970540866?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-18T22:19:29Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5967963685",
@@ -753,7 +1071,9 @@
       "company": "Lowe's Home Centers",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5967963685?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-16T22:06:25Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5989225268",
@@ -761,7 +1081,9 @@
       "company": "J&J Family of Companies",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5989225268?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-04T12:44:36Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5989799311",
@@ -769,7 +1091,9 @@
       "company": "Johnson & Johnson",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5989799311?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-04T22:18:57Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6001440839",
@@ -777,7 +1101,9 @@
       "company": "Avnet",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/6001440839?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-12T22:18:23Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5984617951",
@@ -785,7 +1111,9 @@
       "company": "Apna",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5984617951?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-01T18:25:21Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5981042737",
@@ -793,7 +1121,9 @@
       "company": "Vrinda International",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5981042737?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-28T00:51:32Z",
+      "annual_pay": 1900000.0
     },
     {
       "id": "adzuna:5973090724",
@@ -801,7 +1131,9 @@
       "company": "Wesco",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5973090724?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-20T22:18:01Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:6000805352",
@@ -809,7 +1141,9 @@
       "company": "Labcorp",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/6000805352?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-12T12:46:18Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5985725041",
@@ -817,7 +1151,9 @@
       "company": "Columbia Sportswear Company",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5985725041?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-02T10:29:57Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5979231708",
@@ -825,7 +1161,9 @@
       "company": "Allegis Global Solutions",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5979231708?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-11-26T12:37:36Z",
+      "annual_pay": null
     },
     {
       "id": "adzuna:5990728580",
@@ -833,7 +1171,699 @@
       "company": "Wells Fargo",
       "location": "Bangalore, Karnataka",
       "url": "https://www.adzuna.in/details/5990728580?utm_medium=api&utm_source=17909487",
-      "source": "adzuna"
+      "source": "adzuna",
+      "posted": "2026-12-05T12:44:50Z",
+      "annual_pay": null
+    },
+    {
+      "id": "adzuna:5970557610",
+      "title": "Senior Analyst – Pricing Strategy & Analytics, Python, Sql from 8 years",
+      "company": "Cisco",
+      "location": "Bangalore, Karnataka",
+      "url": "https://www.adzuna.in/details/5970557610?utm_medium=api&utm_source=17909487",
+      "source": "adzuna",
+      "posted": "2026-11-18T22:30:10Z",
+      "annual_pay": null
+    },
+    {
+      "id": "adzuna:5983333856",
+      "title": "Business Analyst",
+      "company": "Flexing It",
+      "location": "Bangalore, Karnataka",
+      "url": "https://www.adzuna.in/details/5983333856?utm_medium=api&utm_source=17909487",
+      "source": "adzuna",
+      "posted": "2026-11-30T18:17:21Z",
+      "annual_pay": null
+    },
+    {
+      "id": "adzuna:5997830362",
+      "title": "Business and Growth Analyst",
+      "company": "Apna",
+      "location": "Bangalore, Karnataka",
+      "url": "https://www.adzuna.in/details/5997830362?utm_medium=api&utm_source=17909487",
+      "source": "adzuna",
+      "posted": "2026-12-10T18:22:28Z",
+      "annual_pay": null
+    },
+    {
+      "id": "adzuna:5995666742",
+      "title": "Data Analytics Sales Specialist, Google Cloud",
+      "company": "Google",
+      "location": "Bangalore, Karnataka",
+      "url": "https://www.adzuna.in/details/5995666742?utm_medium=api&utm_source=17909487",
+      "source": "adzuna",
+      "posted": "2026-12-09T12:44:28Z",
+      "annual_pay": null
+    }
+  ],
+  "evidence_table": [
+    {
+      "key": "demand.relevant_postings",
+      "dimension": "demand",
+      "value": "78 relevant postings analysed",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5988869393",
+        "adzuna:5996767200",
+        "adzuna:5989783492",
+        "adzuna:5987239980",
+        "adzuna:5972370915",
+        "adzuna:5982300432",
+        "adzuna:5964774530",
+        "adzuna:6000805227",
+        "adzuna:6002220974",
+        "adzuna:6002218969",
+        "adzuna:5972408749",
+        "adzuna:5979238099",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:5987233012",
+        "adzuna:5996252513",
+        "adzuna:5997996462",
+        "adzuna:5991319463",
+        "adzuna:5986177203",
+        "adzuna:5970531286",
+        "adzuna:5994548741",
+        "adzuna:5973111570",
+        "adzuna:5990723811",
+        "adzuna:5964494066",
+        "adzuna:5983333533",
+        "adzuna:6000814523",
+        "adzuna:6000805333",
+        "adzuna:5975254354",
+        "adzuna:5964782207",
+        "adzuna:5988869388",
+        "adzuna:5993508417",
+        "adzuna:6001429083",
+        "adzuna:5967974292",
+        "adzuna:5996926719",
+        "adzuna:5993596793",
+        "adzuna:5972595057",
+        "adzuna:5970562569",
+        "adzuna:5987835937",
+        "adzuna:5986479610",
+        "adzuna:5989786317",
+        "adzuna:5993356835",
+        "adzuna:5996255177",
+        "adzuna:5988271203",
+        "adzuna:5984919007",
+        "adzuna:5985833675",
+        "adzuna:5965395340",
+        "adzuna:5989807319",
+        "adzuna:5986169743",
+        "adzuna:5989225523",
+        "adzuna:5990725079",
+        "adzuna:5990727962",
+        "adzuna:5990725336",
+        "adzuna:6002221089",
+        "adzuna:5992088765",
+        "adzuna:5969568913",
+        "adzuna:5981754922",
+        "adzuna:5984060008",
+        "adzuna:5984346104",
+        "adzuna:5984346046",
+        "adzuna:5986478519",
+        "adzuna:5991326024",
+        "adzuna:5979863810",
+        "adzuna:5970540866",
+        "adzuna:5967963685",
+        "adzuna:5989225268",
+        "adzuna:5989799311",
+        "adzuna:6001440839",
+        "adzuna:5984617951",
+        "adzuna:5981042737",
+        "adzuna:5973090724",
+        "adzuna:6000805352",
+        "adzuna:5985725041",
+        "adzuna:5979231708",
+        "adzuna:5990728580",
+        "adzuna:5970557610",
+        "adzuna:5983333856",
+        "adzuna:5997830362",
+        "adzuna:5995666742"
+      ]
+    },
+    {
+      "key": "demand.market_size",
+      "dimension": "demand",
+      "value": "201 matching postings reported by the job board",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5988869393",
+        "adzuna:5996767200",
+        "adzuna:5989783492",
+        "adzuna:5987239980",
+        "adzuna:5972370915",
+        "adzuna:5982300432",
+        "adzuna:5964774530",
+        "adzuna:6000805227",
+        "adzuna:6002220974",
+        "adzuna:6002218969",
+        "adzuna:5972408749",
+        "adzuna:5979238099",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:5987233012",
+        "adzuna:5996252513",
+        "adzuna:5997996462",
+        "adzuna:5991319463",
+        "adzuna:5986177203",
+        "adzuna:5970531286",
+        "adzuna:5994548741",
+        "adzuna:5973111570",
+        "adzuna:5990723811",
+        "adzuna:5964494066",
+        "adzuna:5983333533",
+        "adzuna:6000814523",
+        "adzuna:6000805333",
+        "adzuna:5975254354",
+        "adzuna:5964782207",
+        "adzuna:5988869388",
+        "adzuna:5993508417",
+        "adzuna:6001429083",
+        "adzuna:5967974292",
+        "adzuna:5996926719",
+        "adzuna:5993596793",
+        "adzuna:5972595057",
+        "adzuna:5970562569",
+        "adzuna:5987835937",
+        "adzuna:5986479610",
+        "adzuna:5989786317",
+        "adzuna:5993356835",
+        "adzuna:5996255177",
+        "adzuna:5988271203",
+        "adzuna:5984919007",
+        "adzuna:5985833675",
+        "adzuna:5965395340",
+        "adzuna:5989807319",
+        "adzuna:5986169743",
+        "adzuna:5989225523",
+        "adzuna:5990725079",
+        "adzuna:5990727962",
+        "adzuna:5990725336",
+        "adzuna:6002221089",
+        "adzuna:5992088765",
+        "adzuna:5969568913",
+        "adzuna:5981754922",
+        "adzuna:5984060008",
+        "adzuna:5984346104",
+        "adzuna:5984346046",
+        "adzuna:5986478519",
+        "adzuna:5991326024",
+        "adzuna:5979863810",
+        "adzuna:5970540866",
+        "adzuna:5967963685",
+        "adzuna:5989225268",
+        "adzuna:5989799311",
+        "adzuna:6001440839",
+        "adzuna:5984617951",
+        "adzuna:5981042737",
+        "adzuna:5973090724",
+        "adzuna:6000805352",
+        "adzuna:5985725041",
+        "adzuna:5979231708",
+        "adzuna:5990728580",
+        "adzuna:5970557610",
+        "adzuna:5983333856",
+        "adzuna:5997830362",
+        "adzuna:5995666742"
+      ]
+    },
+    {
+      "key": "demand.posted_last_7_days",
+      "dimension": "demand",
+      "value": "25 of 78 dated postings (32%) were posted in the last 7 days",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5996767200",
+        "adzuna:6000805227",
+        "adzuna:6002220974",
+        "adzuna:6002218969",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:5996252513",
+        "adzuna:5997996462",
+        "adzuna:5991319463",
+        "adzuna:5994548741",
+        "adzuna:6000814523",
+        "adzuna:6000805333",
+        "adzuna:5993508417",
+        "adzuna:6001429083",
+        "adzuna:5996926719",
+        "adzuna:5993596793",
+        "adzuna:5993356835",
+        "adzuna:5996255177",
+        "adzuna:6002221089",
+        "adzuna:5992088765",
+        "adzuna:5991326024",
+        "adzuna:6001440839",
+        "adzuna:6000805352",
+        "adzuna:5997830362",
+        "adzuna:5995666742"
+      ]
+    },
+    {
+      "key": "demand.posted_last_30_days",
+      "dimension": "demand",
+      "value": "78 of 78 dated postings (100%) were posted in the last 30 days",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5988869393",
+        "adzuna:5996767200",
+        "adzuna:5989783492",
+        "adzuna:5987239980",
+        "adzuna:5972370915",
+        "adzuna:5982300432",
+        "adzuna:5964774530",
+        "adzuna:6000805227",
+        "adzuna:6002220974",
+        "adzuna:6002218969",
+        "adzuna:5972408749",
+        "adzuna:5979238099",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:5987233012",
+        "adzuna:5996252513",
+        "adzuna:5997996462",
+        "adzuna:5991319463",
+        "adzuna:5986177203",
+        "adzuna:5970531286",
+        "adzuna:5994548741",
+        "adzuna:5973111570",
+        "adzuna:5990723811",
+        "adzuna:5964494066",
+        "adzuna:5983333533",
+        "adzuna:6000814523",
+        "adzuna:6000805333",
+        "adzuna:5975254354",
+        "adzuna:5964782207",
+        "adzuna:5988869388",
+        "adzuna:5993508417",
+        "adzuna:6001429083",
+        "adzuna:5967974292",
+        "adzuna:5996926719",
+        "adzuna:5993596793",
+        "adzuna:5972595057",
+        "adzuna:5970562569",
+        "adzuna:5987835937",
+        "adzuna:5986479610",
+        "adzuna:5989786317",
+        "adzuna:5993356835",
+        "adzuna:5996255177",
+        "adzuna:5988271203",
+        "adzuna:5984919007",
+        "adzuna:5985833675",
+        "adzuna:5965395340",
+        "adzuna:5989807319",
+        "adzuna:5986169743",
+        "adzuna:5989225523",
+        "adzuna:5990725079",
+        "adzuna:5990727962",
+        "adzuna:5990725336",
+        "adzuna:6002221089",
+        "adzuna:5992088765",
+        "adzuna:5969568913",
+        "adzuna:5981754922",
+        "adzuna:5984060008",
+        "adzuna:5984346104",
+        "adzuna:5984346046",
+        "adzuna:5986478519",
+        "adzuna:5991326024",
+        "adzuna:5979863810",
+        "adzuna:5970540866",
+        "adzuna:5967963685",
+        "adzuna:5989225268",
+        "adzuna:5989799311",
+        "adzuna:6001440839",
+        "adzuna:5984617951",
+        "adzuna:5981042737",
+        "adzuna:5973090724",
+        "adzuna:6000805352",
+        "adzuna:5985725041",
+        "adzuna:5979231708",
+        "adzuna:5990728580",
+        "adzuna:5970557610",
+        "adzuna:5983333856",
+        "adzuna:5997830362",
+        "adzuna:5995666742"
+      ]
+    },
+    {
+      "key": "competition.top_employers",
+      "dimension": "competition",
+      "value": "top hiring employers by postings: Eurofins GSC IT DC (3), Cisco (2), Euromonitor (2), Labcorp (2), eBay (2)",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5988869393",
+        "adzuna:6002218969",
+        "adzuna:5986177203",
+        "adzuna:6000805333",
+        "adzuna:5988869388",
+        "adzuna:5970562569",
+        "adzuna:5993356835",
+        "adzuna:5969568913",
+        "adzuna:5991326024",
+        "adzuna:6000805352",
+        "adzuna:5970557610"
+      ]
+    },
+    {
+      "key": "competition.distinct_employers",
+      "dimension": "competition",
+      "value": "68 distinct employers across 78 postings that name an employer",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5988869393",
+        "adzuna:5996767200",
+        "adzuna:5989783492",
+        "adzuna:5987239980",
+        "adzuna:5972370915",
+        "adzuna:5982300432",
+        "adzuna:5964774530",
+        "adzuna:6000805227",
+        "adzuna:6002220974",
+        "adzuna:6002218969",
+        "adzuna:5972408749",
+        "adzuna:5979238099",
+        "adzuna:5995666089",
+        "adzuna:6000804540",
+        "adzuna:5987233012",
+        "adzuna:5996252513",
+        "adzuna:5997996462",
+        "adzuna:5991319463",
+        "adzuna:5986177203",
+        "adzuna:5970531286",
+        "adzuna:5994548741",
+        "adzuna:5973111570",
+        "adzuna:5990723811",
+        "adzuna:5964494066",
+        "adzuna:5983333533",
+        "adzuna:6000814523",
+        "adzuna:6000805333",
+        "adzuna:5975254354",
+        "adzuna:5964782207",
+        "adzuna:5988869388",
+        "adzuna:5993508417",
+        "adzuna:6001429083",
+        "adzuna:5967974292",
+        "adzuna:5996926719",
+        "adzuna:5993596793",
+        "adzuna:5972595057",
+        "adzuna:5970562569",
+        "adzuna:5987835937",
+        "adzuna:5986479610",
+        "adzuna:5989786317",
+        "adzuna:5993356835",
+        "adzuna:5996255177",
+        "adzuna:5988271203",
+        "adzuna:5984919007",
+        "adzuna:5985833675",
+        "adzuna:5965395340",
+        "adzuna:5989807319",
+        "adzuna:5986169743",
+        "adzuna:5989225523",
+        "adzuna:5990725079",
+        "adzuna:5990727962",
+        "adzuna:5990725336",
+        "adzuna:6002221089",
+        "adzuna:5992088765",
+        "adzuna:5969568913",
+        "adzuna:5981754922",
+        "adzuna:5984060008",
+        "adzuna:5984346104",
+        "adzuna:5984346046",
+        "adzuna:5986478519",
+        "adzuna:5991326024",
+        "adzuna:5979863810",
+        "adzuna:5970540866",
+        "adzuna:5967963685",
+        "adzuna:5989225268",
+        "adzuna:5989799311",
+        "adzuna:6001440839",
+        "adzuna:5984617951",
+        "adzuna:5981042737",
+        "adzuna:5973090724",
+        "adzuna:6000805352",
+        "adzuna:5985725041",
+        "adzuna:5979231708",
+        "adzuna:5990728580",
+        "adzuna:5970557610",
+        "adzuna:5983333856",
+        "adzuna:5997830362",
+        "adzuna:5995666742"
+      ]
+    },
+    {
+      "key": "competition.top5_share",
+      "dimension": "competition",
+      "value": "the top 5 employers account for 11 of 78 postings (14%)",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5988869393",
+        "adzuna:6002218969",
+        "adzuna:5986177203",
+        "adzuna:6000805333",
+        "adzuna:5988869388",
+        "adzuna:5970562569",
+        "adzuna:5993356835",
+        "adzuna:5969568913",
+        "adzuna:5991326024",
+        "adzuna:6000805352",
+        "adzuna:5970557610"
+      ]
+    },
+    {
+      "key": "pay.disclosure",
+      "dimension": "compensation",
+      "value": "6 of 78 postings (8%) disclose pay",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5987233012",
+        "adzuna:5997996462",
+        "adzuna:5964494066",
+        "adzuna:5967974292",
+        "adzuna:5993596793",
+        "adzuna:5981042737"
+      ]
+    },
+    {
+      "key": "pay.median",
+      "dimension": "compensation",
+      "value": "median disclosed pay is INR 1,525,000 per year",
+      "supporting_postings": 6,
+      "posting_ids": [
+        "adzuna:5987233012",
+        "adzuna:5997996462",
+        "adzuna:5964494066",
+        "adzuna:5967974292",
+        "adzuna:5993596793",
+        "adzuna:5981042737"
+      ]
+    },
+    {
+      "key": "pay.middle_50",
+      "dimension": "compensation",
+      "value": "the middle 50% of disclosed pay is INR 1,187,500 to INR 1,825,000 per year",
+      "supporting_postings": 6,
+      "posting_ids": [
+        "adzuna:5987233012",
+        "adzuna:5997996462",
+        "adzuna:5964494066",
+        "adzuna:5967974292",
+        "adzuna:5993596793",
+        "adzuna:5981042737"
+      ]
+    },
+    {
+      "key": "pay.range",
+      "dimension": "compensation",
+      "value": "disclosed pay ranges from INR 600,000 to INR 1,950,000 per year",
+      "supporting_postings": 6,
+      "posting_ids": [
+        "adzuna:5987233012",
+        "adzuna:5997996462",
+        "adzuna:5964494066",
+        "adzuna:5967974292",
+        "adzuna:5993596793",
+        "adzuna:5981042737"
+      ]
+    },
+    {
+      "key": "skills.coverage",
+      "dimension": "skills",
+      "value": "21 of 78 postings (27%) name at least one specific skill in the text the job board returns",
+      "supporting_postings": 78,
+      "posting_ids": [
+        "adzuna:5996767200",
+        "adzuna:5964774530",
+        "adzuna:6000805227",
+        "adzuna:5972408749",
+        "adzuna:5997996462",
+        "adzuna:5973111570",
+        "adzuna:5964494066",
+        "adzuna:5967974292",
+        "adzuna:5993596793",
+        "adzuna:5986479610",
+        "adzuna:5996255177",
+        "adzuna:5984919007",
+        "adzuna:5990727962",
+        "adzuna:5969568913",
+        "adzuna:5979863810",
+        "adzuna:6001440839",
+        "adzuna:5981042737",
+        "adzuna:6000805352",
+        "adzuna:5970557610",
+        "adzuna:5983333856",
+        "adzuna:5995666742"
+      ]
+    },
+    {
+      "key": "skill.sql",
+      "dimension": "skills",
+      "value": "SQL is requested in 5 of 21 postings that name skills (24%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5996767200",
+        "adzuna:6000805227",
+        "adzuna:5993596793",
+        "adzuna:5970557610",
+        "adzuna:5983333856"
+      ]
+    },
+    {
+      "key": "skill.data_modeling",
+      "dimension": "skills",
+      "value": "Data Modeling is requested in 4 of 21 postings that name skills (19%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5996767200",
+        "adzuna:6000805227",
+        "adzuna:5986479610",
+        "adzuna:5970557610"
+      ]
+    },
+    {
+      "key": "skill.python",
+      "dimension": "skills",
+      "value": "Python is requested in 4 of 21 postings that name skills (19%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:6000805227",
+        "adzuna:5993596793",
+        "adzuna:5970557610",
+        "adzuna:5983333856"
+      ]
+    },
+    {
+      "key": "skill.etl",
+      "dimension": "skills",
+      "value": "ETL is requested in 2 of 21 postings that name skills (10%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5997996462",
+        "adzuna:5993596793"
+      ]
+    },
+    {
+      "key": "skill.salesforce",
+      "dimension": "skills",
+      "value": "Salesforce is requested in 2 of 21 postings that name skills (10%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5996255177",
+        "adzuna:5981042737"
+      ]
+    },
+    {
+      "key": "skill.statistics",
+      "dimension": "skills",
+      "value": "Statistics is requested in 2 of 21 postings that name skills (10%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5964494066",
+        "adzuna:6001440839"
+      ]
+    },
+    {
+      "key": "skill.adobe_customer_journey_analytics",
+      "dimension": "skills",
+      "value": "Adobe Customer Journey Analytics is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:6000805352"
+      ]
+    },
+    {
+      "key": "skill.agile",
+      "dimension": "skills",
+      "value": "Agile is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5973111570"
+      ]
+    },
+    {
+      "key": "skill.apache_spark",
+      "dimension": "skills",
+      "value": "Apache Spark is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:6000805227"
+      ]
+    },
+    {
+      "key": "skill.azure",
+      "dimension": "skills",
+      "value": "Azure is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5967974292"
+      ]
+    },
+    {
+      "key": "skill.data_visualization",
+      "dimension": "skills",
+      "value": "Data Visualization is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5986479610"
+      ]
+    },
+    {
+      "key": "skill.data_warehousing",
+      "dimension": "skills",
+      "value": "Data Warehousing is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5984919007"
+      ]
+    },
+    {
+      "key": "skill.databricks",
+      "dimension": "skills",
+      "value": "Databricks is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5972408749"
+      ]
+    },
+    {
+      "key": "skill.erp",
+      "dimension": "skills",
+      "value": "ERP is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5969568913"
+      ]
+    },
+    {
+      "key": "skill.erp_cloud",
+      "dimension": "skills",
+      "value": "ERP Cloud is requested in 1 of 21 postings that name skills (5%)",
+      "supporting_postings": 21,
+      "posting_ids": [
+        "adzuna:5990727962"
+      ]
     }
   ]
 }
