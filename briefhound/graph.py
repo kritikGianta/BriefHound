@@ -1,13 +1,16 @@
 """StateGraph wiring.
 
-START -> recall -> intake -- clear --> plan -> fetch -- enough postings --> compute_metrics
-                     |  ^                ^        |
-             unclear |  | answer         |  too few (max 2 retries)
-                     v  |                +--------+
-                   clarify (interrupt)
-
+START -> recall -> intake -- clear --> plan -- review asked, first plan --> review_plan (interrupt)
+                     |  ^                ^   |                                  |
+             unclear |  | answer         |   +--------- otherwise ---------+    | approved / edited
+                     v  |                |                                 v    v
+                   clarify (interrupt)   +------ too few (max 2 retries) -- fetch
+                                                                             |
+                                                              enough postings v
 compute_metrics -- Send per batch --> analyze_batch (parallel) -> merge_skills
                 -> write_brief -> remember -> END
+
+frontend/app.html draws this graph by hand; tests/test_web.py checks it names the same nodes.
 """
 
 from langgraph.graph import END, START, StateGraph
@@ -25,6 +28,7 @@ def build_graph(deps: AgentDeps, checkpointer=None, store=None) -> CompiledState
     graph.add_node("intake", nodes.intake)
     graph.add_node("clarify", nodes.clarify)
     graph.add_node("plan", nodes.plan)
+    graph.add_node("review_plan", nodes.review_plan)
     graph.add_node("fetch", nodes.fetch)
     graph.add_node("compute_metrics", nodes.compute_metrics)
     graph.add_node("analyze_batch", nodes.analyze_batch)
@@ -39,7 +43,11 @@ def build_graph(deps: AgentDeps, checkpointer=None, store=None) -> CompiledState
         "intake", nodes.route_after_intake, {"clarify": "clarify", "plan": "plan"}
     )
     graph.add_edge("clarify", "intake")
-    graph.add_edge("plan", "fetch")
+    # Optional pause: the user approves or edits the first search plan before any API call.
+    graph.add_conditional_edges(
+        "plan", nodes.route_after_plan, {"review_plan": "review_plan", "fetch": "fetch"}
+    )
+    graph.add_edge("review_plan", "fetch")
     # Decision 2: enough relevant postings, or broaden and fetch again (bounded retries)?
     graph.add_conditional_edges(
         "fetch", nodes.route_after_fetch, {"plan": "plan", "compute_metrics": "compute_metrics"}

@@ -46,10 +46,20 @@ KEEPALIVE_SECONDS = 15
 class StartRun(BaseModel):
     request: str = Field(min_length=3, max_length=300)
     user_id: str = Field(default="anonymous", pattern=ID_PATTERN)
+    review_plan: bool = Field(
+        default=False, description="Pause once so the user can approve or edit the search plan."
+    )
+
+
+PlanEdit = str | int | bool | list[str]
 
 
 class ResumeRun(BaseModel):
-    answer: str | list[str] | dict[str, str] = Field(description="Answer(s) to the questions.")
+    answer: bool | str | list[str] | dict[str, PlanEdit] = Field(
+        description="At a clarify pause: the answer(s) as text, a list or {question: answer}. "
+        'At a plan_review pause: true or "approve", or the edited fields, e.g. '
+        '{"title_variants": ["Data Analyst"], "location": "Pune", "max_days_old": 14}.'
+    )
     user_id: str = Field(default="anonymous", pattern=ID_PATTERN)
 
 
@@ -189,7 +199,7 @@ def create_app(runtime_factory: Callable[[Settings], AgentRuntime] = create_runt
         client = request.client.host if request.client else "unknown"
         if not request.app.state.limiter.allow(client):
             raise HTTPException(status_code=429, detail="Too many runs; please wait a minute.")
-        _, events = runner(request).start(body.request, body.user_id)
+        _, events = runner(request).start(body.request, body.user_id, review_plan=body.review_plan)
         return _sse(events)
 
     @app.post("/api/runs/{thread_id}/resume")
@@ -295,6 +305,10 @@ def create_app(runtime_factory: Callable[[Settings], AgentRuntime] = create_runt
         @app.get("/", include_in_schema=False)
         def index() -> FileResponse:
             return FileResponse(FRONTEND_DIR / "index.html")
+
+        @app.get("/app", include_in_schema=False)
+        def workspace_page() -> FileResponse:
+            return FileResponse(FRONTEND_DIR / "app.html")
 
         @app.get("/briefs", include_in_schema=False)
         def briefs_page() -> FileResponse:

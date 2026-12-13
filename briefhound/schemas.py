@@ -190,6 +190,14 @@ class SearchPlan(BaseModel):
         return _clamp(value, 20, 400)
 
 
+class PlanReview(BaseModel):
+    """What the user did at the optional plan-approval pause."""
+
+    approved_as_proposed: bool
+    changes: list[str] = Field(default_factory=list, description="One line per edited field.")
+    note: str | None = None
+
+
 class Posting(BaseModel):
     """A normalised job posting from any provider."""
 
@@ -320,6 +328,19 @@ class SkillCount(BaseModel):
     share: float
 
 
+class PostingIndex(BaseModel):
+    """Which postings sit behind each figure, so every insight can link to its postings.
+
+    groups maps a named subset (e.g. 'last_7_days', 'pay_disclosed') to posting ids, annual_pay
+    holds each disclosed salary as counted in the pay statistics, and skills maps a skill to the
+    postings that request it.
+    """
+
+    groups: dict[str, list[str]] = Field(default_factory=dict)
+    annual_pay: dict[str, float] = Field(default_factory=dict)
+    skills: dict[str, list[str]] = Field(default_factory=dict)
+
+
 # --- Brief -------------------------------------------------------------------------------------
 
 
@@ -350,12 +371,26 @@ class BriefDraft(BaseModel):
         return _dedupe(value, limit=8)
 
 
+class EvidenceItem(BaseModel):
+    """One row of the evidence table: a computed figure and the postings it counts."""
+
+    key: str
+    dimension: Dimension
+    value: str = Field(description="The figure in words, with its exact numbers.")
+    supporting_postings: int
+    posting_ids: list[str] = Field(default_factory=list)
+
+
 class Insight(BaseModel):
     dimension: Dimension
     finding: str
     confidence: Confidence
     supporting_postings: int
     evidence_keys: list[str]
+    posting_ids: list[str] = Field(
+        default_factory=list,
+        description="Union of the postings behind the cited evidence rows (see evidence_table).",
+    )
 
 
 class SalaryBand(BaseModel):
@@ -382,6 +417,9 @@ class RunNotes(BaseModel):
     postings_analysed: int = 0
     providers_used: list[str] = Field(default_factory=list)
     models_used: list[str] = Field(default_factory=list)
+    plan_review: PlanReview | None = Field(
+        default=None, description="Set when the user was asked to approve the search plan."
+    )
     caveats: list[str] = Field(default_factory=list)
 
 
@@ -392,6 +430,10 @@ class PostingRef(BaseModel):
     location: str | None
     url: str | None
     source: JobSource
+    posted: datetime | None = None
+    annual_pay: float | None = Field(
+        default=None, description="Disclosed pay, annualised in the brief's currency."
+    )
 
 
 class MarketBrief(BaseModel):
@@ -410,6 +452,10 @@ class MarketBrief(BaseModel):
     metrics: MarketMetrics
     run_notes: RunNotes
     evidence: list[PostingRef]
+    evidence_table: list[EvidenceItem] = Field(
+        default_factory=list,
+        description="Every computed figure the insights could cite, with the postings behind it.",
+    )
 
 
 class RunEvent(BaseModel):

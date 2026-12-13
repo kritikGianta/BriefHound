@@ -2,12 +2,13 @@
 
 The evidence table is the contract between Python and the LLM: every row has a key, a sentence
 with the exact numbers, and the number of postings behind it. The LLM may only cite keys and copy
-numbers; confidence tags are then computed here from the cited rows' posting counts.
+numbers; confidence tags are then computed here from the cited rows' posting counts. Each row also
+carries the ids of those postings (never sent to the LLM), so an insight links to its postings.
 """
 
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
 from briefhound.config import Settings
@@ -16,12 +17,14 @@ from briefhound.schemas import (
     BriefDraft,
     Confidence,
     Dimension,
+    EvidenceItem,
     HiringRequest,
     Insight,
     MarketBrief,
     MarketMetrics,
     Outlook,
     Posting,
+    PostingIndex,
     PostingRef,
     Recommendations,
     RunNotes,
@@ -38,6 +41,7 @@ class EvidenceRow:
     dimension: Dimension
     value: str
     supporting_postings: int
+    posting_ids: tuple[str, ...] = field(default=(), compare=False)
 
     def as_dict(self) -> dict:
         return {
@@ -57,14 +61,57 @@ def pct(part: int, whole: int) -> str:
 
 
 def _slug(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "_", text.casefold()).strip("_")
+    """'C++' -> 'cpp', 'C#' -> 'csharp', 'Data Modeling' -> 'data_modeling'. The symbols are
+    spelled out so C, C++ and C# get distinct evidence keys."""
+    text = text.casefold().replace("+", "p").replace("#", "sharp")
+    return re.sub(r"[^a-z0-9]+", "_", text).strip("_")
+
+
+# Which PostingIndex group holds the postings behind each evidence row (skill rows use
+# PostingIndex.skills instead).
+_ROW_GROUPS = {
+    "demand.relevant_postings": "all",
+    "demand.market_size": "all",
+    "demand.posted_last_7_days": "last_7_days",
+    "demand.posted_last_30_days": "last_30_days",
+    "competition.top_employers": "top5_employers",
+    "competition.distinct_employers": "with_employer",
+    "competition.top5_share": "top5_employers",
+    "pay.disclosure": "pay_disclosed",
+    "pay.median": "pay_disclosed",
+    "pay.middle_50": "pay_disclosed",
+    "pay.range": "pay_disclosed",
+    "skills.coverage": "with_skills",
+}
+
+
+def skill_key(skill: str) -> str:
+    return f"skill.{_slug(skill)}"
+
+
+def _attach_postings(
+    rows: list[EvidenceRow], skills: list[SkillCount], index: PostingIndex
+) -> list[EvidenceRow]:
+    by_slug = {skill_key(s.skill): index.skills.get(s.skill, []) for s in skills}
+    out = []
+    for row in rows:
+        ids = by_slug.get(row.key) or index.groups.get(_ROW_GROUPS.get(row.key, ""), [])
+        out.append(
+            EvidenceRow(row.key, row.dimension, row.value, row.supporting_postings, tuple(ids))
+        )
+    return out
 
 
 def build_evidence(
-    metrics: MarketMetrics, skills: list[SkillCount], analysed: int, with_skills: int
+    metrics: MarketMetrics,
+    skills: list[SkillCount],
+    analysed: int,
+    with_skills: int,
+    index: PostingIndex | None = None,
 ) -> list[EvidenceRow]:
     """with_skills is the number of postings naming at least one skill; it is the denominator
-    and the confidence basis for every skill row."""
+    and the confidence basis for every skill row. With an index, each row also lists the ids of
+    the postings it counts."""
     rows: list[EvidenceRow] = []
     n = metrics.relevant_postings
     rows.append(
@@ -180,14 +227,14 @@ def build_evidence(
     for skill in skills[:15]:
         rows.append(
             EvidenceRow(
-                f"skill.{_slug(skill.skill)}",
+                skill_key(skill.skill),
                 "skills",
                 f"{skill.skill} is requested in {skill.postings} of {with_skills} postings that "
                 f"name skills ({pct(skill.postings, with_skills)})",
                 with_skills,
             )
         )
-    return rows
+    return _attach_postings(rows, skills, index) if index else rows
 
 
 def confidence_for(support: int, settings: Settings) -> Confidence:
@@ -312,6 +359,7 @@ def assemble_insights(
                 confidence=confidence_for(support, settings),
                 supporting_postings=support,
                 evidence_keys=[r.key for r in rows],
+                posting_ids=list(dict.fromkeys(i for r in rows for i in r.posting_ids)),
             )
         )
     return insights, dropped
@@ -409,8 +457,11 @@ def build_brief(
     skill_coverage: int,
     postings: list[Posting],
     notes: RunNotes,
+    index: PostingIndex | None = None,
+    evidence: list[EvidenceRow] | None = None,
 ) -> MarketBrief:
     location = request.location or country_name(request.country_code)
+    pay = index.annual_pay if index else {}
     return MarketBrief(
         role=request.role or request_text,
         location=location,
@@ -437,7 +488,13 @@ def build_brief(
                 location=p.location,
                 url=p.url,
                 source=p.source,
+                posted=p.created,
+                annual_pay=pay.get(p.id),
             )
             for p in postings
+        ],
+        evidence_table=[
+            EvidenceItem(**row.as_dict(), posting_ids=list(row.posting_ids))
+            for row in evidence or []
         ],
     )

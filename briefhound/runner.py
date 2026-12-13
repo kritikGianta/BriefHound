@@ -1,7 +1,7 @@
 """A thin, UI-agnostic driver around the compiled graph.
 
-It turns LangGraph stream chunks into plain JSON-friendly events (progress, interrupt, complete,
-error) used by both the CLI and the web API, and serialises access per thread so the same run
+It turns LangGraph stream chunks into plain JSON-friendly events (step, progress, interrupt,
+complete, error) used by both the CLI and the web API, and serialises access per thread so the same run
 cannot be resumed twice concurrently.
 """
 
@@ -40,10 +40,14 @@ class AgentRunner:
             return self._locks.setdefault(thread_id, threading.Lock())
 
     def start(
-        self, request_text: str, user_id: str = "anonymous", thread_id: str | None = None
+        self,
+        request_text: str,
+        user_id: str = "anonymous",
+        thread_id: str | None = None,
+        review_plan: bool = False,
     ) -> tuple[str, Iterator[Event]]:
         thread_id = thread_id or uuid.uuid4().hex
-        payload = {"request_text": request_text.strip()}
+        payload = {"request_text": request_text.strip(), "review_plan": review_plan}
         return thread_id, self._stream(payload, thread_id, user_id)
 
     def resume(self, thread_id: str, answer: Any, user_id: str = "anonymous") -> Iterator[Event]:
@@ -71,7 +75,11 @@ class AgentRunner:
                     if node == "__interrupt__":
                         for item in update:
                             yield {"type": "interrupt", "thread_id": thread_id, **item.value}
-                    elif isinstance(update, dict):
+                        continue
+                    # One step event per finished graph node (named as in the StateGraph), so a
+                    # client can draw the run on the graph; progress events carry the details.
+                    yield {"type": "step", "node": node}
+                    if isinstance(update, dict):
                         for event in update.get("run_log", []):
                             yield _progress(event)
             snapshot = self.snapshot(thread_id, user_id)
@@ -132,6 +140,7 @@ class AgentRunner:
         result: Event = {
             "thread_id": thread_id,
             "request_text": values.get("request_text"),
+            "next": list(state.next),
             "log": [_progress(e) for e in values.get("run_log", [])],
         }
         if not values:

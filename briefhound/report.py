@@ -107,6 +107,15 @@ def render_markdown(brief: MarketBrief) -> str:
             lines.append(f"  - Answer: {round_.answer}")
     else:
         lines.append("- No clarifying questions were needed.")
+    if notes.plan_review:
+        review = notes.plan_review
+        if review.approved_as_proposed:
+            lines.append("- Search plan: approved by the user as proposed.")
+        else:
+            lines.append("- Search plan: edited by the user before searching.")
+            lines += [f"  - {change}" for change in review.changes]
+        if review.note:
+            lines.append(f"  - {review.note}")
     lines.append(
         f"- Searches run: {notes.search_attempts}"
         + (" (broadened after too few results)" if notes.broadened else "")

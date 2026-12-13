@@ -13,6 +13,7 @@ from briefhound.schemas import (
     EmployerCount,
     MarketMetrics,
     Posting,
+    PostingIndex,
     RecencyStats,
     SalaryStats,
     SearchAttempt,
@@ -231,3 +232,45 @@ def compute_market_metrics(
         top5_employer_share=round(top5 / named, 3) if named else 0.0,
         salary=salary_stats(postings, target_currency, fx),
     )
+
+
+def index_postings(
+    postings: list[Posting],
+    metrics: MarketMetrics,
+    target_currency: str,
+    fx: FxRates,
+    now: datetime | None = None,
+) -> PostingIndex:
+    """Record which postings each statistic counted, using the same rules as the statistics.
+
+    Pass the same `now` used for compute_market_metrics so the recency subsets match its counts.
+    """
+    now = now or datetime.now(UTC)
+    top5 = {_norm_company(e.name) for e in metrics.top_employers[:5]}
+    groups: dict[str, list[str]] = {
+        "all": [],
+        "last_7_days": [],
+        "last_30_days": [],
+        "with_employer": [],
+        "top5_employers": [],
+        "pay_disclosed": [],
+    }
+    annual: dict[str, float] = {}
+    for posting in postings:
+        groups["all"].append(posting.id)
+        if posting.created:
+            age = (now - posting.created).days
+            if age <= 7:
+                groups["last_7_days"].append(posting.id)
+            if age <= 30:
+                groups["last_30_days"].append(posting.id)
+        company = _norm_company(posting.company)
+        if company and company not in _HIDDEN_EMPLOYERS:
+            groups["with_employer"].append(posting.id)
+            if company in top5:
+                groups["top5_employers"].append(posting.id)
+        result = annual_salary(posting, target_currency, fx)
+        if result is not None:
+            groups["pay_disclosed"].append(posting.id)
+            annual[posting.id] = round(result[0])
+    return PostingIndex(groups=groups, annual_pay=annual)

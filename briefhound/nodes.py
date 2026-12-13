@@ -7,15 +7,18 @@ so it shows up in the brief's run notes.
 """
 
 import logging
+import re
 from dataclasses import dataclass
+from datetime import UTC, datetime
 
 from langchain_core.messages import ToolMessage
 from langchain_core.runnables import RunnableConfig
 from langgraph.runtime import Runtime
 from langgraph.types import Send, interrupt
+from pydantic import ValidationError
 
 from briefhound import briefing
-from briefhound.analytics import compute_market_metrics, dedupe, filter_relevant
+from briefhound.analytics import compute_market_metrics, dedupe, filter_relevant, index_postings
 from briefhound.config import Settings
 from briefhound.jobs.countries import country_name, currency_for, to_country_code
 from briefhound.jobs.fx import FxRates
@@ -36,7 +39,9 @@ from briefhound.schemas import (
     ClarificationRound,
     HiringRequest,
     IntakeAssessment,
+    PlanReview,
     Posting,
+    PostingIndex,
     RunEvent,
     RunNotes,
     SearchAttempt,
@@ -86,8 +91,14 @@ def _prefs_namespace(user_id: str) -> tuple[str, ...]:
     return ("users", user_id, "preferences")
 
 
+def _question_text(question: str) -> str:
+    """'Which city? [Austin, Dallas]' -> 'Which city?' (the bracketed options are UI hints)."""
+    return re.sub(r"\s*\[[^\]]*\]\s*$", "", question).strip() or question
+
+
 def normalise_answer(answer: object, questions: list[str]) -> str:
     """Accept a plain string, a list aligned with the questions, or a {question: answer} dict."""
+    questions = [_question_text(q) for q in questions]
     if isinstance(answer, dict):
         parts = [f"{q} -> {str(a).strip()}" for q, a in answer.items() if str(a).strip()]
         text = "; ".join(parts)
@@ -101,6 +112,59 @@ def normalise_answer(answer: object, questions: list[str]) -> str:
     else:
         text = str(answer or "").strip()
     return text[:1000] or "No preference"
+
+
+APPROVALS = {"", "approve", "approved", "yes", "y", "ok", "okay", "looks good", "go", "run it"}
+PLAN_EDIT_FIELDS = ("title_variants", "location", "max_days_old")
+
+
+def _titles(value: object) -> list[str]:
+    if isinstance(value, str):
+        return [t.strip() for t in value.split(",") if t.strip()]
+    if isinstance(value, list | tuple):
+        return [str(t).strip() for t in value if str(t).strip()]
+    return []
+
+
+def apply_plan_review(plan: SearchPlan, answer: object) -> tuple[SearchPlan, PlanReview]:
+    """Turn the user's reply at the plan pause into the plan to run.
+
+    Accepts True / None / an approval word, {"approve": true}, edited fields as a dict
+    ({"title_variants": [...], "location": "...", "max_days_old": 14}), a list of titles, or a
+    comma-separated string of titles. Edits go through SearchPlan's own validators (dedupe,
+    clamping); edits that fail validation leave the proposed plan unchanged.
+    """
+    if answer is None or answer is True:
+        return plan, PlanReview(approved_as_proposed=True)
+    if isinstance(answer, str) and answer.casefold().strip(" .!") in APPROVALS:
+        return plan, PlanReview(approved_as_proposed=True)
+    if isinstance(answer, dict):
+        edits = {k: answer[k] for k in PLAN_EDIT_FIELDS if k in answer}
+    else:
+        edits = {"title_variants": answer}
+    if "title_variants" in edits:
+        edits["title_variants"] = _titles(edits["title_variants"])
+    try:
+        edited = SearchPlan.model_validate({**plan.model_dump(), **edits})
+    except ValidationError as exc:
+        problem = exc.errors()[0].get("msg", "invalid value") if exc.errors() else "invalid value"
+        return plan, PlanReview(
+            approved_as_proposed=True,
+            note=f"Requested edits were not valid ({problem}); ran the proposed plan.",
+        )
+    changes = []
+    if edited.title_variants != plan.title_variants:
+        changes.append(
+            f"Titles: {', '.join(plan.title_variants)} -> {', '.join(edited.title_variants)}"
+        )
+    if edited.location != plan.location:
+        old, new = plan.location or "whole country", edited.location or "whole country"
+        changes.append(f"Location: {old} -> {new}")
+    if edited.max_days_old != plan.max_days_old:
+        changes.append(f"Posted within: {plan.max_days_old} -> {edited.max_days_old} days")
+    if not changes:
+        return plan, PlanReview(approved_as_proposed=True)
+    return edited, PlanReview(approved_as_proposed=False, changes=changes)
 
 
 def heuristic_intake(request_text: str, rounds: list[ClarificationRound]) -> IntakeAssessment:
@@ -288,6 +352,7 @@ class AgentNodes:
         questions = state.get("pending_questions") or []
         answer = interrupt(
             {
+                "kind": "clarify",
                 "questions": questions,
                 "round": clarify_rounds(state) + 1,
                 "max_rounds": self.settings.max_clarify_rounds,
@@ -345,6 +410,41 @@ class AgentNodes:
             f"{label}: {', '.join(plan.title_variants)} in {where}, last {plan.max_days_old} days"
         )
         return {"search_plan": plan, "run_log": [_event("plan", message, model=model)]}
+
+    def route_after_plan(self, state: AgentState) -> str:
+        """Pause for approval only on the first plan of a run that asked for it; broadened
+        retries run without asking, so the user is interrupted at most once."""
+        first_plan = not state.get("search_attempts")
+        if state.get("review_plan") and first_plan and state.get("plan_review") is None:
+            return "review_plan"
+        return "fetch"
+
+    def review_plan(self, state: AgentState) -> AgentState:
+        # As in clarify, interrupt() comes first because the node re-runs from the top on resume.
+        plan: SearchPlan = state["search_plan"]
+        request = state.get("request")
+        answer = interrupt(
+            {
+                "kind": "plan_review",
+                "request": request.label() if request else state.get("request_text", ""),
+                "plan": {
+                    **plan.model_dump(),
+                    "country": country_name(plan.country_code),
+                },
+                "editable": list(PLAN_EDIT_FIELDS),
+            }
+        )
+        final, review = apply_plan_review(plan, answer)
+        if review.approved_as_proposed:
+            message = "User approved the search plan" + (f" ({review.note})" if review.note else "")
+        else:
+            message = "User edited the search plan: " + "; ".join(review.changes)
+        level = "warning" if review.note else "info"
+        return {
+            "search_plan": final,
+            "plan_review": review,
+            "run_log": [_event("review_plan", message, level)],
+        }
 
     def _run_tool_calls(self, tool, calls: list[dict]) -> tuple[list[SearchOutcome], list[str]]:
         outcomes, errors = [], []
@@ -470,9 +570,11 @@ class AgentNodes:
 
     def compute_metrics(self, state: AgentState) -> AgentState:
         postings = relevant_postings(state, self.settings.max_postings)
+        currency, now = self.target_currency(state), datetime.now(UTC)
         metrics = compute_market_metrics(
-            postings, state.get("search_attempts") or [], self.target_currency(state), self.deps.fx
+            postings, state.get("search_attempts") or [], currency, self.deps.fx, now
         )
+        index = index_postings(postings, metrics, currency, self.deps.fx, now)
         s = metrics.salary
         pay = (
             f"median {briefing.money(s.median, s.currency or '')}/yr from {s.disclosed} "
@@ -494,7 +596,7 @@ class AgentNodes:
                     f"of up to {self.settings.analysis_batch_size}",
                 )
             )
-        return {"metrics": metrics, "run_log": events}
+        return {"metrics": metrics, "posting_index": index, "run_log": events}
 
     def fan_out(self, state: AgentState) -> list[Send] | str:
         postings = relevant_postings(state, self.settings.max_postings)
@@ -563,9 +665,23 @@ class AgentNodes:
         skills, with_skills = count_skills(merged)
         top = ", ".join(f"{s.skill} ({s.postings})" for s in skills[:5]) or "none found"
         message = f"Skills mentioned in {with_skills} of {analysed} postings; top: {top}"
+        # Same once-per-posting, case-insensitive matching as count_skills.
+        wanted = {s.skill.casefold(): s.skill for s in skills}
+        by_skill: dict[str, list[str]] = {s.skill: [] for s in skills}
+        for posting_id, names in merged.items():
+            for key in {n.casefold() for n in names} & wanted.keys():
+                by_skill[wanted[key]].append(posting_id)
+        index = state.get("posting_index") or PostingIndex()
+        index = index.model_copy(
+            update={
+                "skills": by_skill,
+                "groups": {**index.groups, "with_skills": [i for i, n in merged.items() if n]},
+            }
+        )
         return {
             "skills": skills,
             "skill_coverage": with_skills,
+            "posting_index": index,
             "run_log": [_event("analyze", message)],
         }
 
@@ -588,6 +704,7 @@ class AgentNodes:
             postings_analysed=postings_analysed,
             providers_used=providers,
             models_used=list(dict.fromkeys(models)),
+            plan_review=state.get("plan_review"),
             caveats=caveats,
         )
 
@@ -651,7 +768,8 @@ class AgentNodes:
         postings = relevant_postings(state, self.settings.max_postings)
         analysed = len(postings)
         coverage = state.get("skill_coverage", 0)
-        evidence = briefing.build_evidence(metrics, skills, analysed, coverage)
+        index = state.get("posting_index")
+        evidence = briefing.build_evidence(metrics, skills, analysed, coverage, index)
         titles = briefing.common_titles(postings)
         caveats = self._caveats(state, analysed)
         extra_sources = [state.get("request_text", ""), *titles]
@@ -709,6 +827,8 @@ class AgentNodes:
             skill_coverage=coverage,
             postings=postings,
             notes=notes,
+            index=index,
+            evidence=evidence,
         )
         events.append(
             _event(

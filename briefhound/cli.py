@@ -2,6 +2,7 @@
 
 python cli.py "Data Analyst, Bangalore"
 python cli.py "Engineer, Texas" --answer "Software engineer, Austin" --save-sample ambiguous
+python cli.py "Data Analyst, Pune" --review-plan          # approve or edit the plan first
 """
 
 import argparse
@@ -32,6 +33,23 @@ def _ask(questions: list[str], round_no: int, max_rounds: int, queued: list[str]
     return input("> ").strip()
 
 
+def _review_plan(plan: dict, scripted: str | None) -> str:
+    where = plan.get("location") or f"all of {plan.get('country')}"
+    print("\nProposed search plan:")
+    print(f"  Titles:   {', '.join(plan['title_variants'])}")
+    print(f"  Where:    {where}")
+    print(f"  Posted:   last {plan['max_days_old']} days")
+    print(f"  Why:      {plan.get('rationale', '')}")
+    print("Press Enter to approve, or type replacement titles separated by commas.")
+    if scripted is not None:
+        print(f"> {scripted}")
+        return scripted
+    if not sys.stdin.isatty():
+        print("> (approved)")
+        return "approve"
+    return input("> ").strip() or "approve"
+
+
 def save_sample(name: str, complete: dict, interaction: dict) -> Path:
     folder = SAMPLES_DIR / name
     folder.mkdir(parents=True, exist_ok=True)
@@ -57,6 +75,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--save-sample", metavar="NAME", help="Save brief and interaction to samples/NAME"
     )
+    parser.add_argument(
+        "--review-plan",
+        action="store_true",
+        help="Pause after planning so you can approve or edit the search plan",
+    )
+    parser.add_argument(
+        "--plan-answer",
+        metavar="TEXT",
+        help='Scripted reply at the plan pause: "approve" or comma-separated titles',
+    )
     parser.add_argument("--user", default="cli-user", help="User id for remembered preferences")
     parser.add_argument("--quiet", action="store_true", help="Only print the final brief")
     args = parser.parse_args(argv)
@@ -77,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         "progress": [],
     }
 
-    thread_id, events = runner.start(request, args.user)
+    thread_id, events = runner.start(request, args.user, review_plan=args.review_plan)
     interaction["thread_id"] = thread_id
     complete = None
     while True:
@@ -96,8 +124,14 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
         if pending is None:
             break
-        answer = _ask(pending["questions"], pending["round"], pending["max_rounds"], queued)
-        interaction["clarifications"].append({"questions": pending["questions"], "answer": answer})
+        if pending.get("kind") == "plan_review":
+            answer = _review_plan(pending["plan"], args.plan_answer)
+            interaction["plan_review"] = {"plan": pending["plan"], "answer": answer}
+        else:
+            answer = _ask(pending["questions"], pending["round"], pending["max_rounds"], queued)
+            interaction["clarifications"].append(
+                {"questions": pending["questions"], "answer": answer}
+            )
         events = runner.resume(thread_id, answer, args.user)
 
     if complete is None:
